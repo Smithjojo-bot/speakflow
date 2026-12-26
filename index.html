@@ -8,44 +8,52 @@
     :root,
     html[data-theme="dark"] {
       --bg: #0f172a;
-      --card: #1e293b;
-      --content: #162033;
-      --secondary: #283548;
-      --border: #334155;
-      --border-soft: #263347;
-      --fg: #f1f5f9;
+      --card: #1a263b;
+      --content: #121c2e;
+      --secondary: #24344d;
+      --border: #324666;
+      --border-soft: #24354e;
+      --fg: #f8fafc;
       --muted: #94a3b8;
-      --primary: #38bdf8;
-      --primary-hover: #0ea5e9;
-      --primary-fg: #082f49;
-      --success: #34d399;
-      --success-fg: #052e16;
-      --warning: #fbbf24;
-      --warning-fg: #451a03;
-      --error: #fb7185;
-      --error-fg: #4c0519;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      --primary: #58cc02;
+      --primary-dark: #46a302;
+      --primary-fg: #ffffff;
+      --accent: #1cb0f6;
+      --accent-dark: #148ec9;
+      --accent-fg: #ffffff;
+      --success: #58cc02;
+      --success-bg: rgba(88, 204, 2, 0.12);
+      --warning: #ffc800;
+      --warning-dark: #d9a400;
+      --error: #ff4b4b;
+      --error-dark: #cc3333;
+      --error-bg: rgba(255, 75, 75, 0.12);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
     }
 
     html[data-theme="light"] {
-      --bg: #f1f5f9;
+      --bg: #f4f7fb;
       --card: #ffffff;
       --content: #f8fafc;
-      --secondary: #e2e8f0;
-      --border: #cbd5e1;
-      --border-soft: #e2e8f0;
-      --fg: #0f172a;
-      --muted: #475569;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
+      --secondary: #e8eef5;
+      --border: #d0dae6;
+      --border-soft: #e5ebf3;
+      --fg: #1e293b;
+      --muted: #64748b;
+      --primary: #58cc02;
+      --primary-dark: #46a302;
       --primary-fg: #ffffff;
-      --success: #10b981;
-      --success-fg: #ffffff;
-      --warning: #d97706;
-      --warning-fg: #ffffff;
-      --error: #e11d48;
-      --error-fg: #ffffff;
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --accent: #1cb0f6;
+      --accent-dark: #118bc5;
+      --accent-fg: #ffffff;
+      --success: #58cc02;
+      --success-bg: rgba(88, 204, 2, 0.11);
+      --warning: #f59e0b;
+      --warning-dark: #d97706;
+      --error: #ff4b4b;
+      --error-dark: #d93636;
+      --error-bg: rgba(255, 75, 75, 0.1);
+      --shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; }
@@ -57,42 +65,36 @@
       color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
     }
 
-    button {
-      font-family: inherit;
-      color: inherit;
-      border: none;
-      background: none;
-    }
+    button { font-family: inherit; color: inherit; border: none; background: none; }
+    input { font-family: inherit; }
 
     .container {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 16px 14px 36px;
+      padding: 14px 12px 64px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
     @media (min-width: 640px) {
-      .container { padding: 24px 24px 48px; }
+      .container { padding: 22px 24px 72px; }
     }
 
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border: 2px solid var(--border);
+      border-radius: 20px;
       box-shadow: var(--shadow);
     }
-    .card-primary {
-      border-color: var(--primary);
-    }
+    .card-primary { border-color: var(--accent); }
 
     .topbar {
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -100,88 +102,44 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .logo-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--primary);
-      color: var(--primary-fg);
-      font-weight: 800;
-      font-size: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      width: 44px; height: 44px; border-radius: 14px;
+      background: var(--accent); color: #ffffff;
+      border-bottom: 4px solid var(--accent-dark);
+      font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; cursor: pointer;
+      transition: transform 0.1s ease;
     }
-    .logo-btn:hover { opacity: 0.9; }
-    .logo-btn:active { transform: scale(0.95); }
+    .logo-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
 
-    .title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .title-row h1 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
+    .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .title-row h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
 
     .pill {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--secondary);
-      color: var(--fg);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      font-size: 12px; font-weight: 700; padding: 3px 10px;
+      border-radius: 999px; background: var(--secondary); color: var(--fg);
+      display: inline-flex; align-items: center; gap: 4px;
     }
-    .pill-primary {
-      background: var(--secondary);
-      color: var(--primary);
-    }
-    .pill-error {
-      background: var(--error);
-      color: var(--error-fg);
-    }
+    .pill-primary { background: rgba(88, 204, 2, 0.16); color: var(--primary); }
+    .pill-accent { background: rgba(28, 176, 246, 0.16); color: var(--accent); }
+    .pill-error { background: var(--error); color: #ffffff; }
 
-    .xp-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 5px;
-    }
-    .bar-track {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--secondary);
-      overflow: hidden;
-    }
+    /* Glossy Duolingo Progress Bar */
+    .xp-row { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+    .bar-track { height: 12px; border-radius: 999px; background: var(--secondary); overflow: hidden; position: relative; }
     .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--primary);
-      transition: width 0.28s ease;
+      height: 100%; border-radius: 999px; background: var(--primary);
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative;
+    }
+    .bar-fill::after {
+      content: ""; position: absolute; top: 2px; left: 6px; right: 6px; height: 3px;
+      border-radius: 999px; background: rgba(255, 255, 255, 0.32);
     }
     .bar-fill.warn { background: var(--warning); transition: width 0.1s linear; }
 
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-variant-numeric: tabular-nums;
-    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
     .muted { color: var(--muted); }
     .text-xs { font-size: 12px; }
     .text-sm { font-size: 14px; }
@@ -189,349 +147,269 @@
     .text-lg { font-size: 18px; }
     .bold { font-weight: 700; }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
+    /* Duolingo 3D Tactile Buttons */
     .btn {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--content);
-      color: var(--fg);
-      cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.15s ease, opacity 0.15s ease, background 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      white-space: nowrap;
+      font-size: 12px; font-weight: 700; padding: 8px 13px; border-radius: 12px;
+      border: 2px solid var(--border); border-bottom-width: 4px;
+      background: var(--content); color: var(--fg);
+      cursor: pointer; transition: transform 0.08s ease, border-color 0.14s ease, filter 0.12s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
     }
-    .btn:hover:not(:disabled) { border-color: var(--primary); }
-    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:hover:not(:disabled) { border-color: var(--accent); filter: brightness(1.04); }
+    .btn:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
-    .btn-primary {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border-color: transparent;
-      font-weight: 700;
-    }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: transparent; }
+    .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary-dark); }
+    .btn-primary:hover:not(:disabled) { border-color: var(--primary-dark); filter: brightness(1.06); }
 
-    .btn-secondary {
-      background: var(--secondary);
-      border-color: transparent;
-    }
+    .btn-accent { background: var(--accent); color: #ffffff; border-color: var(--accent-dark); }
+    .btn-accent:hover:not(:disabled) { border-color: var(--accent-dark); filter: brightness(1.06); }
 
-    .btn-success {
-      background: var(--success);
-      color: var(--success-fg);
-      border-color: transparent;
-      font-weight: 700;
-    }
+    .btn-secondary { background: var(--secondary); border-color: var(--border); }
+    .btn-success { background: var(--primary); color: #ffffff; border-color: var(--primary-dark); }
+    .btn-lg { font-size: 14px; padding: 11px 22px; border-radius: 14px; }
 
-    .btn-lg {
-      font-size: 14px;
-      padding: 11px 20px;
-      border-radius: 12px;
+    /* Pet Companion Stage */
+    .pet-stage {
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 14px; border-radius: 16px;
+      background: var(--content); border: 2px solid var(--border-soft);
     }
+    .pet-stage.mood-happy { border-color: var(--primary); background: var(--success-bg); }
+    .pet-stage.mood-combo { border-color: var(--warning); background: rgba(255, 200, 0, 0.1); }
+    .pet-stage.mood-sad { border-color: var(--error); background: var(--error-bg); }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+    .pet-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+    .pet-avatar {
+      width: 68px; height: 68px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease;
     }
-    @media (min-width: 720px) {
-      .hero-grid { grid-template-columns: 2fr 1fr; }
-    }
+    .pet-avatar:active { transform: scale(0.92); }
+    .pet-avatar.lg { width: 104px; height: 104px; margin: 0 auto; }
 
-    .blitz-card {
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+    .pet-switch-btn {
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--secondary); color: var(--muted); cursor: pointer;
+      border: 1px solid var(--border);
     }
-    @media (min-width: 600px) {
-      .blitz-card { flex-direction: row; align-items: center; }
-    }
+    .pet-switch-btn:hover { color: var(--fg); border-color: var(--accent); }
 
-    .mistake-card {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+    .speech-bubble {
+      flex: 1; min-width: 0; position: relative;
+      padding: 10px 14px; border-radius: 14px;
+      background: var(--card); border: 2px solid var(--border);
+      font-size: 13.5px; font-weight: 600; line-height: 1.48;
+    }
+    .speech-bubble::before {
+      content: ""; position: absolute; left: -8px; top: 50%; transform: translateY(-50%) rotate(45deg);
+      width: 12px; height: 12px; background: var(--card);
+      border-left: 2px solid var(--border); border-bottom: 2px solid var(--border);
     }
 
-    .levels-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+    @keyframes petBreathe { 0%,100% { transform: translateY(0) scale(1,1); } 50% { transform: translateY(-3px) scale(1.02,0.98); } }
+    @keyframes petJump {
+      0% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-14px) scale(1.07,0.95) rotate(-5deg); }
+      55% { transform: translateY(-6px) scale(0.97,1.04) rotate(5deg); }
+      80% { transform: translateY(-10px) scale(1.03); }
+      100% { transform: translateY(0) scale(1); }
     }
-    @media (min-width: 700px) {
-      .levels-grid { grid-template-columns: 1fr 1fr; }
+    @keyframes petWobble {
+      0%,100% { transform: rotate(0deg) translateY(0); }
+      20% { transform: rotate(-10deg) translateY(2px); }
+      45% { transform: rotate(9deg) translateY(3px); }
+      70% { transform: rotate(-6deg) translateY(2px); }
     }
+    @keyframes petDance {
+      0%,100% { transform: translateY(0) rotate(-4deg); }
+      25% { transform: translateY(-10px) rotate(5deg); }
+      50% { transform: translateY(0) rotate(4deg); }
+      75% { transform: translateY(-10px) rotate(-5deg); }
+    }
+    .pet-anim-idle { animation: petBreathe 2.4s ease-in-out infinite; }
+    .pet-anim-happy { animation: petJump 0.65s ease-out both; }
+    .pet-anim-combo { animation: petDance 0.75s ease-in-out infinite; }
+    .pet-anim-sad { animation: petWobble 0.55s ease-in-out both; }
+    .pet-anim-win { animation: petDance 0.8s ease-in-out infinite; }
+
+    /* Hero & Levels */
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 720px) { .hero-grid { grid-template-columns: 2fr 1fr; } }
+
+    .blitz-card { padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    @media (min-width: 600px) { .blitz-card { flex-direction: row; align-items: center; } }
+
+    .mistake-card { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+
+    .levels-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 700px) { .levels-grid { grid-template-columns: 1fr 1fr; } }
 
     .level-card {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
-    .level-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .level-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 
     .tag-box {
-      font-size: 12px;
-      padding: 7px 10px;
-      border-radius: 10px;
-      background: var(--content);
-      border: 1px solid var(--border-soft);
-      color: var(--muted);
+      font-size: 12px; padding: 7px 10px; border-radius: 10px;
+      background: var(--content); border: 1px solid var(--border-soft); color: var(--muted);
     }
-
-    .pattern-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .pattern-chip {
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--secondary);
-      color: var(--fg);
-    }
+    .pattern-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pattern-chip { font-size: 12px; padding: 2px 8px; border-radius: 7px; background: var(--secondary); color: var(--fg); }
 
     .divider-top {
-      padding-top: 10px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding-top: 10px; border-top: 1px solid var(--border-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
 
-    /* Play view */
-    .play-card {
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
+    /* Play View */
+    .play-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
     .hud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 12px; border-bottom: 2px solid var(--border-soft);
     }
 
     .scene-quote {
-      font-size: 13px;
-      color: var(--muted);
-      background: var(--content);
-      border-left: 3px solid var(--primary);
-      padding: 9px 12px;
-      border-radius: 0 10px 10px 0;
-      margin: 0;
+      font-size: 13.5px; color: var(--muted); background: var(--content);
+      border-left: 3px solid var(--accent); padding: 9px 12px; border-radius: 0 12px 12px 0; margin: 0;
     }
 
     .incoming-box {
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--secondary);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      padding: 14px 16px; border-radius: 14px; background: var(--secondary);
+      border: 2px solid var(--border); display: flex; flex-direction: column; gap: 8px;
     }
 
-    .mcq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .mcq-opt {
-      width: 100%;
-      text-align: left;
-      padding: 13px 14px;
-      border-radius: 12px;
-      background: var(--content);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
+    /* Clickable Mini-Dictionary Words */
+    .dict-word {
       cursor: pointer;
-      transition: border-color 0.14s ease, transform 0.1s ease, opacity 0.15s ease;
+      border-bottom: 1.5px dotted var(--muted);
+      border-radius: 4px;
+      padding: 0 1px;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
-    .mcq-opt:hover:not(:disabled) { border-color: var(--primary); }
-    .mcq-opt:active:not(:disabled) { transform: scale(0.99); }
+    .dict-word:hover {
+      background: rgba(28, 176, 246, 0.18);
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+    .dict-word.active-word {
+      background: var(--accent);
+      color: #ffffff;
+      border-bottom-color: transparent;
+      padding: 1px 4px;
+    }
+
+    /* Floating Dictionary Popover */
+    .dict-backdrop { position: fixed; inset: 0; z-index: 90; background: transparent; }
+    .dict-popover {
+      position: fixed; z-index: 100; left: 50%; bottom: 18px; transform: translateX(-50%);
+      width: min(94vw, 440px); background: var(--card); border: 2px solid var(--accent);
+      border-radius: 18px; padding: 14px 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      display: flex; flex-direction: column; gap: 8px;
+      animation: popUp 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes popUp {
+      0% { transform: translate(-50%, 16px) scale(0.95); opacity: 0; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+
+    .mcq-list { display: flex; flex-direction: column; gap: 10px; }
+    .mcq-opt {
+      width: 100%; text-align: left; padding: 13px 14px; border-radius: 14px;
+      background: var(--content); border: 2px solid var(--border); border-bottom-width: 4px;
+      display: flex; align-items: flex-start; gap: 11px; cursor: pointer;
+      transition: border-color 0.12s ease, transform 0.08s ease, opacity 0.15s ease, background 0.14s ease;
+    }
+    .mcq-opt:hover:not(:disabled) { border-color: var(--accent); }
+    .mcq-opt:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
     .mcq-opt:disabled { cursor: default; }
-    .mcq-opt.is-correct { border-color: var(--success); box-shadow: 0 0 0 1px var(--success); }
-    .mcq-opt.is-wrong { border-color: var(--error); opacity: 0.9; }
-    .mcq-opt.is-dim { opacity: 0.42; }
+    .mcq-opt.is-correct { border-color: var(--primary); background: var(--success-bg); }
+    .mcq-opt.is-wrong { border-color: var(--error); background: var(--error-bg); }
+    .mcq-opt.is-dim { opacity: 0.4; }
 
     .opt-key {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: var(--secondary);
-      color: var(--fg);
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 8px; background: var(--secondary); color: var(--fg);
+      font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .opt-key.ok { background: var(--success); color: var(--success-fg); }
-    .opt-key.bad { background: var(--error); color: var(--error-fg); }
+    .opt-key.ok { background: var(--primary); color: #ffffff; }
+    .opt-key.bad { background: var(--error); color: #ffffff; }
 
     /* Block builder */
     .dropzone {
-      min-height: 70px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--content);
-      border: 2px dashed var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      min-height: 76px; padding: 12px; border-radius: 14px;
+      background: var(--content); border: 2px dashed var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     }
-    .dropzone.ok { border-color: var(--success); border-style: solid; }
-    .dropzone.bad { border-color: var(--error); border-style: solid; }
+    .dropzone.ok { border-color: var(--primary); border-style: solid; background: var(--success-bg); }
+    .dropzone.bad { border-color: var(--error); border-style: solid; background: var(--error-bg); }
 
-    .chip-pool {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .chip-pool { display: flex; flex-wrap: wrap; gap: 8px; }
     .word-chip {
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--content);
-      color: var(--fg);
-      cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.14s ease, opacity 0.14s ease;
+      padding: 8px 13px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      border: 2px solid var(--border); border-bottom-width: 4px;
+      background: var(--content); color: var(--fg); cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.12s ease, opacity 0.14s ease;
     }
-    .word-chip:hover:not(:disabled) { border-color: var(--primary); }
-    .word-chip:active:not(:disabled) { transform: scale(0.95); }
-    .word-chip.picked {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border-color: transparent;
-    }
-    .word-chip.used {
-      opacity: 0.22;
-      background: var(--secondary);
-      cursor: default;
-    }
+    .word-chip:hover:not(:disabled) { border-color: var(--accent); }
+    .word-chip:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+    .word-chip.picked { background: var(--accent); color: #ffffff; border-color: var(--accent-dark); }
+    .word-chip.used { opacity: 0.22; background: var(--secondary); border-bottom-width: 2px; cursor: default; }
 
-    /* Feedback */
     .feedback {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--content);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      padding: 14px 16px; border-radius: 14px; background: var(--content);
+      border: 2px solid var(--border); display: flex; flex-direction: column; gap: 6px;
     }
-    .feedback.ok { border-color: var(--success); }
-    .feedback.bad { border-color: var(--error); }
+    .feedback.ok { border-color: var(--primary); background: var(--success-bg); }
+    .feedback.bad { border-color: var(--error); background: var(--error-bg); }
 
-    /* Speak Boss */
     .speak-reveal {
-      padding: 15px;
-      border-radius: 12px;
-      background: var(--content);
-      border: 1px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      padding: 15px; border-radius: 14px; background: var(--content);
+      border: 2px solid var(--accent); display: flex; flex-direction: column; gap: 12px;
     }
-    .rate-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    @media (max-width: 520px) {
-      .rate-grid { grid-template-columns: 1fr; }
-    }
+    .rate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 520px) { .rate-grid { grid-template-columns: 1fr; } }
 
-    /* Drawers */
-    .tabs-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
+    .tabs-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .drawer-item {
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--content);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 14px; border-radius: 14px; background: var(--content);
+      border: 2px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
-    @media (min-width: 640px) {
-      .drawer-item { flex-direction: row; align-items: center; }
-    }
+    @media (min-width: 640px) { .drawer-item { flex-direction: row; align-items: center; } }
 
-    .blur-en {
-      filter: blur(5px);
-      user-select: none;
-      transition: filter 0.16s ease;
-    }
+    .blur-en { filter: blur(5px); user-select: none; transition: filter 0.16s ease; }
     .blur-en:hover { filter: none; }
 
-    /* Result stats */
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 480px;
-      margin: 0 auto;
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 480px; margin: 0 auto; }
+    .stat-box { padding: 14px; border-radius: 14px; background: var(--content); border: 2px solid var(--border); }
+
+    /* Confetti & Floating XP */
+    #fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
+    .confetti-piece {
+      position: absolute; width: 9px; height: 14px; border-radius: 3px;
+      animation: confettiFall 1.15s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
     }
-    .stat-box {
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--content);
-      border: 1px solid var(--border);
+    @keyframes confettiFall {
+      0% { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.6); opacity: 0; }
+    }
+    .float-xp {
+      position: fixed; left: 50%; top: 34%; transform: translateX(-50%);
+      font-size: 24px; font-weight: 900; color: var(--warning);
+      text-shadow: 0 3px 10px rgba(0,0,0,0.45);
+      animation: floatUp 0.95s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 10px) scale(0.7); opacity: 0; }
+      25% { transform: translate(-50%, -12px) scale(1.15); opacity: 1; }
+      100% { transform: translate(-50%, -62px) scale(1); opacity: 0; }
     }
 
-    /* Animations */
-    @keyframes popIn {
-      0% { transform: scale(0.97); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
+    @keyframes popIn { 0% { transform: scale(0.97); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
     .anim-pop { animation: popIn 0.2s ease-out both; }
     .anim-shake { animation: shake 0.34s ease-in-out both; }
 
@@ -540,69 +418,68 @@
     .heart-on { color: var(--error); }
     .heart-off { color: var(--muted); opacity: 0.24; }
     .txt-primary { color: var(--primary); }
-    .txt-success { color: var(--success); }
+    .txt-accent { color: var(--accent); }
+    .txt-success { color: var(--primary); }
     .txt-warning { color: var(--warning); }
     .txt-error { color: var(--error); }
 
     .footer-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-soft);
-      font-size: 12px;
-      color: var(--muted);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-soft);
+      font-size: 12px; color: var(--muted);
     }
-    .link-btn {
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: underline;
-      cursor: pointer;
-    }
+    .link-btn { font-size: 12px; color: var(--muted); text-decoration: underline; cursor: pointer; }
     .link-btn:hover { color: var(--error); }
     .link-btn.danger { color: var(--error); font-weight: 700; }
   </style>
 </head>
 <body>
+  <div id="fx-layer"></div>
   <div id="app" class="container"></div>
+  <div id="dict-root"></div>
 
   <script>
     // =========================================================================
-    // 1. THEME, AUDIO (Web Audio API) & TTS
+    // 1. THEME, PACE, PET PREFERENCE & 11-SFX iPadOS-SAFE AUDIO ENGINE
     // =========================================================================
     const THEME_KEY = 'speakflow_quest_theme_v1';
     const PACE_KEY = 'speakflow_quest_pace_v1';
+    const PET_KEY = 'speakflow_quest_pet_v1';
+    const STORAGE_KEY = 'speakflow_quest_zishuai_local_v1';
+
     const PACES = [
       { id: 'normal', label: '⏱️ 标准 20s', seconds: 20 },
       { id: 'fast', label: '⚡ 极速 12s', seconds: 12 },
       { id: 'off', label: '🌿 不限时', seconds: 0 }
     ];
-    function initPace() {
-      try {
-        const saved = localStorage.getItem(PACE_KEY);
-        if (PACES.some(p => p.id === saved)) return saved;
-      } catch (e) {}
+
+    let currentTheme = (() => {
+      let s = null;
+      try { s = localStorage.getItem(THEME_KEY); } catch (e) {}
+      if (!s) s = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', s);
+      return s;
+    })();
+
+    let currentPace = (() => {
+      try { const s = localStorage.getItem(PACE_KEY); if (PACES.some(p => p.id === s)) return s; } catch (e) {}
       return 'normal';
-    }
-    let currentPace = initPace();
+    })();
     function getPaceObj() { return PACES.find(p => p.id === currentPace) || PACES[0]; }
-    function initTheme() {
-      let saved = null;
-      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-      if (!saved) {
-        saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
-      }
-      document.documentElement.setAttribute('data-theme', saved);
-      return saved;
-    }
-    let currentTheme = initTheme();
+
+    let currentPet = (() => {
+      try { const p = localStorage.getItem(PET_KEY); if (p === 'penguin' || p === 'dog') return p; } catch (e) {}
+      return 'penguin';
+    })();
 
     let soundEnabled = true;
     let audioCtx = null;
     let audioUnlocked = false;
     window.__lastUtter = null;
+    const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    if (ttsSupported && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (e) {} };
+    }
 
     function unlockAudio() {
       if (audioUnlocked) return;
@@ -620,10 +497,7 @@
         }
       } catch (e) {}
       try {
-        if (ttsSupported) {
-          window.speechSynthesis.getVoices();
-          window.speechSynthesis.resume();
-        }
+        if (ttsSupported) { window.speechSynthesis.getVoices(); window.speechSynthesis.resume(); }
       } catch (e) {}
     }
 
@@ -643,49 +517,80 @@
       } catch (e) { return null; }
     }
 
-    function playTone(freqs, dur = 0.12, type = 'sine', gainVal = 0.08) {
+    function playNote(freq, startOffset, dur, type = 'sine', gainVal = 0.08, endFreq = null) {
       const ctx = getAudioCtx();
       if (!ctx) return;
       try {
-        const now = ctx.currentTime;
-        freqs.forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(f, now + idx * 0.07);
-          gain.gain.setValueAtTime(gainVal, now + idx * 0.07);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.07);
-          osc.stop(now + idx * 0.07 + dur);
-        });
+        const t = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(gainVal, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
       } catch (e) {}
     }
 
     const sfx = {
-      click: () => playTone([520], 0.05, 'triangle', 0.04),
-      correct: (combo = 1) => {
-        const boost = Math.min(combo, 6) * 25;
-        playTone([523 + boost, 659 + boost], 0.14, 'sine', 0.08);
+      click: () => playNote(580, 0, 0.05, 'triangle', 0.045, 420),
+      chipPick: (count = 1) => {
+        const base = 440 + Math.min(count, 8) * 42;
+        playNote(base, 0, 0.075, 'sine', 0.065, base * 1.24);
       },
-      wrong: () => playTone([240, 195], 0.16, 'sawtooth', 0.05),
-      win: () => playTone([523, 659, 784, 1046], 0.18, 'triangle', 0.09)
+      chipUndo: () => playNote(460, 0, 0.07, 'sine', 0.05, 310),
+      dictOpen: () => {
+        playNote(880, 0, 0.07, 'sine', 0.045);
+        playNote(1318, 0.055, 0.11, 'sine', 0.05);
+      },
+      petChirp: (pet = currentPet) => {
+        if (pet === 'penguin') {
+          playNote(680, 0, 0.08, 'triangle', 0.075, 920);
+          playNote(740, 0.1, 0.1, 'triangle', 0.08, 1080);
+        } else {
+          playNote(340, 0, 0.09, 'sawtooth', 0.045, 520);
+          playNote(390, 0.11, 0.1, 'sawtooth', 0.045, 290);
+        }
+      },
+      correct: (combo = 1) => {
+        const shift = Math.min(combo - 1, 5) * 32;
+        playNote(523 + shift, 0, 0.11, 'triangle', 0.08);
+        playNote(659 + shift, 0.08, 0.12, 'triangle', 0.085);
+        playNote(784 + shift, 0.16, 0.2, 'sine', 0.09);
+      },
+      comboFever: () => {
+        [587, 740, 880, 1175].forEach((f, i) => playNote(f, i * 0.065, 0.18, 'triangle', 0.08));
+        playNote(1760, 0.22, 0.22, 'sine', 0.045);
+      },
+      wrong: () => {
+        playNote(330, 0, 0.15, 'triangle', 0.07, 290);
+        playNote(277, 0.16, 0.24, 'triangle', 0.07, 210);
+      },
+      reveal: () => {
+        [440, 554, 659, 880].forEach((f, i) => playNote(f, i * 0.045, 0.14, 'sine', 0.05));
+      },
+      win: () => {
+        const notes = [523, 659, 784, 659, 1046];
+        const times = [0, 0.1, 0.2, 0.31, 0.42];
+        const durs  = [0.11, 0.11, 0.12, 0.11, 0.36];
+        notes.forEach((f, i) => playNote(f, times[i], durs[i], 'triangle', 0.09));
+        playNote(523, 0.42, 0.36, 'sine', 0.06);
+        playNote(784, 0.42, 0.36, 'sine', 0.06);
+      }
     };
-
-    const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
-    if (ttsSupported && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-      window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (e) {} };
-    }
 
     function pickEnglishVoice() {
       try {
         const voices = window.speechSynthesis.getVoices() || [];
-        // Prefer local US English voices (e.g., Samantha on iPadOS) to avoid silent remote/unloaded voices
-        const localUs = voices.find(v => v.localService && v.lang === 'en-US' && /samantha|alex|ava|allison|microsoft|google/i.test(v.name))
+        return voices.find(v => v.localService && v.lang === 'en-US' && /samantha|alex|ava|allison|microsoft|google/i.test(v.name))
           || voices.find(v => v.localService && v.lang && v.lang.toLowerCase().startsWith('en-us'))
-          || voices.find(v => v.localService && v.lang && v.lang.toLowerCase().startsWith('en'));
-        return localUs || null;
+          || voices.find(v => v.localService && v.lang && v.lang.toLowerCase().startsWith('en'))
+          || null;
       } catch (e) { return null; }
     }
 
@@ -700,7 +605,6 @@
         const synth = window.speechSynthesis;
         const needCancel = synth.speaking || synth.pending;
         if (needCancel) synth.cancel();
-
         const runSpeak = () => {
           try {
             if (synth.paused) synth.resume();
@@ -717,15 +621,494 @@
             if (onEnd) setTimeout(done, Math.min(6000, Math.max(2200, text.length * 65)));
           } catch (e) { done(); }
         };
-
-        // Avoid iPadOS Safari bug where cancel() immediately before speak() drops the new utterance
         if (needCancel) setTimeout(runSpeak, 60);
         else runSpeak();
       } catch (e) { done(); }
     }
 
+    function spawnConfetti(count = 20) {
+      const layer = document.getElementById('fx-layer');
+      if (!layer) return;
+      const colors = ['#58cc02', '#1cb0f6', '#ffc800', '#ff4b4b', '#ce82ff'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = (35 + Math.random() * 30) + 'vw';
+        el.style.top = (26 + Math.random() * 14) + 'vh';
+        el.style.background = colors[i % colors.length];
+        el.style.setProperty('--dx', ((Math.random() - 0.5) * 340) + 'px');
+        el.style.setProperty('--dy', (-90 + Math.random() * 360) + 'px');
+        el.style.setProperty('--rot', ((Math.random() - 0.5) * 680) + 'deg');
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+    }
+
+    function spawnFloatXp(text) {
+      const layer = document.getElementById('fx-layer');
+      if (!layer) return;
+      const el = document.createElement('div');
+      el.className = 'float-xp';
+      el.textContent = text;
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 1000);
+    }
+
     // =========================================================================
-    // 2. GAME CONTENT DATA (Tailored to Zishuai's Day 01-02 + 175 Top 30 + PhD)
+    // 2. CUTE ANIMATED PET SVG (Penguin "咕咕" & Puppy "汪汪")
+    // =========================================================================
+    function renderPetSvg(petType, mood = 'idle') {
+      const animClass = `pet-anim-${mood}`;
+      const isHappy = mood === 'happy' || mood === 'combo' || mood === 'win';
+      const isSad = mood === 'sad';
+      const isCrown = mood === 'combo' || mood === 'win';
+
+      if (petType === 'penguin') {
+        const eyes = isHappy
+          ? `<path d="M35 44 Q40 38 45 44" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+             <path d="M55 44 Q60 38 65 44" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>`
+          : isSad
+          ? `<circle cx="40" cy="45" r="3.4" fill="#1e293b"/><circle cx="60" cy="45" r="3.4" fill="#1e293b"/>
+             <path d="M34 39 L44 41" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+             <path d="M66 39 L56 41" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>`
+          : `<circle cx="40" cy="43" r="4" fill="#1e293b"/><circle cx="41.4" cy="41.6" r="1.4" fill="#ffffff"/>
+             <circle cx="60" cy="43" r="4" fill="#1e293b"/><circle cx="61.4" cy="41.6" r="1.4" fill="#ffffff"/>`;
+
+        const wings = isHappy
+          ? `<ellipse cx="18" cy="48" rx="9" ry="16" transform="rotate(-38 18 48)" fill="#334155"/>
+             <ellipse cx="82" cy="48" rx="9" ry="16" transform="rotate(38 82 48)" fill="#334155"/>`
+          : isSad
+          ? `<ellipse cx="22" cy="64" rx="7.5" ry="14" transform="rotate(14 22 64)" fill="#334155"/>
+             <ellipse cx="78" cy="64" rx="7.5" ry="14" transform="rotate(-14 78 64)" fill="#334155"/>`
+          : `<ellipse cx="21" cy="58" rx="8" ry="15" transform="rotate(18 21 58)" fill="#334155"/>
+             <ellipse cx="79" cy="58" rx="8" ry="15" transform="rotate(-18 79 58)" fill="#334155"/>`;
+
+        const crown = isCrown
+          ? `<path d="M38 18 L43 9 L50 15 L57 9 L62 18 Z" fill="#ffc800" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>`
+          : '';
+        const sweat = isSad
+          ? `<path d="M72 30 Q76 37 72 41 Q68 37 72 30 Z" fill="#38bdf8"/>`
+          : '';
+
+        return `
+          <svg viewBox="0 0 100 100" width="100%" height="100%" class="${animClass}">
+            ${wings}
+            <ellipse cx="38" cy="87" rx="9" ry="5" fill="#fb923c"/>
+            <ellipse cx="62" cy="87" rx="9" ry="5" fill="#fb923c"/>
+            <ellipse cx="50" cy="56" rx="30" ry="33" fill="#334155"/>
+            <path d="M29 52 C29 30 43 32 50 39 C57 32 71 30 71 52 C71 74 63 84 50 84 C37 84 29 74 29 52 Z" fill="#f8fafc"/>
+            <ellipse cx="34" cy="50" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.8"/>
+            <ellipse cx="66" cy="50" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.8"/>
+            ${eyes}
+            <path d="M44 50 Q50 47 56 50 L50 57 Z" fill="#f59e0b"/>
+            ${isHappy ? `<path d="M46 53 Q50 58 54 53" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"/>` : ''}
+            ${crown}
+            ${sweat}
+          </svg>
+        `;
+      } else {
+        const eyes = isHappy
+          ? `<path d="M34 49 Q39 43 44 49" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+             <path d="M56 49 Q61 43 66 49" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>`
+          : isSad
+          ? `<circle cx="39" cy="50" r="3.4" fill="#1e293b"/><circle cx="61" cy="50" r="3.4" fill="#1e293b"/>
+             <path d="M33 44 L43 46" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M67 44 L57 46" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>`
+          : `<circle cx="39" cy="48" r="4" fill="#1e293b"/><circle cx="40.4" cy="46.6" r="1.4" fill="#ffffff"/>
+             <circle cx="61" cy="48" r="4" fill="#1e293b"/><circle cx="62.4" cy="46.6" r="1.4" fill="#ffffff"/>`;
+
+        const mouth = isHappy
+          ? `<path d="M44 61 Q50 67 56 61" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+             <path d="M47 64 Q50 71 53 64 Z" fill="#fb7185"/>`
+          : isSad
+          ? `<path d="M45 65 Q50 61 55 65" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>`
+          : `<path d="M45 61 Q50 65 55 61" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>`;
+
+        const crown = isCrown
+          ? `<path d="M38 22 L43 13 L50 19 L57 13 L62 22 Z" fill="#ffc800" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>`
+          : '';
+        const sweat = isSad
+          ? `<path d="M76 34 Q80 41 76 45 Q72 41 76 34 Z" fill="#38bdf8"/>`
+          : '';
+
+        return `
+          <svg viewBox="0 0 100 100" width="100%" height="100%" class="${animClass}">
+            <path d="M24 40 L20 18 L40 28 Z" fill="#ea580c" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M76 40 L80 18 L60 28 Z" fill="#ea580c" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M26 35 L24 23 L35 29 Z" fill="#fed7aa"/>
+            <path d="M74 35 L76 23 L65 29 Z" fill="#fed7aa"/>
+            <ellipse cx="50" cy="54" rx="32" ry="29" fill="#f97316"/>
+            <path d="M22 58 C24 77 37 83 50 83 C63 83 76 77 78 58 C70 53 62 56 50 53 C38 56 30 53 22 58 Z" fill="#fff7ed"/>
+            <ellipse cx="39" cy="40" rx="3.2" ry="2" fill="#fff7ed"/>
+            <ellipse cx="61" cy="40" rx="3.2" ry="2" fill="#fff7ed"/>
+            <ellipse cx="31" cy="57" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.75"/>
+            <ellipse cx="69" cy="57" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.75"/>
+            ${eyes}
+            <ellipse cx="50" cy="56" rx="4.5" ry="3.2" fill="#1e293b"/>
+            ${mouth}
+            ${crown}
+            ${sweat}
+          </svg>
+        `;
+      }
+    }
+
+    const PET_LINES = {
+      penguin: {
+        name: '企鹅咕咕',
+        idle: ['咕咕！先开口再修词，边点边大声跟读效果翻倍哦～', '看到带虚线的英文词随时点一下就能查口语用法！', '嘎嘎！每天 3 分钟盲盒热身，告别开口冷场！'],
+        happy: ['咕咕嘎嘎！这句超地道，跟读一遍长在嘴上！', '漂亮！又消灭一个中式直译雷区～', '嘎嘎！你这语感越来越丝滑啦！'],
+        combo: ['🔥 咕咕起飞啦！连击暴走，面试考官听了一定点头！', '👑 嘎嘎无敌！你已经进入全英文丝滑模式！'],
+        sad: ['咕呜…踩坑记下来就好！下次聊天绝不再说错～', '别慌咕咕！已经放进错题复活池，明天热身帮你拿下！'],
+        poke: ['咕咕嘎嘎！（拍拍小翅膀）今天语音聊天记得用出 2 个骨架哦！', '咕！卡壳就说 Let me think for a second，绝不冷场～', '嘎嘎！大声念出来，嘴巴比眼睛记得更牢！']
+      },
+      dog: {
+        name: '柴犬汪汪',
+        idle: ['汪！先张嘴说出来，再对照标准音跟读一遍哦～', '带虚线的词都能点查释义和地道口语搭配！', '摇尾巴！每天刷一关，开口不再磕磕绊绊！'],
+        happy: ['汪汪汪！精准拿下，快大声跟读一遍！', '开心转圈圈！这句听起来超像母语者！', '好耶！又攻克一个高频骨架！'],
+        combo: ['🔥 汪汪暴走连击！流利度拉满啦！', '👑 超级连击！这波口语面试稳过！'],
+        sad: ['呜呜…没关系汪！提前排掉一个雷超划算的～', '不气馁！已送进复活池，下次一口气拿下！'],
+        poke: ['汪汪！（蹭蹭你）记得告别 It\'s take 和 Though...but 哦！', '呜汪！累了就切“不限时”，轻松跟读两句～', '汪！点一下 4 抽屉急救卡，30 秒就能复习一遍！']
+      }
+    };
+
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    // =========================================================================
+    // 3. OFFLINE SPOKEN-ENGLISH MINI-DICTIONARY (Tap-to-Define)
+    // =========================================================================
+    const STOP_WORDS = new Set([
+      'a','an','the','of','in','on','at','to','for','from','by','with','as','is','are','was','were','be','been','being',
+      'i','me','my','he','him','his','she','her','it','its','we','us','our','they','them','their','you','your',
+      'this','that','these','those','and','or','not','no','do','does','did','has','have','had','can','could',
+      'will','would','shall','should','may','might','must','so','if','when','where','how','why','what','who','which',
+      'there','here','very','just','too','only','all','some','any','into','out','one','two','three','yes','yeah','oh','ok','okay'
+    ]);
+
+    const MINI_DICT = {
+      'about': ['prep. 大约；关于', 'about eight minutes（大约八分钟）'],
+      'adaptation': ['n. 适应', 'collective adaptation（群体适应）'],
+      'affect': ['v. 影响', 'affects collective adaptation（影响群体适应）'],
+      'after': ['prep. 在……之后', 'after 9 pm（晚上九点后）'],
+      'again': ['adv. 再一次', 'Could you say that again?（能再说一遍吗？）'],
+      'allocation': ['n. 分配', 'resource / exploration allocation（资源/探索分配）'],
+      'almost': ['adv. 几乎，差点', 'I almost missed the meeting（注意别加 am！）'],
+      'alone': ['adv./adj. 独自，一个人', 'ride back to my dorm alone'],
+      'already': ['adv. 已经', 'I have already finished...'],
+      'although': ['conj. 虽然，尽管（绝不配 but）', 'Although it failed, I still ate it.'],
+      'always': ['adv. 总是，一直', 'doesn\'t always converge'],
+      'analytical': ['adj. 解析的，分析的', 'clear analytical insights（清晰的解析洞察）'],
+      'angry': ['adj. 生气的', 'got angry（生气了，口语勿说 went angry）'],
+      'another': ['det. 另一个，又一次', 'gave him another chance'],
+      'anything': ['pron. 任何事', 'I don\'t know anything about...'],
+      'anyway': ['adv. 反正，不管怎样', 'there\'s no bus on campus anyway（口语收尾神词）'],
+      'around': ['prep. 绕着，在周围', 'run around the playground（绕操场跑步）'],
+      'asleep': ['adj. 睡着的', 'fall/fell asleep（入睡）；didn\'t fall asleep until three'],
+      'assume': ['v. 假设', 'no need to assume instant convergence'],
+      'back': ['adv. 回去，回来', 'get back to my dorm（回宿舍）'],
+      'background': ['n. 背景', 'mathematical modeling background'],
+      'bad': ['adj. 难过的；糟糕的', 'feel bad for someone（替某人感到难过/同情）'],
+      'become': ['v. 变得', 'became harder for me'],
+      'because': ['conj. 因为', '注意：That\'s why 后绝不加 because'],
+      'beef': ['n. 牛肉', 'without much beef（没多少牛肉）'],
+      'before': ['prep./conj. 在……之前', 'before leaving（离开前）'],
+      'begin': ['v. 开始', 'began working out'],
+      'beside': ['prep. 在……旁边', 'beside my chair（在我椅子旁边）'],
+      'bike': ['n./v. 自行车；骑车', 'ride a bike / biking in the rain'],
+      'broth': ['n. 汤底，高汤', 'the broth is great（面汤很鲜，比 soup 更地道）'],
+      'bring': ['v. 带来（过去分词 brought）', 'I should have brought my umbrella.'],
+      'bus': ['n. 公交车', 'take a bus（坐公交，别漏冠词 a）'],
+      'button': ['n. 按钮', 'press the button（按按钮，勿说 put on the button）'],
+      'campus': ['n. 校园', 'on campus（在校园里，比 in school 地道）'],
+      'catch': ['v. 听清，抓住（口语神词）', 'I didn\'t catch that.（我刚才没听清）'],
+      'chair': ['n. 椅子', 'left my umbrella beside my chair'],
+      'chance': ['n. 机会', 'gave him another chance'],
+      'cheap': ['adj. 便宜的', 'it\'s cheap and tasty'],
+      'check': ['v. 检查，看看', 'let\'s check / should have checked'],
+      'cheer': ['v. 鼓舞，安慰', 'cheer someone up（安慰某人让 TA 开心点）'],
+      'chest': ['n. 胸部', 'chest exercises（练胸动作）'],
+      'clear': ['adj. 清晰的', 'clear analytical insights'],
+      'cold': ['adj. 冷的', 'cold water / cold weather'],
+      'collective': ['adj. 群体的，集体的', 'collective adaptation（群体适应）'],
+      'college': ['n. 大学', 'in college（上大学时）'],
+      'collusion': ['n. 合谋', 'solve collusion（解决合谋问题）'],
+      'compare': ['v. 比较，对比', 'Compared to A, B focuses on...（相比 A，B 关注……）'],
+      'complain': ['v. 抱怨（不及物！）', 'complain ABOUT it（必须加 about，不能直接 complain it）'],
+      'completely': ['adv. 完全地', 'solve collusion completely'],
+      'connect': ['v. 联系，连接', 'connect this framework to...'],
+      'convergence': ['n. 收敛', 'instant convergence（瞬间收敛）'],
+      'converge': ['v. 收敛', 'converges to it globally（全局收敛到该点）'],
+      'cook': ['v. 做饭', 'hard for me to cook in my dorm'],
+      'cooperation': ['n. 合作', 'affects cooperation（影响合作）'],
+      'core': ['adj. 核心的', 'reveals the core mechanism'],
+      'corner': ['n. 角点，角落', 'ideal corner point（理想角点）'],
+      'crowdsourcing': ['n. 众包', 'crowdsourcing systems（众包系统）'],
+      'currently': ['adv. 目前，当前', 'I\'m currently working on...'],
+      'day': ['n. 天，日子', 'rainy days（下雨天）'],
+      'decide': ['v. 决定', '口语中“由谁决定”常说 It\'s up to...'],
+      'decision-making': ['n. 决策', 'multi-agent decision-making'],
+      'depend': ['v. 取决于', 'It depends on...（看情况/取决于……）'],
+      'deploy': ['v. 部署', 'directly deploy this rule'],
+      'describe': ['v. 描述，形容', 'I don\'t know how to describe it in English.'],
+      'dinner': ['n. 晚饭', 'where we eat for dinner'],
+      'dipping': ['n./adj. 蘸的', 'dipping sauce（蘸料）'],
+      'directly': ['adv. 直接地', 'directly deploy / eat directly'],
+      'dislike': ['v. 不喜欢', 'It\'s not that I dislike running...'],
+      'distribute': ['v. 分配，分布', 'how exploration is distributed'],
+      'dorm': ['n. 宿舍（dormitory 口语简称）', 'ride back to my dorm'],
+      'drink': ['v. 喝', 'I\'d rather drink dumpling soup...'],
+      'drive': ['v. 驱动，促使', 'payoff feedback drives exploration'],
+      'dumpling': ['n. 饺子', 'eat dumplings plain（不蘸料直接吃饺子）'],
+      'during': ['prep. 在……期间', 'felt stressed during the meeting'],
+      'dynamics': ['n. 动力学', 'evolutionary game dynamics'],
+      'earlier': ['adj. 早先的，之前的', 'Compared to my earlier work...'],
+      'easily': ['adv. 容易地', 'get tired more easily now'],
+      'eat': ['v. 吃（过去式 ate / 分词 eaten）', 'where we eat / feel like eating'],
+      'edible': ['adj. 可食用的，还能吃的', 'it was still edible（虽然做失败了但还能吃）'],
+      'eight': ['num. 八', 'about eight minutes'],
+      'english': ['n. 英语', 'describe it in English'],
+      'even': ['adv. 甚至，即使', 'Even though（虽然，事实）vs Even if（即使，假设）'],
+      'evolutionary': ['adj. 演化的，进化的', 'evolutionary game dynamics'],
+      'exact': ['adj. 准确的，确切的', 'remember the exact word / this exact rule'],
+      'exercise': ['n./v. 锻炼，动作', 'chest exercises（练胸动作）'],
+      'explain': ['v. 解释', 'I\'m trying to explain how...'],
+      'exploration': ['n. 探索', 'individual exploration（个体探索）'],
+      'explore': ['v. 探索', 'who explores under the same rate'],
+      'external': ['adj. 外部的', 'external incentives（外部激励）'],
+      'fail': ['v. 失败', 'even though it failed'],
+      'fall': ['v. 陷入，落下（过去式 fell）', 'fall asleep / fell asleep（入睡）'],
+      'far': ['adv. 远，到……程度', 'As far as I know（据我所知）'],
+      'favorite': ['adj. 最喜欢的', 'left your favorite umbrella'],
+      'feedback': ['n. 反馈', 'payoff feedback（收益反馈）'],
+      'feel': ['v. 感觉（过去式 felt）', 'feel like + V-ing（想做）；feel bad for（替某人难过）'],
+      'find': ['v. 找到（强调结果；过去式 found）', 'look for 是“找的过程”，find 是“找到了”'],
+      'first': ['adv./adj. 首先', 'focuses on the theoretical mechanism first'],
+      'flavor': ['n. 味道，风味', 'sour flavors（酸味）'],
+      'focus': ['v. 聚焦，关注', 'focuses on how...（聚焦于……）'],
+      'framework': ['n. 框架', 'connect this framework to...'],
+      'game': ['n. 博弈，游戏', 'evolutionary games（演化博弈）'],
+      'get': ['v. 变得，回到（过去式 got）', 'get angry（生气）；get tired（变累）；get back（回去）'],
+      'give': ['v. 做，给（过去式 gave）', 'give a presentation（作汇报）；gives clear insights'],
+      'globally': ['adv. 全局地', 'converges to it globally'],
+      'go': ['v. 去（过去式 went）', 'go back for noodles（再去吃面）'],
+      'good': ['adj. 擅长的，好的', 'I\'m good at + 名词/V-ing（我擅长……）'],
+      'great': ['adj. 很棒的', 'the broth is great'],
+      'groupmate': ['n. 同组同学，研友', 'It\'s up to my groupmates...'],
+      'gym': ['n. 健身房', 'go to the gym（去健身房）'],
+      'hand': ['n. 方面，手', 'On the one hand..., on the other hand...（一方面……另一方面……）'],
+      'hard': ['adj. 困难的，吃力的', 'have a hard time + V-ing / It\'s hard for me to...'],
+      'hear': ['v. 听见', 'can\'t hear clearly'],
+      'help': ['v. 帮助', 'helps us isolate the key trade-off'],
+      'henan': ['n. 河南', 'Henan noodle restaurant（河南烩面馆）'],
+      'heuristic': ['n. 启发式规则/经验法则', 'real platforms use simpler heuristics'],
+      'high': ['adj. 高中的，高的', 'since high school（从高中起）'],
+      'honestly': ['adv. 老实说，说实话', 'Honestly, I\'m still not used to...（超自然口语开头）'],
+      'idea': ['n. 主意，了解', 'I have no idea...（我完全不知道……）'],
+      'ideal': ['adj. 理想的', 'the ideal state / corner point'],
+      'incentive': ['n. 激励', 'external incentives（外部激励）'],
+      'individual': ['adj. 个体的', 'individual exploration'],
+      'insight': ['n. 洞察，启发', 'clear analytical insights / lacks insight'],
+      'instant': ['adj. 瞬间的，立即的', 'instant convergence'],
+      'isolate': ['v. 剥离出，单独看清', 'isolate the key trade-off（剥离出核心权衡）'],
+      'junior': ['adj. 低年级的，师弟/师妹的', 'my junior labmate（我的师弟/师妹）'],
+      'key': ['adj. 关键的，核心的', 'the key trade-off'],
+      'know': ['v. 知道', 'As far as I know（据我所知）'],
+      'labmate': ['n. 同实验室同学，师兄弟', 'my junior labmate（比 classmate 更贴切研究生）'],
+      'lack': ['v. 缺乏', 'lacks insight（缺乏启发）'],
+      'lanzhou': ['n. 兰州', 'Lanzhou noodles（兰州拉面）'],
+      'last': ['adj. 最后的，刚才的', 'the last part（最后那部分）'],
+      'leave': ['v. 离开；遗落（过去式 left）', 'left my umbrella beside my chair（把伞落椅子旁了）'],
+      'lemon': ['n. 柠檬', 'the sourness of vinegar over lemon'],
+      'let': ['v. 让', 'Let me think for a second.（救场金句）'],
+      'like': ['prep./v. 像；喜欢', 'I feel like + V-ing（我想吃/想做……）'],
+      'link': ['v. 联系，衔接', 'link my math background to...'],
+      'listen': ['v. 听（不及物，必须加 to）', '口语没听清别说 didn\'t listen it，要说 didn\'t catch that'],
+      'locally': ['adv. 局部地', 'is locally stable（局部稳定）'],
+      'long': ['adj. 长的', 'for a long time（很长时间）'],
+      'look': ['v. 寻找（搭配 for）', 'looked for my medicine（找药，强调找的过程）'],
+      'lunch': ['n. 午饭', 'over lunch（吃午饭的时候）'],
+      'machine': ['n. 器械，机器', 'the Smith machine（健身房史密斯机）'],
+      'mainly': ['adv. 主要地', 'I mainly go to the gym now.'],
+      'make': ['v. 促使，做（过去式 made）', 'What made you switch...?（是什么让你转去……？）'],
+      'master': ['n. 硕士', 'my master\'s work（我硕士阶段的工作）'],
+      'mathematical': ['adj. 数学的', 'mathematical modeling background'],
+      'mean': ['v. 意味着', 'But this doesn\'t mean that...（但这并不意味着……）'],
+      'mechanism': ['n. 机制', 'the theoretical mechanism（理论机制）'],
+      'medicine': ['n. 药', 'looked for my medicine'],
+      'meeting': ['n. 会议，组会', 'missed the meeting / during the meeting'],
+      'mind': ['v. 介意', 'Do you mind biking...?（你介意……吗？）'],
+      'minute': ['n. 分钟', 'about eight minutes'],
+      'miss': ['v. 错过，差点迟到', 'I almost missed the meeting.（别加 am！）'],
+      'model': ['n. 模型', 'our theoretical model is simplified'],
+      'modeling': ['n. 建模', 'mathematical modeling'],
+      'moment': ['n. 片刻', 'for a second / for a moment'],
+      'monitoring': ['n. 监控，监管', 'incentives and monitoring'],
+      'mostly': ['adv. 大多，主要', 'mostly use simpler heuristics'],
+      'much': ['det. 很多（修饰不可数）', 'without much beef'],
+      'multi-agent': ['adj. 多智能体的', 'multi-agent decision-making'],
+      'narrator': ['n. 旁白，故事叙述者', '组会汇报人用 presenter，别用 narrator'],
+      'need': ['n./v. 必要，需要', 'There\'s no need to...（没必要……，别说 It\'s no need）'],
+      'never': ['adv. 从不', 'I never complain about it.'],
+      'new': ['adj. 新的', 'the new labmate / this new project'],
+      'noodle': ['n. 面条', 'Lanzhou noodles / Henan noodle restaurant'],
+      'nothing': ['pron. 没有什么', 'There was nothing wrong with it.（它一直没出毛病）'],
+      'now': ['adv. 现在', 'Now that I think about it, ...（现在回想起来……）'],
+      'often': ['adv. 经常', 'run more often'],
+      'open': ['adj. 营业的，开着的', 'still open after 9 pm'],
+      'other': ['adj. 另一边的，其他的', 'on the other hand（另一方面）'],
+      'over': ['prep. 胜过；在……期间', 'prefer A over B（更喜欢 A 胜过 B）；over lunch（吃午饭时）'],
+      'pan': ['n. 平底锅，小锅', 'I only have a small pan.'],
+      'paper': ['n. 论文', 'in our paper'],
+      'part': ['n. 部分', 'I didn\'t catch the last part.'],
+      'payoff': ['n. 收益', 'payoff feedback（收益反馈）'],
+      'payoff-driven': ['adj. 收益驱动的', 'payoff-driven exploration'],
+      'peer-review': ['n./adj. 同行评审', 'peer-review rule'],
+      'plain': ['adj. 朴素的；原味不蘸料的；直白的', 'eat dumplings plain（直接吃不蘸料）；in plain English（用大白话说）'],
+      'plan': ['v. 计划（后接 to do）', 'I plan to study...（别说 plan doing 或 I\'m plan to）'],
+      'platform': ['n. 平台', 'real / production platforms'],
+      'playground': ['n. 操场', 'run around the playground'],
+      'point': ['n. 点，观点', 'ideal corner point（理想角点）'],
+      'population': ['n. 群体，种群', 'for the population to reach a steady state'],
+      'prefer': ['v. 更喜欢', 'prefer A over B / prefer going to the gym'],
+      'prepare': ['v. 准备', 'be well-prepared（准备充分）'],
+      'presentation': ['n. 汇报，展示', 'give a presentation（作汇报，比 explain PPT 地道）'],
+      'presenter': ['n. 汇报人，主讲人', 'I wasn\'t the presenter（我不是主讲人）'],
+      'press': ['v. 按，压', 'press the button（按按钮）'],
+      'production': ['n./adj. 实际生产环境的', 'production platform（上线运行的真实平台）'],
+      'project': ['n. 课题，项目', 'this new project focuses on...'],
+      'prove': ['v. 证明', 'proves the corner point is locally stable'],
+      'put': ['v. 表达，放', 'I don\'t know how to put it（我不知道该怎么表达）'],
+      'rain': ['n. 雨', 'riding a bike in the rain'],
+      'rainy': ['adj. 下雨的', 'rainy days'],
+      'rate': ['n. 比率，速率', 'total exploration rate（总探索率）'],
+      'rather': ['adv. 宁愿', 'I\'d rather do A than do B（两边都跟动词原形！）'],
+      'reach': ['v. 达到', 'reach a steady state（达到稳态）'],
+      'real': ['adj. 真实的，实际的', 'real platforms'],
+      'remember': ['v. 记得', 'if I remember it right（如果我没记错的话）'],
+      'repeat': ['v. 重复', 'repeat the question'],
+      'research': ['n. 研究', 'my earlier research'],
+      'restaurant': ['n. 餐馆', 'left it at the restaurant'],
+      'reveal': ['v. 揭示', 'reveals the core mechanism'],
+      'ride': ['v. 骑（车）', 'ride a bike / riding in the rain'],
+      'right': ['adv./adj. 正确地；恰当的', 'Right now（目前）；finding the right word（找准确的词）'],
+      'rule': ['n. 规则', 'peer-review rule'],
+      'run': ['v. 跑步', 'I used to run around the playground.'],
+      'same': ['adj. 相同的', 'under the same total exploration rate'],
+      'sauce': ['n. 酱汁，蘸料', 'dipping sauce（蘸料）'],
+      'say': ['v. 说', 'Could you say that again? / What I\'m trying to say is...'],
+      'school': ['n. 学校', 'since high school'],
+      'second': ['n. 一秒钟', 'Let me think for a second.（让我想一秒）'],
+      'see': ['v. 见过（过去分词 seen）', 'Have you seen any...?'],
+      'seven': ['num. 七', 'seven or eight minutes'],
+      'simple': ['adj. 简单的（比较级 simpler）', 'use simpler heuristics'],
+      'simplified': ['adj. 简化的', 'the model is simplified'],
+      'since': ['prep./conj. 自从……以来', 'I\'ve been working out since high school.'],
+      'sleep': ['v. 睡觉（过去式 slept）', 'sleep in（睡懒觉）；fall asleep（入睡）'],
+      'small': ['adj. 小的', 'a small pan（一个小锅）'],
+      'smith': ['n. 史密斯', 'the Smith machine（健身房史密斯机）'],
+      'smooth': ['adj. 顺滑柔和的（形容口感不冲）', 'the smooth sourness of vinegar（醋柔和的酸）'],
+      'solve': ['v. 解决', 'solve collusion completely'],
+      'something': ['pron. 某事，某物', 'There\'s something wrong with...'],
+      'sorry': ['adj. 抱歉', 'Sorry, could you say that again?'],
+      'soup': ['n. 汤', 'dumpling soup（饺子汤）'],
+      'sour': ['adj. 酸的', 'sour flavors（酸味）'],
+      'sourness': ['n. 酸味，酸度', 'the smooth sourness of vinegar'],
+      'speak': ['v. 说（语言）', 'when I speak English'],
+      'stable': ['adj. 稳定的', 'locally stable（局部稳定）'],
+      'start': ['v. 开始', 'since I started my master\'s'],
+      'state': ['n. 状态', 'reach a steady state（达到稳态）'],
+      'steady': ['adj. 稳定的，平稳的', 'steady state（稳态）'],
+      'still': ['adv. 仍然', 'I\'m still not used to...'],
+      'stressed': ['adj. 有压力的，紧张的', 'I felt stressed during the meeting.'],
+      'study': ['v. 研究，学习', 'I plan to study who explores...'],
+      'successful': ['adj. 成功的', 'wasn\'t successful'],
+      'supervisor': ['n. 导师（研究生阶段比 teacher 更地道！）', 'our supervisor got angry'],
+      'sure': ['adj. 确定的', 'I\'m not sure if...（切勿说 I don\'t sure）'],
+      'switch': ['v. 切换，转向', 'switch from running to the gym'],
+      'system': ['n. 系统', 'crowdsourcing systems'],
+      'systematically': ['adv. 系统地', 'test these mechanisms systematically'],
+      'take': ['v. 花费（时间）；带走（过去分词 taken）', 'It takes me 8 minutes to...（切勿加 It\'s！）'],
+      'talk': ['v. 交谈', 'talk with my groupmates'],
+      'test': ['v. 检验，测试', 'test these mechanisms'],
+      'than': ['conj. 比', 'I\'d rather do A than do B'],
+      'theoretical': ['adj. 理论的', 'our theoretical model / mechanism'],
+      'theory': ['n. 理论', 'evolutionary game theory'],
+      'think': ['v. 想，思考（不及物！）', 'Let me think for a second（别说 think it）；Now that I think about it'],
+      'though': ['conj. 虽然，尽管（绝不配 but）', 'Even though..., ...'],
+      'time': ['n. 时间，经历', 'have a hard time + V-ing（做某事很吃力）'],
+      'tired': ['adj. 累的', 'get tired more easily'],
+      'tkde': ['n. IEEE TKDE 顶刊', 'Transactions on Knowledge and Data Engineering'],
+      'today': ['adv. 今天', 'having dumplings today'],
+      'tonight': ['adv. 今晚', 'having dumplings tonight'],
+      'total': ['adj. 总的', 'total exploration rate'],
+      'trade-off': ['n. 权衡，折中', 'isolate the key trade-off'],
+      'try': ['v. 试图，努力（后接 to do）', 'I\'m trying to... / tried to cheer him up'],
+      'turn': ['v. 结果变得', 'it didn\'t turn out well（结果没做好，超地道口语！）'],
+      'umbrella': ['n. 雨伞', 'left my umbrella beside my chair'],
+      'under': ['prep. 在……条件下', 'under the same exploration rate'],
+      'until': ['prep./conj. 直到……才', 'didn\'t fall asleep until three（直到三点才睡着）'],
+      'up': ['adv. 向上；取决于', 'It\'s up to + 人（由某人决定）；cheer him up（安慰他）'],
+      'use': ['v. 使用；过去常（used to）', 'used to + 动词原形（过去常）；be used to + V-ing（习惯）'],
+      'vinegar': ['n. 醋', 'the smooth sourness of vinegar'],
+      'wait': ['v. 等', 'Wait a second'],
+      'want': ['v. 想要', 'want to do'],
+      'water': ['n. 水', 'cold water'],
+      'well': ['adv. 好地', 'didn\'t turn out well（结果不太理想）'],
+      'well-prepared': ['adj. 准备充分的', 'wasn\'t well-prepared（没准备好）'],
+      'winter': ['n. 冬天', 'in winter'],
+      'without': ['prep. 没有，不带', 'even without much beef'],
+      'word': ['n. 单词', 'finding the right word / remember the exact word'],
+      'work': ['v./n. 研究，致力于；工作', 'I\'m working on...（我正在做……）；working out（健身锻炼）'],
+      'worried': ['adj. 担心的', 'I was worried about the new labmate.'],
+      'wrong': ['adj. 出毛病的，错的', 'There was nothing wrong with it.（一直没出毛病）']
+    };
+
+    function lookupDict(rawWord) {
+      const clean = String(rawWord || '').toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, '');
+      if (!clean || STOP_WORDS.has(clean)) return null;
+      if (MINI_DICT[clean]) return { key: clean, entry: MINI_DICT[clean] };
+      const irregular = {
+        'ate': 'eat', 'eaten': 'eat', 'fell': 'fall', 'felt': 'feel', 'found': 'find',
+        'gave': 'give', 'got': 'get', 'left': 'leave', 'made': 'make', 'slept': 'sleep',
+        'took': 'take', 'taken': 'take', 'went': 'go', 'brought': 'bring', 'seen': 'see', 'became': 'become'
+      };
+      if (irregular[clean] && MINI_DICT[irregular[clean]]) {
+        return { key: irregular[clean], entry: MINI_DICT[irregular[clean]] };
+      }
+      const cands = [];
+      if (clean.endsWith('ies')) cands.push(clean.slice(0, -3) + 'y');
+      if (clean.endsWith('es')) cands.push(clean.slice(0, -2), clean.slice(0, -1));
+      if (clean.endsWith('s')) cands.push(clean.slice(0, -1));
+      if (clean.endsWith('ing')) {
+        const stem = clean.slice(0, -3);
+        cands.push(stem, stem + 'e', stem.replace(/(.)\1$/, '$1'));
+      }
+      if (clean.endsWith('ied')) cands.push(clean.slice(0, -3) + 'y');
+      if (clean.endsWith('ed')) {
+        const stem = clean.slice(0, -2);
+        cands.push(stem, stem + 'e', stem.replace(/(.)\1$/, '$1'));
+      }
+      for (const c of cands) {
+        if (MINI_DICT[c]) return { key: c, entry: MINI_DICT[c] };
+      }
+      return null;
+    }
+
+    function renderClickableEn(text) {
+      if (!text) return '';
+      const parts = String(text).split(/([A-Za-z][A-Za-z\-]*[A-Za-z]|[A-Za-z]+)/g);
+      return parts.map(part => {
+        if (/^[A-Za-z]/.test(part) && lookupDict(part)) {
+          const safeWord = part.replace(/[^A-Za-z\-]/g, '');
+          const isActive = state.dictPopup && state.dictPopup.raw.toLowerCase() === safeWord.toLowerCase();
+          return `<span class="dict-word ${isActive ? 'active-word' : ''}" onclick="openDict('${safeWord}')">${esc(part)}</span>`;
+        }
+        return esc(part);
+      }).join('');
+    }
+
+    // =========================================================================
+    // 4. GAME CONTENT DATA (5 Worlds + 4 Drawers)
     // =========================================================================
     const LEVELS = [
       {
@@ -754,10 +1137,9 @@
             id: 'w1_q2',
             type: 'quick',
             pattern: '#61 Let me + 动词',
-            scene: '面试官或外国朋友突然问了一个你需要想 2 秒的问题：“What made you switch from running to the gym?”',
+            scene: '面试官或外国朋友突然问了一个你需要想 2 秒的问题：',
             incoming: 'What made you switch from running to the gym?',
             prompt: '快速接住话茬，为大脑争取思考时间（别用沉默或 “Let me think it”）：',
-            timeLimit: 8,
             options: [
               { text: 'Let me think for a second.', correct: true },
               { text: 'Let me think it a moment.', correct: false },
@@ -792,10 +1174,9 @@
             id: 'w1_q5',
             type: 'quick',
             pattern: '#10 I\'m not sure if + 从句',
-            scene: '研友问你：“Is that Henan noodle restaurant still open after 9 pm?” 你拿不准，怎么自然回复？',
+            scene: '研友问你餐馆还开不开门，你拿不准，怎么自然回复？',
             incoming: 'Is that Henan noodle restaurant still open after 9 pm?',
             prompt: '用缓冲骨架自然回应：',
-            timeLimit: 8,
             options: [
               { text: 'I\'m not sure if it\'s still open, let\'s check.', correct: true },
               { text: 'I\'m not sure is it open or not.', correct: false },
@@ -810,24 +1191,9 @@
             pattern: '🔥 Boss 开口三连 · 救场反射',
             scene: '大声说出下面 3 句，卡壳时用英文救场，不许切回中文！',
             drills: [
-              {
-                tag: '日常救场',
-                zh: '让我想一秒钟……我不确定我记得对不对。',
-                en: 'Let me think for a second. I\'m not sure if I remember it right.',
-                hint: 'Let me... / I\'m not sure if...'
-              },
-              {
-                tag: '组会澄清',
-                zh: '我想说的是，做汇报的不是我，是我的师弟。',
-                en: 'What I\'m trying to say is that I wasn\'t the presenter—my junior labmate was.',
-                hint: 'What I\'m trying to say is that...'
-              },
-              {
-                tag: '申博救场',
-                zh: '抱歉，您能再说一遍问题吗？刚才那句我没听清。',
-                en: 'Sorry, could you say that again? I didn\'t catch the last part.',
-                hint: 'Could you say that again? I didn\'t catch...'
-              }
+              { tag: '日常救场', zh: '让我想一秒钟……我不确定我记得对不对。', en: 'Let me think for a second. I\'m not sure if I remember it right.', hint: 'Let me... / I\'m not sure if...' },
+              { tag: '组会澄清', zh: '我想说的是，做汇报的不是我，是我的师弟。', en: 'What I\'m trying to say is that I wasn\'t the presenter—my junior labmate was.', hint: 'What I\'m trying to say is that...' },
+              { tag: '申博救场', zh: '抱歉，您能再说一遍问题吗？刚才那句我没听清。', en: 'Sorry, could you say that again? I didn\'t catch the last part.', hint: 'Could you say that again? I didn\'t catch...' }
             ]
           }
         ]
@@ -894,10 +1260,9 @@
             id: 'w2_q5',
             type: 'quick',
             pattern: '#9 I\'m not used to + V-ing / 名词',
-            scene: '对方问你：“Do you mind biking in the Chengdu rain?”（你在成都下雨天骑车习惯吗？）',
+            scene: '对方问你在成都下雨天骑车习不习惯：',
             incoming: 'Do you mind biking in the Chengdu rain?',
             prompt: '精准回应“我不习惯在雨里骑车”：',
-            timeLimit: 8,
             options: [
               { text: 'Honestly, I\'m still not used to riding a bike in the rain.', correct: true },
               { text: 'Honestly, I didn\'t use to ride a bike in the rain.', correct: false },
@@ -926,24 +1291,9 @@
             pattern: '🔥 Boss 开口三连 · 骨架 + 动词词块',
             scene: '大声脱口说出以下 3 句，注意绝对不要冒出 It\'s take 或 It\'s no need！',
             drills: [
-              {
-                tag: '校园日常',
-                zh: '一个人骑车回宿舍大概花我八分钟。',
-                en: 'It takes me about eight minutes to ride back to my dorm alone.',
-                hint: 'It takes me ... to ...'
-              },
-              {
-                tag: '健身习惯',
-                zh: '我擅长用史密斯机练胸，但我以前更常跑步。',
-                en: 'I\'m good at chest exercises on the Smith machine, though I used to run more often.',
-                hint: 'I\'m good at... / I used to...'
-              },
-              {
-                tag: '申博迁移',
-                zh: '在我们的模型里，群体达到稳态需要一定时间，没必要假设瞬间收敛。',
-                en: 'In our model, it takes time for the population to reach a steady state, and there\'s no need to assume instant convergence.',
-                hint: 'It takes time for... to... / there\'s no need to...'
-              }
+              { tag: '校园日常', zh: '一个人骑车回宿舍大概花我八分钟。', en: 'It takes me about eight minutes to ride back to my dorm alone.', hint: 'It takes me ... to ...' },
+              { tag: '健身习惯', zh: '我擅长用史密斯机练胸，但我以前更常跑步。', en: 'I\'m good at chest exercises on the Smith machine, though I used to run more often.', hint: 'I\'m good at... / I used to...' },
+              { tag: '申博迁移', zh: '在我们的模型里，群体达到稳态需要一定时间，没必要假设瞬间收敛。', en: 'In our model, it takes time for the population to reach a steady state, and there\'s no need to assume instant convergence.', hint: 'It takes time for... to... / there\'s no need to...' }
             ]
           }
         ]
@@ -985,10 +1335,9 @@
             id: 'w3_q3',
             type: 'quick',
             pattern: '#34 I feel like + V-ing / 名词',
-            scene: '刚开完压抑的组会，研友问你：“We need a good lunch to cheer him up. What do you feel like eating?”',
+            scene: '刚开完压抑的组会，研友问你中午想吃什么安慰师弟：',
             incoming: 'What do you feel like eating?',
             prompt: '自然接招（注意 feel like 后接 V-ing 或名词）：',
-            timeLimit: 8,
             options: [
               { text: 'I feel like having dumplings or Lanzhou noodles today.', correct: true },
               { text: 'I feel like to eat dumplings today.', correct: false },
@@ -1012,7 +1361,7 @@
             id: 'w3_q5',
             type: 'build',
             pattern: '#17 I\'m having a hard time + V-ing',
-            scene: '吐槽宿舍只有一个小锅，做番茄炒蛋火力不够，或者吐槽英文聊天想不起词：',
+            scene: '吐槽英文聊天时脑子里总想不起准确的词：',
             zh: '我说英语的时候，找准确单词让我很吃力。',
             answer: ['I\'m having a hard time', 'finding', 'the right word', 'when I speak English.'],
             distractors: ['to find', 'find'],
@@ -1023,10 +1372,9 @@
             id: 'w3_q6',
             type: 'quick',
             pattern: '#40 I should have + 过去分词',
-            scene: '吃完烩面下雨停了，结果你把最喜欢的伞忘在店里了。回头复盘时怎么懊恼地说“我本该带走伞的”？',
+            scene: '吃完烩面下雨停了，结果把最喜欢的伞忘在店里了：',
             incoming: 'Oh no, you left your favorite umbrella at the restaurant!',
             prompt: '用“本应该做却没做”的骨架回应：',
-            timeLimit: 8,
             options: [
               { text: 'Yeah, I should have checked beside my chair before leaving.', correct: true },
               { text: 'Yeah, I should check beside my chair yesterday.', correct: false },
@@ -1041,24 +1389,9 @@
             pattern: '🔥 Boss 开口三连 · 故事连贯过去时',
             scene: '一口气讲完下面 3 个场景，重点检验“过去时动词”和“真实词块”有没有同时在线：',
             drills: [
-              {
-                tag: '宿舍做饭',
-                zh: '在宿舍里对我来说很难做饭，因为我只有一个小锅。',
-                en: 'It\'s hard for me to cook in my dorm because I only have a small pan.',
-                hint: 'It\'s hard for me to...'
-              },
-              {
-                tag: '组会复盘',
-                zh: '我替师弟感到难过，所以我们午饭时试着安慰他让他开心点。',
-                en: 'I felt bad for my junior labmate, so we tried to cheer him up over lunch.',
-                hint: 'felt bad for... / cheer him up'
-              },
-              {
-                tag: '选择偏好',
-                zh: '比起喝冰水，冬天吃饺子我更愿意喝饺子汤。',
-                en: 'I\'d rather drink dumpling soup than cold water in winter.',
-                hint: 'I\'d rather ... than ...'
-              }
+              { tag: '宿舍做饭', zh: '在宿舍里对我来说很难做饭，因为我只有一个小锅。', en: 'It\'s hard for me to cook in my dorm because I only have a small pan.', hint: 'It\'s hard for me to...' },
+              { tag: '组会复盘', zh: '我替师弟感到难过，所以我们午饭时试着安慰他让他开心点。', en: 'I felt bad for my junior labmate, so we tried to cheer him up over lunch.', hint: 'felt bad for... / cheer him up' },
+              { tag: '选择偏好', zh: '比起喝冰水，冬天吃饺子我更愿意喝饺子汤。', en: 'I\'d rather drink dumpling soup than cold water in winter.', hint: 'I\'d rather ... than ...' }
             ]
           }
         ]
@@ -1083,7 +1416,7 @@
               { text: 'Although it failed, but it still can eat.', correct: false },
               { text: 'Even if it wasn\'t good, but it was okay.', correct: false }
             ],
-            explain: '英文里 Even though 和 but 是死对头，绝对不能出现在同一句里！另外注意：陈述已发生的事实用 even though，假设情况才用 even if。'
+            explain: '英文里 Even though 和 but 是死对头，绝对不能出现在同一句里！陈述已发生的事实用 even though，假设情况才用 even if。'
           },
           {
             id: 'w4_q2',
@@ -1094,16 +1427,15 @@
             answer: ['It\'s not that', 'I dislike running,', 'but', 'I get tired', 'more easily now.'],
             distractors: ['Not because', 'getting tired'],
             fullText: 'It\'s not that I dislike running, but I get tired more easily now.',
-            explain: 'It\'s not that A, but B（不是 A，而是 B）极其适合做精细澄清——既能解释生活偏好，也能在答辩时澄清审稿人/考官的误解！'
+            explain: 'It\'s not that A, but B（不是 A，而是 B）极其适合做精细澄清——生活和答辩两相宜！'
           },
           {
             id: 'w4_q3',
             type: 'quick',
             pattern: '#136 That\'s why + 完整句子',
-            scene: '你刚讲完“兰州拉面几乎没肉但很便宜，而且面和汤很好吃”，想用一句话帅气收尾：',
+            scene: '聊到兰州拉面几乎没肉但便宜且面汤好喝，对方反问你：',
             incoming: 'So you still go back for Lanzhou noodles even without much beef?',
             prompt: '用因果骨架自然接话：',
-            timeLimit: 8,
             options: [
               { text: 'Yeah, the broth is great and it\'s cheap. That\'s why I never complain about it.', correct: true },
               { text: 'Yeah, that\'s why because I like the soup.', correct: false },
@@ -1116,7 +1448,7 @@
             id: 'w4_q4',
             type: 'build',
             pattern: '#23 I\'ve been + V-ing',
-            scene: 'Day 01 你想表达“我从高中起就一直在坚持锻炼”（原话：In my high school I begin my exercise, so it\'s so long time）：',
+            scene: 'Day 01 你想表达“我从高中起就一直在坚持锻炼”：',
             zh: '我从高中开始就一直在锻炼身体。',
             answer: ['I\'ve been', 'working out', 'since', 'high school.'],
             distractors: ['I have work out', 'from'],
@@ -1127,12 +1459,12 @@
             id: 'w4_q5',
             type: 'build',
             pattern: '#129 On the one hand..., on the other hand...',
-            scene: '你在分析健身房 vs 跑步，或者讨论模型简化 vs 现实复杂度时的两面权衡：',
+            scene: '你在讨论模型简化 vs 现实复杂度时的两面权衡：',
             zh: '一方面这个模型很简洁，但另一方面它也带来了清晰的解析洞察。',
             answer: ['On the one hand,', 'the model is simplified,', 'but on the other hand,', 'it gives clear analytical insights.'],
             distractors: ['In one hand,', 'on another hand,'],
             fullText: 'On the one hand, the model is simplified, but on the other hand, it gives clear analytical insights.',
-            explain: '原表 #129 漏了定冠词 the，标准说法是 On THE one hand..., (but) on THE other hand...。答辩和闲聊两相宜！'
+            explain: '标准说法是 On THE one hand..., (but) on THE other hand...（别漏定冠词 the）。'
           },
           {
             id: 'w4_q6',
@@ -1140,24 +1472,9 @@
             pattern: '🔥 Boss 开口三连 · 有层次地讲清观点',
             scene: '把“单句蹦词”升级成“转折 + 因果”的流畅表达：',
             drills: [
-              {
-                tag: '口味辨析',
-                zh: '不是我讨厌酸味，而是我更喜欢醋的酸，而不是柠檬那种冲的酸。',
-                en: 'It\'s not that I dislike sour flavors, but I prefer the smooth sourness of vinegar over lemon.',
-                hint: 'It\'s not that..., but I prefer...'
-              },
-              {
-                tag: '事后回想',
-                zh: '现在回想起来，我在组会上感到压力是因为替新人担心。',
-                en: 'Now that I think about it, I felt stressed during the meeting because I was worried about the new labmate.',
-                hint: 'Now that I think about it, ...'
-              },
-              {
-                tag: '持续经历',
-                zh: '从读研开始，我就一直在研究众包系统和演化博弈。',
-                en: 'I\'ve been working on crowdsourcing systems and evolutionary game dynamics since I started my master\'s.',
-                hint: 'I\'ve been working on ... since ...'
-              }
+              { tag: '口味辨析', zh: '不是我讨厌酸味，而是我更喜欢醋的酸，而不是柠檬那种冲的酸。', en: 'It\'s not that I dislike sour flavors, but I prefer the smooth sourness of vinegar over lemon.', hint: 'It\'s not that..., but I prefer...' },
+              { tag: '事后回想', zh: '现在回想起来，我在组会上感到压力是因为替新人担心。', en: 'Now that I think about it, I felt stressed during the meeting because I was worried about the new labmate.', hint: 'Now that I think about it, ...' },
+              { tag: '持续经历', zh: '从读研开始，我就一直在研究众包系统和演化博弈。', en: 'I\'ve been working on crowdsourcing systems and evolutionary game dynamics since I started my master\'s.', hint: 'I\'ve been working on ... since ...' }
             ]
           }
         ]
@@ -1174,10 +1491,9 @@
             id: 'w5_q1',
             type: 'quick',
             pattern: '#13 I\'m working on + 名词 / #5 I\'m trying to + 动词',
-            scene: '北航杭州面试考官突然打断自我介绍，微笑着问：“In plain English, what are you currently working on?”',
+            scene: '北航杭州面试考官微笑着打断自我介绍，直接用口语问你：',
             incoming: 'In plain English, what are you currently working on?',
             prompt: '用最简练、不背稿的“人话骨架”破题：',
-            timeLimit: 8,
             options: [
               { text: 'Right now, I\'m working on how payoff feedback drives individual exploration and collective adaptation.', correct: true },
               { text: 'Right now, I\'m work on a model about payoff feedback and exploration.', correct: false },
@@ -1212,7 +1528,7 @@
             id: 'w5_q4',
             type: 'bug',
             pattern: '#5 I\'m trying to... / #27 I plan to...',
-            scene: '你向考官说明博士阶段的研究计划和宏任务论文的真实状态（注意如实表述，不夸大）：',
+            scene: '你向考官说明博士阶段的研究计划和建模衔接（注意如实表述，不夸大）：',
             prompt: '选出语法准确、学术口径严谨、且听起来像自然口语的表达：',
             options: [
               { text: 'I\'m trying to link my mathematical modeling background to multi-agent decision-making, and I plan to test these mechanisms systematically.', correct: true },
@@ -1226,10 +1542,9 @@
             id: 'w5_q5',
             type: 'quick',
             pattern: '#94 As far as I know, + 从句',
-            scene: '考官问了一个偏工程部署或你没完全读过的相邻分支文献问题，如何体面回应而不瞎编？',
+            scene: '考官问了一个偏工程部署或你没完全读过的相邻分支问题：',
             incoming: 'Have you seen any production crowdsourcing platform directly deploy this exact peer-review rule?',
             prompt: '用严谨又从容的骨架接住追问：',
-            timeLimit: 8,
             options: [
               { text: 'As far as I know, real platforms use simpler heuristics, so my work focuses on the theoretical mechanism first.', correct: true },
               { text: 'As far as I knowing, I have no idea about real platforms.', correct: false },
@@ -1244,24 +1559,9 @@
             pattern: '👑 终极 Boss · 北航面试 3 问实战',
             scene: '想象对面坐着三位面试教授，深吸一口气，脱口答出下面 3 个必考核心问题：',
             drills: [
-              {
-                tag: '研究主线',
-                zh: '我目前正在研究收益反馈如何驱动个体探索，以及这如何影响群体适应。',
-                en: 'I\'m currently working on how payoff feedback drives individual exploration and how that affects collective adaptation.',
-                hint: 'I\'m currently working on...'
-              },
-              {
-                tag: '硕士到博士衔接',
-                zh: '与我硕士阶段关注外部激励和监管的工作相比，博士阶段我计划研究谁来进行探索。',
-                en: 'Compared to my master\'s work on external incentives and monitoring, I plan to study who explores under the same total exploration rate.',
-                hint: 'Compared to..., I plan to...'
-              },
-              {
-                tag: '回应边界追问',
-                zh: '即使我们的理论模型做了简化，但这并不意味着机制没有启发；它帮助我们看清关键权衡。',
-                en: 'Even though our theoretical model is simplified, this doesn\'t mean that the mechanism lacks insight—it helps us isolate the key trade-off.',
-                hint: 'Even though..., this doesn\'t mean that...'
-              }
+              { tag: '研究主线', zh: '我目前正在研究收益反馈如何驱动个体探索，以及这如何影响群体适应。', en: 'I\'m currently working on how payoff feedback drives individual exploration and how that affects collective adaptation.', hint: 'I\'m currently working on...' },
+              { tag: '硕士到博士衔接', zh: '与我硕士阶段关注外部激励和监管的工作相比，博士阶段我计划研究谁来进行探索。', en: 'Compared to my master\'s work on external incentives and monitoring, I plan to study who explores under the same total exploration rate.', hint: 'Compared to..., I plan to...' },
+              { tag: '回应边界追问', zh: '即使我们的理论模型做了简化，但这并不意味着机制没有启发；它帮助我们看清关键权衡。', en: 'Even though our theoretical model is simplified, this doesn\'t mean that the mechanism lacks insight—it helps us isolate the key trade-off.', hint: 'Even though..., this doesn\'t mean that...' }
             ]
           }
         ]
@@ -1326,26 +1626,81 @@
     ];
 
     // =========================================================================
-    // 3. STATE & PERSISTENCE
+    // 5. STATE, PERSISTENCE, SAVE CODE (SFQ1-...) & LEARNING LOG
     // =========================================================================
-    const STORAGE_KEY = 'speakflow_quest_zishuai_local_v1';
     function loadProgress() {
       const defaults = {
-        xp: 0,
-        completedLevels: {},
-        mistakes: [],
-        masteredPatterns: [],
-        sessionsDone: 0
+        xp: 0, completedLevels: {}, mistakes: [], masteredPatterns: [], sessionsDone: 0,
+        log: { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {} }
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaults;
-        return { ...defaults, ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        const merged = { ...defaults, ...parsed };
+        merged.log = { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {}, ...(parsed.log || {}) };
+        return merged;
       } catch (e) { return defaults; }
     }
 
     function saveProgress() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); } catch (e) {}
+    }
+
+    function nowStamp() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function buildMarkdownReport() {
+      const p = state.progress;
+      const log = p.log || { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {} };
+      const rank = getRank(p.xp);
+      const cleared = Object.keys(p.completedLevels).length;
+      const lines = [];
+      lines.push(`# 口语突围战 · 练习复盘日志（${nowStamp()}）`);
+      lines.push('');
+      lines.push(`- **当前段位**：${rank.title}（${p.xp} XP｜已通关 ${cleared}/5 关｜累计练习 ${p.sessionsDone} 局｜已嘴熟 ${p.masteredPatterns.length} 骨架）`);
+      lines.push(`- **当前错题池（${p.mistakes.length} 题）**：${p.mistakes.length ? p.mistakes.join(', ') : '无'}`);
+
+      const dictEntries = Object.entries(log.dictCounts || {}).sort((a, b) => b[1] - a[1]).slice(0, 15);
+      if (dictEntries.length) {
+        lines.push('');
+        lines.push('## 一、口语高频点查生词');
+        lines.push(dictEntries.map(([w, c]) => `- \`${w}\`（查 ${c} 次）`).join('\n'));
+      }
+
+      if (log.wrongDetails && log.wrongDetails.length) {
+        lines.push('');
+        lines.push('## 二、近期排雷/拼装误选明细');
+        log.wrongDetails.slice(-15).forEach((w, i) => {
+          lines.push(`${i + 1}. **[${w.id}] ${w.pattern}**（${w.time}）`);
+          lines.push(`   - 我的作答：${w.picked}`);
+          lines.push(`   - 正确说法：${w.correct}`);
+        });
+      }
+
+      if (log.speakDetails && log.speakDetails.length) {
+        lines.push('');
+        lines.push('## 三、开口三连自评明细（卡壳/勉强/脱口）');
+        log.speakDetails.slice(-15).forEach((sp, i) => {
+          const tagMap = { retry: '😵 卡壳', ok: '🙂 勉强说通', smooth: '🔥 脱口而出' };
+          lines.push(`${i + 1}. ${tagMap[sp.rating] || sp.rating}｜${sp.tag}（${sp.time}）：${sp.en}`);
+        });
+      }
+
+      if (log.sessions && log.sessions.length) {
+        lines.push('');
+        lines.push('## 四、最近练习记录');
+        log.sessions.slice(-10).forEach(s => {
+          lines.push(`- ${s.time}｜${s.title}｜准确率 ${s.acc}%｜最高连击 ${s.maxCombo}｜+${s.xp} XP`);
+        });
+      }
+
+      lines.push('');
+      lines.push(`> 附当前进度存档码：\`${encodeSaveCode()}\``);
+      return lines.join('\n');
     }
 
     const RANKS = [
@@ -1372,8 +1727,18 @@
       confirmReset: false,
       showSyncPanel: false,
       syncInput: '',
-      syncMsg: null // { ok: boolean, text: string }
+      syncMsg: null,
+      petMood: 'idle',
+      petLine: PET_LINES[currentPet].idle[0],
+      dictPopup: null
     };
+
+    function setPetReaction(mood, customLine = null) {
+      state.petMood = mood;
+      const bank = PET_LINES[currentPet];
+      if (customLine) state.petLine = customLine;
+      else if (bank[mood]) state.petLine = pickRandom(bank[mood]);
+    }
 
     function encodeSaveCode() {
       const payload = {
@@ -1395,14 +1760,12 @@
 
     function decodeSaveCode(raw) {
       const cleaned = String(raw || '').trim().replace(/\s+/g, '');
-      if (!cleaned.startsWith('SFQ1-')) throw new Error('存档码格式不对，应以 SFQ1- 开头');
+      if (!cleaned.startsWith('SFQ1-')) throw new Error('存档码格式不对，口语版应以 SFQ1- 开头');
       let b64 = cleaned.slice(5).replace(/-/g, '+').replace(/_/g, '/');
       while (b64.length % 4) b64 += '=';
       const json = decodeURIComponent(escape(atob(b64)));
       const data = JSON.parse(json);
-      if (!data || data.v !== 1 || typeof data.x !== 'number') {
-        throw new Error('存档内容损坏或版本不兼容');
-      }
+      if (!data || data.v !== 1 || typeof data.x !== 'number') throw new Error('存档内容损坏或版本不兼容');
       return data;
     }
 
@@ -1429,56 +1792,8 @@
     }
 
     // =========================================================================
-    // 4. SESSION ENGINE
+    // 6. SESSION ENGINE
     // =========================================================================
-    function startLevel(levelId) {
-      sfx.click();
-      const lv = LEVELS.find(l => l.id === levelId);
-      if (!lv) return;
-      startSession({
-        mode: 'level',
-        levelId: lv.id,
-        title: lv.title,
-        questions: lv.questions.map(q => prepareQuestion(q))
-      });
-    }
-
-    function startDailyBlitz() {
-      sfx.click();
-      const qMap = getAllQuestions();
-      const allNonSpeak = Object.values(qMap).filter(q => q.type !== 'speak');
-      const mistakeQs = state.progress.mistakes.map(id => qMap[id]).filter(Boolean);
-      const picked = [];
-      const usedIds = new Set();
-
-      shuffle(mistakeQs).slice(0, 3).forEach(q => { picked.push(q); usedIds.add(q.id); });
-      shuffle(allNonSpeak).forEach(q => {
-        if (picked.length < 5 && !usedIds.has(q.id)) { picked.push(q); usedIds.add(q.id); }
-      });
-      const speakQs = Object.values(qMap).filter(q => q.type === 'speak');
-      if (speakQs.length) picked.push(shuffle(speakQs)[0]);
-
-      startSession({
-        mode: 'blitz',
-        levelId: null,
-        title: '⚡ 每日 3 分钟盲盒热身',
-        questions: picked.map(q => prepareQuestion(q))
-      });
-    }
-
-    function startMistakeArena() {
-      sfx.click();
-      const qMap = getAllQuestions();
-      const list = state.progress.mistakes.map(id => qMap[id]).filter(Boolean);
-      if (!list.length) return;
-      startSession({
-        mode: 'mistakes',
-        levelId: null,
-        title: '🩹 错题复活竞技场',
-        questions: shuffle(list).map(q => prepareQuestion(q))
-      });
-    }
-
     function prepareQuestion(q) {
       const copy = JSON.parse(JSON.stringify(q));
       if (copy.type === 'bug' || copy.type === 'quick') {
@@ -1496,8 +1811,38 @@
       return copy;
     }
 
+    function startLevel(levelId) {
+      sfx.click();
+      const lv = LEVELS.find(l => l.id === levelId);
+      if (!lv) return;
+      startSession({ mode: 'level', levelId: lv.id, title: lv.title, questions: lv.questions.map(prepareQuestion) });
+    }
+
+    function startDailyBlitz() {
+      sfx.click();
+      const qMap = getAllQuestions();
+      const allNonSpeak = Object.values(qMap).filter(q => q.type !== 'speak');
+      const mistakeQs = state.progress.mistakes.map(id => qMap[id]).filter(Boolean);
+      const picked = [];
+      const used = new Set();
+      shuffle(mistakeQs).slice(0, 3).forEach(q => { picked.push(q); used.add(q.id); });
+      shuffle(allNonSpeak).forEach(q => { if (picked.length < 5 && !used.has(q.id)) { picked.push(q); used.add(q.id); } });
+      const speakQs = Object.values(qMap).filter(q => q.type === 'speak');
+      if (speakQs.length) picked.push(shuffle(speakQs)[0]);
+      startSession({ mode: 'blitz', levelId: null, title: '⚡ 每日 3 分钟盲盒热身', questions: picked.map(prepareQuestion) });
+    }
+
+    function startMistakeArena() {
+      sfx.click();
+      const qMap = getAllQuestions();
+      const list = state.progress.mistakes.map(id => qMap[id]).filter(Boolean);
+      if (!list.length) return;
+      startSession({ mode: 'mistakes', levelId: null, title: '🩹 错题复活竞技场', questions: shuffle(list).map(prepareQuestion) });
+    }
+
     function startSession({ mode, levelId, title, questions }) {
       clearTimer();
+      state.dictPopup = null;
       state.session = {
         mode, levelId, title, questions,
         idx: 0, hearts: 3, maxHearts: 3,
@@ -1507,6 +1852,7 @@
         selectedOptionIdx: null, shakeWrong: false,
         timeLeft: null, timeLimit: null, timerWaiting: false, timedOut: false
       };
+      setPetReaction('idle');
       state.view = 'play';
       render();
       initQuestionLifecycle();
@@ -1549,7 +1895,6 @@
         };
 
         if (q.incoming) {
-          // Speak synchronously inside the user tap call stack so iPadOS Safari allows TTS playback
           speakText(q.incoming, 0.96, () => {
             bufferHandle = setTimeout(beginCountdown, 350);
           });
@@ -1559,25 +1904,14 @@
       }
     }
 
-    function recordMistake(qId) {
-      if (qId && !state.progress.mistakes.includes(qId)) state.progress.mistakes.push(qId);
-    }
-    function clearMistake(qId) {
-      if (qId) state.progress.mistakes = state.progress.mistakes.filter(id => id !== qId);
-    }
-
-    function handleTimeout() {
-      const s = state.session;
-      const q = s.questions[s.idx];
-      s.answered = true; s.lastCorrect = false; s.combo = 0;
-      s.hearts = Math.max(0, s.hearts - 1); s.shakeWrong = true;
-      recordMistake(q.id); sfx.wrong(); saveProgress(); render();
-    }
+    function recordMistake(qId) { if (qId && !state.progress.mistakes.includes(qId)) state.progress.mistakes.push(qId); }
+    function clearMistake(qId) { if (qId) state.progress.mistakes = state.progress.mistakes.filter(id => id !== qId); }
 
     function selectMcq(optIdx) {
       const s = state.session;
       if (!s || s.answered) return;
       clearTimer();
+      state.dictPopup = null;
       const q = s.questions[s.idx];
       const opt = q.shuffledOptions[optIdx];
       if (!opt) return;
@@ -1590,18 +1924,26 @@
         s.maxCombo = Math.max(s.maxCombo, s.combo);
         s.correctCount += 1;
         const speedBonus = (q.type === 'quick' && s.timeLimit > 0 && s.timeLeft > 0) ? 10 : 0;
-        const comboBonus = Math.min(15, (s.combo - 1) * 5);
-        s.earnedXp += 20 + speedBonus + comboBonus;
+        const gain = 20 + speedBonus + Math.min(15, (s.combo - 1) * 5);
+        s.earnedXp += gain;
         clearMistake(q.id);
-        sfx.correct(s.combo);
+        if (s.combo >= 3) { sfx.comboFever(); setPetReaction('combo'); spawnConfetti(22); }
+        else { sfx.correct(s.combo); setPetReaction('happy'); spawnConfetti(10); }
+        spawnFloatXp('+' + gain + ' XP');
         speakText(opt.text, 0.96);
       } else {
         s.combo = 0;
         s.hearts = Math.max(0, s.hearts - 1);
         s.shakeWrong = true;
         recordMistake(q.id);
-        sfx.wrong();
         const rightOpt = q.shuffledOptions.find(o => o.correct);
+        state.progress.log.wrongDetails.push({
+          id: q.id, pattern: q.pattern, time: nowStamp(),
+          picked: opt.text, correct: rightOpt ? rightOpt.text : ''
+        });
+        if (state.progress.log.wrongDetails.length > 40) state.progress.log.wrongDetails.shift();
+        sfx.wrong();
+        setPetReaction('sad');
         if (rightOpt) speakText(rightOpt.text, 0.92);
       }
       saveProgress();
@@ -1611,16 +1953,17 @@
     function toggleChip(uid) {
       const s = state.session;
       if (!s || s.answered) return;
-      sfx.click();
       const q = s.questions[s.idx];
       const chip = q.pool.find(c => c.uid === uid);
       if (!chip) return;
       if (chip.used) {
         chip.used = false;
         q.selected = q.selected.filter(c => c.uid !== uid);
+        sfx.chipUndo();
       } else {
         chip.used = true;
         q.selected.push(chip);
+        sfx.chipPick(q.selected.length);
       }
       render();
     }
@@ -1628,7 +1971,7 @@
     function removeSelectedChip(posIdx) {
       const s = state.session;
       if (!s || s.answered) return;
-      sfx.click();
+      sfx.chipUndo();
       const q = s.questions[s.idx];
       const removed = q.selected.splice(posIdx, 1)[0];
       if (removed) {
@@ -1641,6 +1984,7 @@
     function checkBuild() {
       const s = state.session;
       if (!s || s.answered) return;
+      state.dictPopup = null;
       const q = s.questions[s.idx];
       if (!q.selected.length) return;
       const userSeq = q.selected.map(c => c.text);
@@ -1652,15 +1996,24 @@
         s.combo += 1;
         s.maxCombo = Math.max(s.maxCombo, s.combo);
         s.correctCount += 1;
-        s.earnedXp += 25 + Math.min(15, (s.combo - 1) * 5);
+        const gain = 25 + Math.min(15, (s.combo - 1) * 5);
+        s.earnedXp += gain;
         clearMistake(q.id);
-        sfx.correct(s.combo);
+        if (s.combo >= 3) { sfx.comboFever(); setPetReaction('combo'); spawnConfetti(22); }
+        else { sfx.correct(s.combo); setPetReaction('happy'); spawnConfetti(12); }
+        spawnFloatXp('+' + gain + ' XP');
       } else {
         s.combo = 0;
         s.hearts = Math.max(0, s.hearts - 1);
         s.shakeWrong = true;
         recordMistake(q.id);
+        state.progress.log.wrongDetails.push({
+          id: q.id, pattern: q.pattern, time: nowStamp(),
+          picked: userSeq.join(' '), correct: q.fullText
+        });
+        if (state.progress.log.wrongDetails.length > 40) state.progress.log.wrongDetails.shift();
         sfx.wrong();
+        setPetReaction('sad');
       }
       speakText(q.fullText, 0.94);
       saveProgress();
@@ -1670,10 +2023,11 @@
     function revealSpeak() {
       const s = state.session;
       if (!s) return;
-      sfx.click();
+      sfx.reveal();
       const q = s.questions[s.idx];
       q.revealed = true;
       const curDrill = q.drills[q.drillIdx];
+      setPetReaction('idle', '听一遍地道读音再跟读，不认识的词可以直接点查哦～');
       if (curDrill) speakText(curDrill.en, 0.94);
       render();
     }
@@ -1681,14 +2035,23 @@
     function rateSpeak(level) {
       const s = state.session;
       if (!s) return;
+      state.dictPopup = null;
       const q = s.questions[s.idx];
+      const curDrill = q.drills[q.drillIdx];
+      if (curDrill) {
+        state.progress.log.speakDetails.push({ time: nowStamp(), tag: curDrill.tag, en: curDrill.en, rating: level });
+        if (state.progress.log.speakDetails.length > 30) state.progress.log.speakDetails.shift();
+      }
       q.ratings.push(level);
       if (level === 'smooth') {
-        s.combo += 1; s.maxCombo = Math.max(s.maxCombo, s.combo); s.earnedXp += 15; sfx.correct(s.combo);
+        s.combo += 1; s.maxCombo = Math.max(s.maxCombo, s.combo); s.earnedXp += 15;
+        if (s.combo >= 3) { sfx.comboFever(); setPetReaction('combo'); spawnConfetti(18); }
+        else { sfx.correct(s.combo); setPetReaction('happy'); spawnConfetti(10); }
+        spawnFloatXp('+15 XP');
       } else if (level === 'ok') {
-        s.earnedXp += 10; sfx.click();
+        s.earnedXp += 10; sfx.click(); setPetReaction('idle', '说通就是胜利！再跟读一遍会更顺～');
       } else {
-        recordMistake(q.id); sfx.wrong();
+        recordMistake(q.id); sfx.wrong(); setPetReaction('sad', '卡壳的句型已经收进复活池，明天热身帮你练顺！');
       }
 
       if (q.drillIdx < q.drills.length - 1) {
@@ -1710,10 +2073,12 @@
       if (!s) return;
       sfx.click();
       clearTimer();
+      state.dictPopup = null;
       if (s.idx < s.questions.length - 1) {
         s.idx += 1; s.answered = false; s.lastCorrect = null;
         s.selectedOptionIdx = null; s.shakeWrong = false;
         s.timedOut = false; s.timerWaiting = false;
+        setPetReaction('idle');
         render();
         initQuestionLifecycle();
       } else {
@@ -1723,16 +2088,18 @@
 
     function finishSession() {
       clearTimer();
+      state.dictPopup = null;
       const s = state.session;
       const acc = Math.round((s.correctCount / Math.max(1, s.totalScorable)) * 100);
       const stars = acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
-      const bonusXp = stars === 3 ? 30 : stars === 2 ? 15 : 5;
-      s.earnedXp += bonusXp;
+      s.earnedXp += (stars === 3 ? 30 : stars === 2 ? 15 : 5);
       s.finalAcc = acc;
       s.finalStars = stars;
 
       state.progress.xp += s.earnedXp;
       state.progress.sessionsDone += 1;
+      state.progress.log.sessions.push({ time: nowStamp(), title: s.title, acc, maxCombo: s.maxCombo, xp: s.earnedXp });
+      if (state.progress.log.sessions.length > 25) state.progress.log.sessions.shift();
       if (s.mode === 'level' && s.levelId) {
         const prev = state.progress.completedLevels[s.levelId];
         state.progress.completedLevels[s.levelId] = {
@@ -1742,28 +2109,73 @@
       }
       saveProgress();
       sfx.win();
+      setPetReaction('win', stars === 3 ? '三星满星通关！现在开口聊英语绝对顺滑！' : '顺利通关！快把刚练的 2–3 个骨架用进实战聊天里～');
+      spawnConfetti(38);
       state.view = 'result';
       render();
     }
 
     function quitToHome() {
       clearTimer();
+      state.dictPopup = null;
       if (ttsSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
       sfx.click();
       state.view = 'home';
       state.session = null;
+      setPetReaction('idle');
       render();
     }
 
     // =========================================================================
-    // 5. RENDERING
+    // 7. RENDERING
     // =========================================================================
     function esc(str) {
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderPetBar(customLine = null) {
+      const line = customLine || state.petLine;
+      const otherLabel = currentPet === 'penguin' ? '换 🐶' : '换 🐧';
+      return `
+        <div class="pet-stage mood-${state.petMood}">
+          <div class="pet-wrap">
+            <div class="pet-avatar" onclick="pokePet()" title="戳一戳 ${esc(PET_LINES[currentPet].name)}">
+              ${renderPetSvg(currentPet, state.petMood)}
+            </div>
+            <button onclick="switchPet()" class="pet-switch-btn">${otherLabel}</button>
+          </div>
+          <div class="speech-bubble">
+            <div class="text-xs bold txt-accent" style="margin-bottom:2px">${esc(PET_LINES[currentPet].name)}</div>
+            <div>${esc(line)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDictPopover() {
+      const root = document.getElementById('dict-root');
+      if (!root) return;
+      const d = state.dictPopup;
+      if (!d) { root.innerHTML = ''; return; }
+      root.innerHTML = `
+        <div class="dict-backdrop" onclick="closeDict()"></div>
+        <div class="dict-popover" role="dialog">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="text-base bold mono txt-accent">${esc(d.raw)}</span>
+              ${d.key !== d.raw.toLowerCase() ? `<span class="pill mono">原形：${esc(d.key)}</span>` : ''}
+            </div>
+            <div style="display:flex;gap:6px">
+              ${ttsSupported ? `<button onclick="speakDictWord()" class="btn btn-secondary">🔊 发音</button>` : ''}
+              <button onclick="closeDict()" class="btn btn-secondary">✕</button>
+            </div>
+          </div>
+          <div class="text-sm bold">${esc(d.meaning)}</div>
+          <div class="tag-box" style="color:var(--fg)"><b>口语搭配：</b>${esc(d.usage)}</div>
+        </div>
+      `;
     }
 
     function renderTopBar() {
@@ -1779,20 +2191,18 @@
                 <span class="pill">${esc(rank.title)}</span>
               </div>
               <div class="xp-row">
-                <div class="bar-track" style="width:140px">
-                  <div class="bar-fill" style="width:${rank.pct}%"></div>
-                </div>
+                <div class="bar-track" style="width:130px"><div class="bar-fill" style="width:${rank.pct}%"></div></div>
                 <span class="text-xs muted mono">${state.progress.xp} XP · ${cleared}/5 关</span>
               </div>
             </div>
           </div>
 
           <div class="nav-actions">
-            <button onclick="switchTab('home')" class="btn ${state.view === 'home' ? 'btn-primary' : ''}">🗺️ 闯关地图</button>
-            <button onclick="switchTab('drawers')" class="btn ${state.view === 'drawers' ? 'btn-primary' : ''}">🧰 4 抽屉急救卡</button>
-            <button onclick="cyclePace()" class="btn" title="切换快速救场题的计时节奏">${esc(getPaceObj().label)}</button>
-            <button onclick="toggleSyncPanel()" class="btn ${state.showSyncPanel ? 'btn-primary' : ''}" title="导出或导入跨设备存档码">💾 存档</button>
-            <button onclick="toggleTheme()" class="btn" title="切换浅色/深色主题">${currentTheme === 'dark' ? '☀️ 浅色' : '🌙 深色'}</button>
+            <button onclick="switchTab('home')" class="btn ${state.view === 'home' ? 'btn-primary' : ''}">🗺️ 闯关</button>
+            <button onclick="switchTab('drawers')" class="btn ${state.view === 'drawers' ? 'btn-primary' : ''}">🧰 4 抽屉卡</button>
+            <button onclick="cyclePace()" class="btn" title="切换快速救场题计时节奏">${esc(getPaceObj().label)}</button>
+            <button onclick="toggleSyncPanel()" class="btn ${state.showSyncPanel ? 'btn-accent' : ''}" title="跨设备存档码与复盘日志">💾 存档/日志</button>
+            <button onclick="toggleTheme()" class="btn" title="切换浅色/深色">${currentTheme === 'dark' ? '☀️' : '🌙'}</button>
             <button onclick="toggleSound()" class="btn" title="音效开关">${soundEnabled ? '🔊' : '🔇'}</button>
           </div>
         </header>
@@ -1802,6 +2212,40 @@
     function renderHome() {
       const mCount = state.progress.mistakes.length;
       const totalStars = Object.values(state.progress.completedLevels).reduce((acc, v) => acc + v.stars, 0);
+      const logSummary = state.progress.log || { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {} };
+      const dictTotal = Object.keys(logSummary.dictCounts || {}).length;
+
+      const syncPanelHtml = state.showSyncPanel ? `
+        <section class="card card-primary anim-pop" style="padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="text-sm bold">💾 存档同步 & 📊 口语复盘日志</span>
+            <button onclick="toggleSyncPanel()" class="btn btn-secondary">收起</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="text-xs muted">① 导出学习复盘日志（含误选明细、开口自评与点查生词，直接粘给我帮你针对调题或存 Obsidian）</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button onclick="copyLearningLog()" class="btn btn-primary">📊 一键复制复盘日志</button>
+              <button onclick="clearLearningLog()" class="btn btn-secondary">🧹 清空历史日志</button>
+              <span class="text-xs muted mono">已记：${logSummary.sessions.length} 局 · ${logSummary.wrongDetails.length} 错选 · ${logSummary.speakDetails.length} 开口 · ${dictTotal} 查词</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border-soft)">
+            <span class="text-xs muted">② 导出跨设备存档码：复制发到微信/备忘录在电脑 ↔ iPad 间同步</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="export-code-input" type="text" readonly value="${esc(encodeSaveCode())}" onclick="this.select()" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:2px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
+              <button onclick="copySaveCode()" class="btn btn-accent">📋 复制存档码</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border-soft)">
+            <span class="text-xs muted">③ 导入其他设备的存档码：粘贴后点击恢复</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="import-code-input" type="text" value="${esc(state.syncInput)}" oninput="onSyncInput(this.value)" placeholder="粘贴以 SFQ1- 开头的存档码…" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:2px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
+              <button onclick="applySaveCode()" class="btn btn-primary">📥 导入恢复</button>
+            </div>
+          </div>
+          ${state.syncMsg ? `<div class="text-xs bold ${state.syncMsg.ok ? 'txt-success' : 'txt-error'}">${esc(state.syncMsg.text)}</div>` : ''}
+        </section>
+      ` : '';
 
       const levelCards = LEVELS.map(lv => {
         const rec = state.progress.completedLevels[lv.id];
@@ -1812,7 +2256,7 @@
             <div style="display:flex;flex-direction:column;gap:8px">
               <div style="display:flex;justify-content:space-between;align-items:center">
                 <span class="pill mono">WORLD 0${lv.num}</span>
-                <div style="font-size:16px;letter-spacing:2px">${starHtml}</div>
+                <div style="font-size:17px;letter-spacing:2px">${starHtml}</div>
               </div>
               <div>
                 <div class="text-base bold">${esc(lv.title)}</div>
@@ -1823,49 +2267,23 @@
                 ${lv.patterns.map(p => `<span class="pattern-chip mono">${esc(p)}</span>`).join('')}
               </div>
             </div>
-
             <div class="divider-top">
               <span class="text-xs muted">${lv.questions.length} 小节 · 约 3–5 分钟</span>
-              <button onclick="startLevel('${lv.id}')" class="btn btn-primary">
-                ${rec ? '再刷拿满星 →' : '开始闯关 →'}
-              </button>
+              <button onclick="startLevel('${lv.id}')" class="btn btn-primary">${rec ? '再刷拿满星 →' : '开始闯关 →'}</button>
             </div>
           </div>
         `;
       }).join('');
 
-      const syncPanelHtml = state.showSyncPanel ? `
-        <section class="card card-primary anim-pop" style="padding:16px 18px;display:flex;flex-direction:column;gap:12px">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <span class="text-sm bold">💾 跨设备存档码同步（电脑 ↔ iPad）</span>
-            <button onclick="toggleSyncPanel()" class="btn btn-secondary">收起</button>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            <span class="text-xs muted">① 导出当前进度：复制下面这串存档码，发到微信/备忘录即可带到另一台设备</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <input id="export-code-input" type="text" readonly value="${esc(encodeSaveCode())}" onclick="this.select()" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
-              <button onclick="copySaveCode()" class="btn btn-primary">📋 一键复制</button>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border-soft)">
-            <span class="text-xs muted">② 导入其他设备的存档码：粘贴后点击恢复（会覆盖当前设备进度）</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <input id="import-code-input" type="text" value="${esc(state.syncInput)}" oninput="onSyncInput(this.value)" placeholder="粘贴以 SFQ1- 开头的存档码…" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
-              <button onclick="applySaveCode()" class="btn btn-success">📥 导入恢复</button>
-            </div>
-          </div>
-          ${state.syncMsg ? `<div class="text-xs bold ${state.syncMsg.ok ? 'txt-success' : 'txt-error'}">${esc(state.syncMsg.text)}</div>` : ''}
-        </section>
-      ` : '';
-
       return `
         ${renderTopBar()}
         ${syncPanelHtml}
+        ${renderPetBar()}
 
         <section class="hero-grid anim-pop">
           <div class="card card-primary blitz-card">
             <div style="display:flex;flex-direction:column;gap:6px">
-              <span class="text-xs bold txt-primary">⚡ 零决策成本 · 每天开口前必玩</span>
+              <span class="text-xs bold txt-accent">⚡ 零决策成本 · 每天开口前必玩</span>
               <div class="text-lg bold">每日 3 分钟盲盒热身</div>
               <div class="text-xs muted" style="line-height:1.6">
                 不用自己定计划！自动混抽 5 道快节奏排雷/拼装/快速救场 + 1 组开口三连，打完立刻进入你的 15 分钟英文语音聊天。
@@ -1894,7 +2312,7 @@
         <section style="display:flex;flex-direction:column;gap:12px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
             <span class="text-xs bold muted" style="letter-spacing:0.05em">5 大主线关卡（按你的真实痛点递增）</span>
-            <span class="text-xs muted">覆盖 175 句最值钱的 30 个核心骨架</span>
+            <span class="text-xs muted">对话句、参考句和抽屉卡里带虚线词均可点查 📖</span>
           </div>
           <div class="levels-grid">${levelCards}</div>
         </section>
@@ -1926,9 +2344,7 @@
 
       if (q.type === 'bug' || q.type === 'quick') {
         const optsHtml = q.shuffledOptions.map((opt, i) => {
-          let cls = '';
-          let keyCls = '';
-          let keyLabel = String.fromCharCode(65 + i);
+          let cls = '', keyCls = '', keyLabel = String.fromCharCode(65 + i);
           if (s.answered) {
             if (opt.correct) { cls = 'is-correct'; keyCls = 'ok'; keyLabel = '✓'; }
             else if (i === s.selectedOptionIdx) { cls = 'is-wrong'; keyCls = 'bad'; keyLabel = '✕'; }
@@ -1937,28 +2353,28 @@
           return `
             <button onclick="selectMcq(${i})" ${s.answered ? 'disabled' : ''} class="mcq-opt ${cls}">
               <span class="opt-key mono ${keyCls}">${keyLabel}</span>
-              <span class="text-sm bold" style="font-weight:500">${esc(opt.text)}</span>
+              <span class="text-sm" style="font-weight:500">${esc(opt.text)}</span>
             </button>
           `;
         }).join('');
 
         const quickTimerRow = (s.timeLimit > 0) ? `
-            <div style="display:flex;align-items:center;gap:10px;padding-top:2px">
-              <div class="bar-track" style="flex:1;background:var(--card)">
-                <div id="quick-timer-bar" class="bar-fill warn" style="width:${((s.timeLeft ?? s.timeLimit) / s.timeLimit) * 100}%"></div>
-              </div>
-              <span id="quick-timer-label" class="text-xs bold mono txt-warning" style="min-width:60px;text-align:right">${s.timerWaiting ? '🎧 听题中' : (s.timedOut ? '可继续选' : (s.timeLeft ?? s.timeLimit).toFixed(1) + 's')}</span>
+          <div style="display:flex;align-items:center;gap:10px;padding-top:2px">
+            <div class="bar-track" style="flex:1;background:var(--card)">
+              <div id="quick-timer-bar" class="bar-fill warn" style="width:${((s.timeLeft ?? s.timeLimit) / s.timeLimit) * 100}%"></div>
             </div>
-            <div id="quick-timeout-note" class="text-xs muted" style="display:${s.timedOut && !s.answered ? 'block' : 'none'}">⏳ 超过建议时间：放心看完再选（不扣血，仅少 10 XP 加速加分）</div>
+            <span id="quick-timer-label" class="text-xs bold mono txt-warning" style="min-width:60px;text-align:right">${s.timerWaiting ? '🎧 听题中' : (s.timedOut ? '可继续选' : (s.timeLeft ?? s.timeLimit).toFixed(1) + 's')}</span>
+          </div>
+          <div id="quick-timeout-note" class="text-xs muted" style="display:${s.timedOut && !s.answered ? 'block' : 'none'}">⏳ 超过建议时间：放心看完再选（不扣血，仅少 10 XP 加速加分）</div>
         ` : `<div class="text-xs muted">🌿 当前为不限时模式，安心看清每个选项再作答</div>`;
 
         const quickHeader = q.type === 'quick' ? `
           <div class="incoming-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-              <span class="text-xs bold muted">🗣️ 对方刚刚对你说：</span>
-              ${ttsSupported ? `<button onclick="speakIncoming()" class="btn">🔊 再听一遍 (R)</button>` : ''}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="text-xs bold muted">🗣️ 对方刚刚对你说（点带虚线词可查 📖）：</span>
+              ${ttsSupported ? `<button onclick="speakIncoming()" class="btn btn-secondary">🔊 再听一遍 (R)</button>` : ''}
             </div>
-            <div class="text-base bold">“${esc(q.incoming)}”</div>
+            <div class="text-base bold" style="line-height:1.7">“${renderClickableEn(q.incoming)}”</div>
             ${quickTimerRow}
           </div>
         ` : '';
@@ -1970,9 +2386,7 @@
         `;
       } else if (q.type === 'build') {
         const selectedChips = q.selected.length
-          ? q.selected.map((c, pos) => `
-              <button onclick="removeSelectedChip(${pos})" ${s.answered ? 'disabled' : ''} class="word-chip picked">${esc(c.text)}</button>
-            `).join('')
+          ? q.selected.map((c, pos) => `<button onclick="removeSelectedChip(${pos})" ${s.answered ? 'disabled' : ''} class="word-chip picked">${esc(c.text)}</button>`).join('')
           : `<span class="text-xs muted">点击下方词块按顺序拼出地道英文……</span>`;
 
         const poolChips = q.pool.map(c => `
@@ -1984,13 +2398,8 @@
             <span class="text-xs bold muted">中文意图：</span>
             <div class="text-base bold">${esc(q.zh)}</div>
           </div>
-
-          <div class="dropzone ${s.answered ? (s.lastCorrect ? 'ok' : 'bad') : ''}">
-            ${selectedChips}
-          </div>
-
+          <div class="dropzone ${s.answered ? (s.lastCorrect ? 'ok' : 'bad') : ''}">${selectedChips}</div>
           <div class="chip-pool">${poolChips}</div>
-
           ${!s.answered ? `
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:4px">
               <span class="text-xs muted">⚠️ 词池里混有干扰芯片，不需要全用完</span>
@@ -2002,8 +2411,8 @@
         const cur = q.drills[q.drillIdx];
         const dots = q.drills.map((d, i) => {
           let style = 'background:var(--secondary);color:var(--muted)';
-          if (i < q.drillIdx) style = 'background:var(--success);color:var(--success-fg)';
-          else if (i === q.drillIdx) style = 'background:var(--primary);color:var(--primary-fg)';
+          if (i < q.drillIdx) style = 'background:var(--primary);color:#ffffff';
+          else if (i === q.drillIdx) style = 'background:var(--accent);color:#ffffff';
           return `<span class="pill" style="${style}">${i + 1}. ${esc(d.tag)}</span>`;
         }).join('');
 
@@ -2012,7 +2421,7 @@
             <div style="display:flex;flex-wrap:wrap;gap:8px">${dots}</div>
             <div class="incoming-box">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-                <span class="text-xs bold txt-primary">第 ${q.drillIdx + 1}/${q.drills.length} 句 · ${esc(cur.tag)}</span>
+                <span class="text-xs bold txt-accent">第 ${q.drillIdx + 1}/${q.drills.length} 句 · ${esc(cur.tag)}</span>
                 <span class="pattern-chip mono" style="background:var(--card);border:1px solid var(--border)">骨架提示：${esc(cur.hint)}</span>
               </div>
               <div class="text-lg bold">${esc(cur.zh)}</div>
@@ -2020,13 +2429,13 @@
             </div>
 
             ${!q.revealed ? `
-              <button onclick="revealSpeak()" class="btn btn-primary btn-lg" style="width:100%">我说完了，揭晓地道参考并听读音 🔊 (Enter)</button>
+              <button onclick="revealSpeak()" class="btn btn-accent btn-lg" style="width:100%">我说完了，揭晓地道参考并听读音 🔊 (Enter)</button>
             ` : `
               <div class="speak-reveal anim-pop">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
                   <div style="flex:1;min-width:200px">
-                    <span class="text-xs bold txt-primary">地道参考表达：</span>
-                    <div class="text-base bold" style="margin-top:4px">${esc(cur.en)}</div>
+                    <span class="text-xs bold txt-accent">地道参考表达（点击任意带虚线词可查 📖）：</span>
+                    <div class="text-base bold" style="margin-top:4px;line-height:1.75">${renderClickableEn(cur.en)}</div>
                   </div>
                   ${ttsSupported ? `
                     <div style="display:flex;gap:6px;flex-shrink:0">
@@ -2039,7 +2448,7 @@
                 <div class="rate-grid">
                   <button onclick="rateSpeak('retry')" class="btn" style="border-color:var(--error);color:var(--error);padding:10px">😵 卡壳，放错题池</button>
                   <button onclick="rateSpeak('ok')" class="btn" style="border-color:var(--warning);color:var(--warning);padding:10px">🙂 勉强说通 (+10 XP)</button>
-                  <button onclick="rateSpeak('smooth')" class="btn btn-success" style="padding:10px">🔥 脱口而出 (+15 XP)</button>
+                  <button onclick="rateSpeak('smooth')" class="btn btn-primary" style="padding:10px">🔥 脱口而出 (+15 XP)</button>
                 </div>
               </div>
             `}
@@ -2065,7 +2474,7 @@
               </span>
               ${ttsSupported && rightText ? `<button onclick="speakRight()" class="btn btn-secondary">🔊 跟读正确句 (R)</button>` : ''}
             </div>
-            ${!s.lastCorrect && rightText ? `<div class="text-sm bold">正确说法：${esc(rightText)}</div>` : ''}
+            ${rightText ? `<div class="text-sm bold" style="line-height:1.7">地道表达（点词可查）：${renderClickableEn(rightText)}</div>` : ''}
             <div class="text-xs muted">${esc(q.explain)}</div>
           </div>
         `;
@@ -2083,20 +2492,21 @@
               <div class="bar-track"><div class="bar-fill" style="width:${progressPct}%"></div></div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
-              ${s.combo >= 2 ? `<span class="text-xs bold txt-warning">🔥×${s.combo}</span>` : ''}
-              <div style="font-size:16px;letter-spacing:3px" title="生命值">${heartsHtml}</div>
+              ${s.combo >= 2 ? `<span class="pill" style="background:rgba(255,200,0,0.2);color:var(--warning)">🔥×${s.combo}</span>` : ''}
+              <div style="font-size:17px;letter-spacing:3px">${heartsHtml}</div>
             </div>
           </div>
 
+          ${renderPetBar()}
+
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-            <span class="pill pill-primary">${typeBadgeMap[q.type]}</span>
+            <span class="pill pill-accent">${typeBadgeMap[q.type]}</span>
             <span class="pattern-chip mono" style="background:var(--content);border:1px solid var(--border)">${esc(q.pattern)}</span>
           </div>
 
           <p class="scene-quote">${esc(q.scene)}</p>
 
           <div style="display:flex;flex-direction:column;gap:12px">${bodyHtml}</div>
-
           ${feedbackHtml}
 
           ${s.answered ? `
@@ -2114,44 +2524,19 @@
       const s = state.session;
       const rank = getRank(state.progress.xp);
       const starHtml = [1, 2, 3].map(n =>
-        `<span style="font-size:34px" class="${n <= s.finalStars ? 'star-on' : 'star-off'}">★</span>`
+        `<span style="font-size:36px" class="${n <= s.finalStars ? 'star-on' : 'star-off'}">★</span>`
       ).join('');
-
       const nextLvIdx = s.levelId ? LEVELS.findIndex(l => l.id === s.levelId) + 1 : -1;
       const nextLv = (nextLvIdx > 0 && nextLvIdx < LEVELS.length) ? LEVELS[nextLvIdx] : null;
 
-      const syncPanelHtml = state.showSyncPanel ? `
-        <section class="card card-primary anim-pop" style="padding:16px 18px;display:flex;flex-direction:column;gap:12px">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <span class="text-sm bold">💾 跨设备存档码同步（电脑 ↔ iPad）</span>
-            <button onclick="toggleSyncPanel()" class="btn btn-secondary">收起</button>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            <span class="text-xs muted">① 导出当前进度：复制下面这串存档码，发到微信/备忘录即可带到另一台设备</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <input id="export-code-input" type="text" readonly value="${esc(encodeSaveCode())}" onclick="this.select()" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
-              <button onclick="copySaveCode()" class="btn btn-primary">📋 一键复制</button>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border-soft)">
-            <span class="text-xs muted">② 导入其他设备的存档码：粘贴后点击恢复（会覆盖当前设备进度）</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <input id="import-code-input" type="text" value="${esc(state.syncInput)}" oninput="onSyncInput(this.value)" placeholder="粘贴以 SFQ1- 开头的存档码…" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
-              <button onclick="applySaveCode()" class="btn btn-success">📥 导入恢复</button>
-            </div>
-          </div>
-          ${state.syncMsg ? `<div class="text-xs bold ${state.syncMsg.ok ? 'txt-success' : 'txt-error'}">${esc(state.syncMsg.text)}</div>` : ''}
-        </section>
-      ` : '';
-
       return `
         ${renderTopBar()}
-        ${syncPanelHtml}
-        <div class="card anim-pop" style="padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:20px">
+        <div class="card anim-pop" style="padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:18px">
+          <div class="pet-avatar lg" onclick="pokePet()">${renderPetSvg(currentPet, 'win')}</div>
           <div>
             <div style="letter-spacing:6px">${starHtml}</div>
             <h2 style="margin:8px 0 6px;font-size:22px">通关完成！${esc(s.title)}</h2>
-            <p class="text-xs muted" style="margin:0">现在立刻去用英语聊 15 分钟，把刚热身完的 2–3 个骨架直接用出去，效果翻倍。</p>
+            <p class="text-xs muted" style="margin:0">${esc(state.petLine)}</p>
           </div>
 
           <div class="stat-grid">
@@ -2161,7 +2546,7 @@
             </div>
             <div class="stat-box">
               <div class="text-xs muted">准确率</div>
-              <div class="mono bold txt-success" style="font-size:22px;margin-top:4px">${s.finalAcc}%</div>
+              <div class="mono bold txt-accent" style="font-size:22px;margin-top:4px">${s.finalAcc}%</div>
             </div>
             <div class="stat-box">
               <div class="text-xs muted">最高连击</div>
@@ -2169,7 +2554,7 @@
             </div>
           </div>
 
-          <div style="max-width:420px;width:100%;margin:0 auto;padding:14px;border-radius:12px;background:var(--secondary);display:flex;flex-direction:column;gap:6px">
+          <div style="max-width:420px;width:100%;margin:0 auto;padding:14px;border-radius:14px;background:var(--secondary);display:flex;flex-direction:column;gap:6px">
             <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
               <span>当前段位：${esc(rank.title)}</span>
               <span class="mono">${state.progress.xp} / ${rank.next} XP</span>
@@ -2192,9 +2577,7 @@
     function renderDrawers() {
       const curDrawer = DRAWERS.find(d => d.id === state.activeDrawer) || DRAWERS[0];
       const tabs = DRAWERS.map(d => `
-        <button onclick="selectDrawer('${d.id}')" class="btn ${d.id === curDrawer.id ? 'btn-primary' : ''}">
-          ${esc(d.title)}
-        </button>
+        <button onclick="selectDrawer('${d.id}')" class="btn ${d.id === curDrawer.id ? 'btn-accent' : ''}">${esc(d.title)}</button>
       `).join('');
 
       const rows = curDrawer.items.map((item, idx) => {
@@ -2204,14 +2587,16 @@
             <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                 <span class="pattern-chip mono muted">${esc(item.num)}</span>
-                <span class="text-sm bold mono txt-primary">${state.drawerHideEn ? '••••••（看中文脱口说出骨架）' : esc(item.skel)}</span>
+                <span class="text-sm bold mono txt-accent">${state.drawerHideEn ? '••••••（看中文脱口说出骨架）' : esc(item.skel)}</span>
               </div>
               <div class="text-xs muted">${esc(item.zh)}</div>
-              <div class="text-sm bold ${state.drawerHideEn ? 'blur-en' : ''}" style="font-weight:500">${esc(item.ex)}</div>
+              <div class="text-sm ${state.drawerHideEn ? 'blur-en' : ''}" style="font-weight:500;line-height:1.7">
+                ${state.drawerHideEn ? esc(item.ex) : renderClickableEn(item.ex)}
+              </div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
               ${ttsSupported ? `<button onclick="speakDrawerItem('${curDrawer.id}', ${idx})" class="btn btn-secondary">🔊 听读</button>` : ''}
-              <button onclick="toggleMastered('${item.num}')" class="btn ${mastered ? 'btn-success' : ''}">
+              <button onclick="toggleMastered('${item.num}')" class="btn ${mastered ? 'btn-primary' : ''}">
                 ${mastered ? '✓ 已嘴熟' : '标为嘴熟'}
               </button>
             </div>
@@ -2219,38 +2604,13 @@
         `;
       }).join('');
 
-      const syncPanelHtml = state.showSyncPanel ? `
-        <section class="card card-primary anim-pop" style="padding:16px 18px;display:flex;flex-direction:column;gap:12px">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <span class="text-sm bold">💾 跨设备存档码同步（电脑 ↔ iPad）</span>
-            <button onclick="toggleSyncPanel()" class="btn btn-secondary">收起</button>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            <span class="text-xs muted">① 导出当前进度：复制下面这串存档码，发到微信/备忘录即可带到另一台设备</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <input id="export-code-input" type="text" readonly value="${esc(encodeSaveCode())}" onclick="this.select()" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
-              <button onclick="copySaveCode()" class="btn btn-primary">📋 一键复制</button>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border-soft)">
-            <span class="text-xs muted">② 导入其他设备的存档码：粘贴后点击恢复（会覆盖当前设备进度）</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <input id="import-code-input" type="text" value="${esc(state.syncInput)}" oninput="onSyncInput(this.value)" placeholder="粘贴以 SFQ1- 开头的存档码…" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
-              <button onclick="applySaveCode()" class="btn btn-success">📥 导入恢复</button>
-            </div>
-          </div>
-          ${state.syncMsg ? `<div class="text-xs bold ${state.syncMsg.ok ? 'txt-success' : 'txt-error'}">${esc(state.syncMsg.text)}</div>` : ''}
-        </section>
-      ` : '';
-
       return `
         ${renderTopBar()}
-        ${syncPanelHtml}
         <section class="card anim-pop" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border-soft)">
             <div>
               <div class="text-base bold">🧰 4 抽屉临场急救卡（175 句精华浓缩版）</div>
-              <div class="text-xs muted" style="margin-top:2px">只保留真正高频的 26 个核心骨架，支持遮住英文做中译英速测。</div>
+              <div class="text-xs muted" style="margin-top:2px">点击例句中带虚线单词可直接查口语用法；也可一键遮住英文做中译英速测。</div>
             </div>
             <label class="btn btn-secondary" style="cursor:pointer">
               <input type="checkbox" ${state.drawerHideEn ? 'checked' : ''} onchange="toggleHideEn()" style="accent-color:var(--primary);margin:0" />
@@ -2272,13 +2632,57 @@
       else if (state.view === 'play') root.innerHTML = renderPlay();
       else if (state.view === 'result') root.innerHTML = renderResult();
       else if (state.view === 'drawers') root.innerHTML = renderDrawers();
+      renderDictPopover();
     }
 
     // =========================================================================
-    // 6. GLOBAL ACTIONS & KEYBOARD SHORTCUTS
+    // 8. GLOBAL ACTIONS, PET, DICT & KEYBOARD SHORTCUTS
     // =========================================================================
+    window.openDict = function(word) {
+      const hit = lookupDict(word);
+      if (!hit) return;
+      sfx.dictOpen();
+      const dc = state.progress.log.dictCounts;
+      dc[hit.key] = (dc[hit.key] || 0) + 1;
+      saveProgress();
+      state.dictPopup = { raw: word, key: hit.key, meaning: hit.entry[0], usage: hit.entry[1] };
+      render();
+    };
+    window.closeDict = function() {
+      if (!state.dictPopup) return;
+      sfx.click();
+      state.dictPopup = null;
+      render();
+    };
+    window.speakDictWord = function() {
+      if (state.dictPopup) speakText(state.dictPopup.raw, 0.92);
+    };
+
+    window.pokePet = function() {
+      sfx.petChirp(currentPet);
+      state.petMood = 'happy';
+      state.petLine = pickRandom(PET_LINES[currentPet].poke);
+      render();
+      setTimeout(() => {
+        if (state.petMood === 'happy' && state.view === 'home') {
+          state.petMood = 'idle';
+          render();
+        }
+      }, 900);
+    };
+
+    window.switchPet = function() {
+      currentPet = currentPet === 'penguin' ? 'dog' : 'penguin';
+      try { localStorage.setItem(PET_KEY, currentPet); } catch (e) {}
+      sfx.petChirp(currentPet);
+      setPetReaction('happy', currentPet === 'penguin' ? '咕咕嘎嘎！小企鹅上线，陪你把口语练丝滑！' : '汪汪！小柴犬报到，开口卡壳我来救场！');
+      render();
+    };
+
     window.switchTab = function(tab) {
-      clearTimer(); sfx.click(); state.view = tab; state.session = null; render();
+      clearTimer(); state.dictPopup = null; sfx.click(); state.view = tab; state.session = null;
+      if (tab === 'home') setPetReaction('idle');
+      render();
     };
     window.toggleSound = function() {
       soundEnabled = !soundEnabled; if (soundEnabled) sfx.click(); render();
@@ -2287,31 +2691,50 @@
       currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', currentTheme);
       try { localStorage.setItem(THEME_KEY, currentTheme); } catch (e) {}
-      sfx.click();
-      render();
+      sfx.click(); render();
     };
     window.cyclePace = function() {
       const idx = PACES.findIndex(p => p.id === currentPace);
       currentPace = PACES[(idx + 1) % PACES.length].id;
       try { localStorage.setItem(PACE_KEY, currentPace); } catch (e) {}
-      sfx.click();
-      render();
+      sfx.click(); render();
     };
     window.toggleSyncPanel = function() {
       sfx.click();
+      state.dictPopup = null;
       if (state.view !== 'home') {
-        clearTimer();
-        state.view = 'home';
-        state.session = null;
-        state.showSyncPanel = true;
+        clearTimer(); state.view = 'home'; state.session = null; state.showSyncPanel = true;
       } else {
         state.showSyncPanel = !state.showSyncPanel;
       }
       state.syncMsg = null;
       render();
     };
-    window.onSyncInput = function(val) {
-      state.syncInput = val;
+    window.onSyncInput = function(val) { state.syncInput = val; };
+    window.copyLearningLog = function() {
+      const md = buildMarkdownReport();
+      const doneOk = () => {
+        sfx.correct(2);
+        state.syncMsg = { ok: true, text: '✅ 口语复盘日志已复制！直接粘贴发给我，就能帮你看清卡点并调整新关。' };
+        render();
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = md; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { document.execCommand('copy'); doneOk(); }
+        catch (e) { state.syncMsg = { ok: false, text: '自动复制受限，请重试或换浏览器权限。' }; render(); }
+        ta.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(doneOk).catch(fallbackCopy);
+      } else fallbackCopy();
+    };
+    window.clearLearningLog = function() {
+      state.progress.log = { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {} };
+      saveProgress(); sfx.click();
+      state.syncMsg = { ok: true, text: '🧹 历史日志已清空（你的 XP、星级与错题池均已完整保留）。' };
+      render();
     };
     window.copySaveCode = function() {
       const code = encodeSaveCode();
@@ -2324,27 +2747,18 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).then(doneOk).catch(() => {
           if (inputEl) { inputEl.select(); try { document.execCommand('copy'); doneOk(); return; } catch (e) {} }
-          state.syncMsg = { ok: false, text: '请点击上方输入框全选后手动复制（Ctrl+C / 长按拷贝）。' };
-          render();
+          state.syncMsg = { ok: false, text: '请点击上方输入框全选后手动复制。' }; render();
         });
       } else if (inputEl) {
         inputEl.select();
         try { document.execCommand('copy'); doneOk(); }
-        catch (e) {
-          state.syncMsg = { ok: false, text: '请点击上方输入框全选后手动复制（Ctrl+C / 长按拷贝）。' };
-          render();
-        }
+        catch (e) { state.syncMsg = { ok: false, text: '请点击上方输入框全选后手动复制。' }; render(); }
       }
     };
     window.applySaveCode = function() {
       const inputEl = document.getElementById('import-code-input');
       const raw = inputEl ? inputEl.value : state.syncInput;
-      if (!raw || !raw.trim()) {
-        sfx.wrong();
-        state.syncMsg = { ok: false, text: '请先粘贴以 SFQ1- 开头的存档码。' };
-        render();
-        return;
-      }
+      if (!raw || !raw.trim()) { sfx.wrong(); state.syncMsg = { ok: false, text: '请先粘贴以 SFQ1- 开头的存档码。' }; render(); return; }
       try {
         const data = decodeSaveCode(raw);
         state.progress = {
@@ -2352,7 +2766,8 @@
           completedLevels: (data.c && typeof data.c === 'object') ? data.c : {},
           mistakes: Array.isArray(data.m) ? data.m : [],
           masteredPatterns: Array.isArray(data.p) ? data.p : [],
-          sessionsDone: data.s || 0
+          sessionsDone: data.s || 0,
+          log: state.progress.log || { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {} }
         };
         if (data.pa && PACES.some(p => p.id === data.pa)) {
           currentPace = data.pa;
@@ -2361,6 +2776,8 @@
         saveProgress();
         state.syncInput = '';
         sfx.win();
+        spawnConfetti(20);
+        setPetReaction('happy', '存档导入成功啦！无缝衔接继续冲！');
         state.syncMsg = { ok: true, text: `🎉 导入成功！已恢复 ${state.progress.xp} XP、${Object.keys(state.progress.completedLevels).length} 关进度与 ${state.progress.mistakes.length} 条错题记录。` };
         render();
       } catch (err) {
@@ -2369,15 +2786,16 @@
         render();
       }
     };
+
     window.selectDrawer = function(id) { sfx.click(); state.activeDrawer = id; render(); };
-    window.toggleHideEn = function() { sfx.click(); state.drawerHideEn = !state.drawerHideEn; render(); };
+    window.toggleHideEn = function() { sfx.click(); state.drawerHideEn = !state.drawerHideEn; state.dictPopup = null; render(); };
     window.toggleMastered = function(num) {
       const arr = state.progress.masteredPatterns;
       if (arr.includes(num)) {
         state.progress.masteredPatterns = arr.filter(x => x !== num);
-        sfx.click();
+        sfx.chipUndo();
       } else {
-        arr.push(num); state.progress.xp += 10; sfx.correct(1);
+        arr.push(num); state.progress.xp += 10; sfx.correct(1); spawnFloatXp('+10 XP');
       }
       saveProgress(); render();
     };
@@ -2391,9 +2809,9 @@
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       state.progress = loadProgress();
       state.view = 'home';
-      sfx.click();
-      render();
+      sfx.click(); render();
     };
+
     window.speakIncoming = function() {
       const q = state.session && state.session.questions[state.session.idx];
       if (q && q.incoming) speakText(q.incoming, 0.96);
@@ -2428,6 +2846,9 @@
     window.speakText = speakText;
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.dictPopup) { closeDict(); return; }
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea') return;
       if (state.view !== 'play' || !state.session) return;
       const s = state.session;
       const q = s.questions[s.idx];
