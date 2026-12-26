@@ -601,6 +601,35 @@
 
     let soundEnabled = true;
     let audioCtx = null;
+    let audioUnlocked = false;
+    window.__lastUtter = null;
+
+    function unlockAudio() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) {
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const buf = audioCtx.createBuffer(1, 1, 22050);
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(audioCtx.destination);
+          src.start(0);
+        }
+      } catch (e) {}
+      try {
+        if (ttsSupported) {
+          window.speechSynthesis.getVoices();
+          window.speechSynthesis.resume();
+        }
+      } catch (e) {}
+    }
+
+    ['touchstart', 'pointerdown', 'click'].forEach(evt => {
+      document.addEventListener(evt, unlockAudio, { once: true, passive: true });
+    });
 
     function getAudioCtx() {
       if (!soundEnabled) return null;
@@ -645,27 +674,53 @@
     };
 
     const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    if (ttsSupported && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (e) {} };
+    }
+
+    function pickEnglishVoice() {
+      try {
+        const voices = window.speechSynthesis.getVoices() || [];
+        // Prefer local US English voices (e.g., Samantha on iPadOS) to avoid silent remote/unloaded voices
+        const localUs = voices.find(v => v.localService && v.lang === 'en-US' && /samantha|alex|ava|allison|microsoft|google/i.test(v.name))
+          || voices.find(v => v.localService && v.lang && v.lang.toLowerCase().startsWith('en-us'))
+          || voices.find(v => v.localService && v.lang && v.lang.toLowerCase().startsWith('en'));
+        return localUs || null;
+      } catch (e) { return null; }
+    }
+
     function speakText(text, rate = 0.96, onEnd = null) {
-      if (!ttsSupported || !text) {
+      if (!soundEnabled || !ttsSupported || !text) {
         if (onEnd) onEnd();
         return;
       }
       let called = false;
       const done = () => { if (!called) { called = true; if (onEnd) onEnd(); } };
       try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'en-US';
-        utter.rate = rate;
-        const voices = window.speechSynthesis.getVoices();
-        const enVoice = voices.find(v => v.lang.startsWith('en-US') && !v.name.includes('Compact'))
-          || voices.find(v => v.lang.startsWith('en'));
-        if (enVoice) utter.voice = enVoice;
-        utter.onend = done;
-        utter.onerror = done;
-        window.speechSynthesis.speak(utter);
-        // Safety fallback in case browser TTS doesn't fire onend
-        if (onEnd) setTimeout(done, Math.min(6000, Math.max(2200, text.length * 65)));
+        const synth = window.speechSynthesis;
+        const needCancel = synth.speaking || synth.pending;
+        if (needCancel) synth.cancel();
+
+        const runSpeak = () => {
+          try {
+            if (synth.paused) synth.resume();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = rate;
+            utter.volume = 1;
+            const voice = pickEnglishVoice();
+            if (voice) utter.voice = voice;
+            utter.onend = done;
+            utter.onerror = done;
+            window.__lastUtter = utter;
+            synth.speak(utter);
+            if (onEnd) setTimeout(done, Math.min(6000, Math.max(2200, text.length * 65)));
+          } catch (e) { done(); }
+        };
+
+        // Avoid iPadOS Safari bug where cancel() immediately before speak() drops the new utterance
+        if (needCancel) setTimeout(runSpeak, 60);
+        else runSpeak();
       } catch (e) { done(); }
     }
 
@@ -1494,11 +1549,10 @@
         };
 
         if (q.incoming) {
-          bufferHandle = setTimeout(() => {
-            speakText(q.incoming, 0.96, () => {
-              bufferHandle = setTimeout(beginCountdown, 350);
-            });
-          }, 150);
+          // Speak synchronously inside the user tap call stack so iPadOS Safari allows TTS playback
+          speakText(q.incoming, 0.96, () => {
+            bufferHandle = setTimeout(beginCountdown, 350);
+          });
         } else {
           bufferHandle = setTimeout(beginCountdown, 1000);
         }
@@ -1548,7 +1602,7 @@
         recordMistake(q.id);
         sfx.wrong();
         const rightOpt = q.shuffledOptions.find(o => o.correct);
-        if (rightOpt) setTimeout(() => speakText(rightOpt.text, 0.92), 350);
+        if (rightOpt) speakText(rightOpt.text, 0.92);
       }
       saveProgress();
       render();
