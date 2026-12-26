@@ -473,27 +473,17 @@
     })();
 
     let soundEnabled = true;
-    let audioCtx = null;
-    let audioUnlocked = false;
     window.__lastUtter = null;
     const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
     if (ttsSupported && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
       window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (e) {} };
     }
 
-    function unlockAudio() {
-      if (audioUnlocked) return;
-      audioUnlocked = true;
+    // Set iOS 17+ Safari AudioSession to playback so SFX works even when Silent Mode is ON
+    function ensurePlaybackSession() {
       try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) {
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const buf = audioCtx.createBuffer(1, 1, 22050);
-          const src = audioCtx.createBufferSource();
-          src.buffer = buf;
-          src.connect(audioCtx.destination);
-          src.start(0);
+        if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+          navigator.audioSession.type = 'playback';
         }
       } catch (e) {}
       try {
@@ -501,87 +491,132 @@
       } catch (e) {}
     }
 
-    ['touchstart', 'pointerdown', 'click'].forEach(evt => {
-      document.addEventListener(evt, unlockAudio, { once: true, passive: true });
+    ['touchend', 'click'].forEach(evt => {
+      document.addEventListener(evt, ensurePlaybackSession, { once: true, passive: true });
     });
 
-    function getAudioCtx() {
-      if (!soundEnabled) return null;
-      try {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) audioCtx = new Ctx();
+    // Pure-JS 16-bit PCM WAV Synthesizer -> plays via HTML5 <audio> (same media channel as speech, iPadOS-proof!)
+    const wavCache = {};
+    function makeWavDataUri(notes, sampleRate = 16000) {
+      let maxEnd = 0;
+      for (const n of notes) maxEnd = Math.max(maxEnd, n.t + n.d);
+      const totalSamples = Math.ceil((maxEnd + 0.03) * sampleRate);
+      const buf = new ArrayBuffer(44 + totalSamples * 2);
+      const view = new DataView(buf);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + totalSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, totalSamples * 2, true);
+      const mix = new Float32Array(totalSamples);
+      for (const n of notes) {
+        const startIdx = Math.floor(n.t * sampleRate);
+        const len = Math.floor(n.d * sampleRate);
+        let phase = 0;
+        for (let i = 0; i < len; i++) {
+          const idx = startIdx + i;
+          if (idx >= totalSamples) break;
+          const p = i / len;
+          const freq = n.f2 ? n.f * Math.pow(n.f2 / n.f, p) : n.f;
+          phase += (2 * Math.PI * freq) / sampleRate;
+          let s = Math.sin(phase);
+          if (n.w === 'tri') s = (2 / Math.PI) * Math.asin(Math.sin(phase));
+          else if (n.w === 'saw') s = 2 * ((phase / (2 * Math.PI)) % 1) - 1;
+          const env = Math.min(1, i / (sampleRate * 0.008)) * Math.pow(1 - p, 1.3);
+          mix[idx] += s * env * (n.v || 0.42);
         }
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-        return audioCtx;
-      } catch (e) { return null; }
+      }
+      for (let i = 0; i < totalSamples; i++) {
+        const clamped = Math.max(-0.95, Math.min(0.95, mix[i]));
+        view.setInt16(44 + i * 2, Math.round(clamped * 32767), true);
+      }
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return 'data:audio/wav;base64,' + btoa(bin);
     }
 
-    function playNote(freq, startOffset, dur, type = 'sine', gainVal = 0.08, endFreq = null) {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
+    function playWav(key, notesFn, vol = 0.82) {
+      if (!soundEnabled) return;
+      ensurePlaybackSession();
       try {
-        const t = ctx.currentTime + startOffset;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, t);
-        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(gainVal, t + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t);
-        osc.stop(t + dur + 0.02);
+        if (!wavCache[key]) wavCache[key] = makeWavDataUri(notesFn());
+        const audio = new Audio(wavCache[key]);
+        audio.volume = vol;
+        audio.playsInline = true;
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
       } catch (e) {}
     }
 
     const sfx = {
-      click: () => playNote(580, 0, 0.05, 'triangle', 0.045, 420),
+      click: () => playWav('click', () => [{ f: 580, f2: 430, t: 0, d: 0.06, w: 'tri', v: 0.35 }], 0.65),
       chipPick: (count = 1) => {
-        const base = 440 + Math.min(count, 8) * 42;
-        playNote(base, 0, 0.075, 'sine', 0.065, base * 1.24);
+        const idx = Math.min(count, 8);
+        const base = 440 + idx * 42;
+        playWav('chip_' + idx, () => [{ f: base, f2: base * 1.24, t: 0, d: 0.085, w: 'sine', v: 0.48 }], 0.78);
       },
-      chipUndo: () => playNote(460, 0, 0.07, 'sine', 0.05, 310),
-      dictOpen: () => {
-        playNote(880, 0, 0.07, 'sine', 0.045);
-        playNote(1318, 0.055, 0.11, 'sine', 0.05);
-      },
+      chipUndo: () => playWav('undo', () => [{ f: 470, f2: 310, t: 0, d: 0.08, w: 'sine', v: 0.42 }], 0.72),
+      dictOpen: () => playWav('dict', () => [
+        { f: 880, t: 0, d: 0.08, w: 'sine', v: 0.36 },
+        { f: 1318, t: 0.055, d: 0.13, w: 'sine', v: 0.42 }
+      ], 0.75),
       petChirp: (pet = currentPet) => {
         if (pet === 'penguin') {
-          playNote(680, 0, 0.08, 'triangle', 0.075, 920);
-          playNote(740, 0.1, 0.1, 'triangle', 0.08, 1080);
+          playWav('pet_penguin', () => [
+            { f: 680, f2: 940, t: 0, d: 0.09, w: 'tri', v: 0.5 },
+            { f: 750, f2: 1120, t: 0.105, d: 0.12, w: 'tri', v: 0.52 }
+          ], 0.85);
         } else {
-          playNote(340, 0, 0.09, 'sawtooth', 0.045, 520);
-          playNote(390, 0.11, 0.1, 'sawtooth', 0.045, 290);
+          playWav('pet_dog', () => [
+            { f: 340, f2: 520, t: 0, d: 0.1, w: 'tri', v: 0.52 },
+            { f: 410, f2: 270, t: 0.12, d: 0.12, w: 'tri', v: 0.5 }
+          ], 0.85);
         }
       },
       correct: (combo = 1) => {
-        const shift = Math.min(combo - 1, 5) * 32;
-        playNote(523 + shift, 0, 0.11, 'triangle', 0.08);
-        playNote(659 + shift, 0.08, 0.12, 'triangle', 0.085);
-        playNote(784 + shift, 0.16, 0.2, 'sine', 0.09);
+        const c = Math.min(Math.max(1, combo), 6);
+        const shift = (c - 1) * 32;
+        playWav('ok_' + c, () => [
+          { f: 523 + shift, t: 0, d: 0.12, w: 'tri', v: 0.46 },
+          { f: 659 + shift, t: 0.085, d: 0.13, w: 'tri', v: 0.48 },
+          { f: 784 + shift, t: 0.17, d: 0.22, w: 'sine', v: 0.54 }
+        ], 0.88);
       },
-      comboFever: () => {
-        [587, 740, 880, 1175].forEach((f, i) => playNote(f, i * 0.065, 0.18, 'triangle', 0.08));
-        playNote(1760, 0.22, 0.22, 'sine', 0.045);
-      },
-      wrong: () => {
-        playNote(330, 0, 0.15, 'triangle', 0.07, 290);
-        playNote(277, 0.16, 0.24, 'triangle', 0.07, 210);
-      },
-      reveal: () => {
-        [440, 554, 659, 880].forEach((f, i) => playNote(f, i * 0.045, 0.14, 'sine', 0.05));
-      },
-      win: () => {
-        const notes = [523, 659, 784, 659, 1046];
-        const times = [0, 0.1, 0.2, 0.31, 0.42];
-        const durs  = [0.11, 0.11, 0.12, 0.11, 0.36];
-        notes.forEach((f, i) => playNote(f, times[i], durs[i], 'triangle', 0.09));
-        playNote(523, 0.42, 0.36, 'sine', 0.06);
-        playNote(784, 0.42, 0.36, 'sine', 0.06);
-      }
+      comboFever: () => playWav('fever', () => [
+        { f: 587, t: 0, d: 0.14, w: 'tri', v: 0.44 },
+        { f: 740, t: 0.07, d: 0.15, w: 'tri', v: 0.46 },
+        { f: 880, t: 0.14, d: 0.16, w: 'tri', v: 0.48 },
+        { f: 1175, t: 0.21, d: 0.26, w: 'sine', v: 0.54 }
+      ], 0.9),
+      wrong: () => playWav('wrong', () => [
+        { f: 330, f2: 285, t: 0, d: 0.16, w: 'tri', v: 0.48 },
+        { f: 275, f2: 205, t: 0.17, d: 0.26, w: 'tri', v: 0.5 }
+      ], 0.85),
+      reveal: () => playWav('reveal', () => [
+        { f: 440, t: 0, d: 0.12, w: 'sine', v: 0.34 },
+        { f: 554, t: 0.05, d: 0.12, w: 'sine', v: 0.36 },
+        { f: 659, t: 0.1, d: 0.14, w: 'sine', v: 0.38 },
+        { f: 880, t: 0.15, d: 0.2, w: 'sine', v: 0.42 }
+      ], 0.78),
+      win: () => playWav('win', () => [
+        { f: 523, t: 0, d: 0.12, w: 'tri', v: 0.45 },
+        { f: 659, t: 0.1, d: 0.12, w: 'tri', v: 0.45 },
+        { f: 784, t: 0.2, d: 0.13, w: 'tri', v: 0.48 },
+        { f: 659, t: 0.32, d: 0.11, w: 'tri', v: 0.44 },
+        { f: 1046, t: 0.43, d: 0.38, w: 'tri', v: 0.52 },
+        { f: 523, t: 0.43, d: 0.38, w: 'sine', v: 0.34 },
+        { f: 784, t: 0.43, d: 0.38, w: 'sine', v: 0.34 }
+      ], 0.92)
     };
 
     function pickEnglishVoice() {
