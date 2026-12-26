@@ -1,0 +1,3491 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电英笔试突围战 · EE-Exam Quest</title>
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1a263b;
+      --content: #121c2e;
+      --secondary: #24344d;
+      --border: #324666;
+      --border-soft: #24354e;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #58cc02;
+      --primary-dark: #46a302;
+      --primary-fg: #052e16;
+      --accent: #1cb0f6;
+      --accent-dark: #148ec9;
+      --accent-fg: #042438;
+      --purple: #ce82ff;
+      --success: #58cc02;
+      --success-bg: rgba(88, 204, 2, 0.12);
+      --success-fg: #052e16;
+      --warning: #ffc800;
+      --warning-dark: #d9a400;
+      --error: #ff4b4b;
+      --error-dark: #cc3333;
+      --error-bg: rgba(255, 75, 75, 0.12);
+      --error-fg: #ffffff;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --secondary: #e8eef5;
+      --border: #d0dae6;
+      --border-soft: #e5ebf3;
+      --fg: #1e293b;
+      --muted: #64748b;
+      --primary: #58cc02;
+      --primary-dark: #46a302;
+      --primary-fg: #ffffff;
+      --accent: #1cb0f6;
+      --accent-dark: #118bc5;
+      --accent-fg: #ffffff;
+      --purple: #a855f7;
+      --success: #58cc02;
+      --success-bg: rgba(88, 204, 2, 0.11);
+      --success-fg: #ffffff;
+      --warning: #f59e0b;
+      --warning-dark: #d97706;
+      --error: #ff4b4b;
+      --error-dark: #d93636;
+      --error-bg: rgba(255, 75, 75, 0.1);
+      --error-fg: #ffffff;
+      --shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button { font-family: inherit; color: inherit; border: none; background: none; }
+    textarea, input { font-family: inherit; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 22px 24px 72px; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-primary { border-color: var(--accent); }
+
+    .topbar {
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo-btn {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: var(--primary); color: #ffffff;
+      border-bottom: 4px solid var(--primary-dark);
+      font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .logo-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+    .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .title-row h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 3px 10px;
+      border-radius: 999px; background: var(--secondary); color: var(--fg);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pill-primary { background: rgba(88, 204, 2, 0.16); color: var(--primary); }
+    .pill-accent { background: rgba(28, 176, 246, 0.16); color: var(--accent); }
+    .pill-error { background: var(--error); color: #ffffff; }
+
+    /* Duolingo Glossy Progress Bar */
+    .xp-row { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+    .bar-track {
+      height: 12px; border-radius: 999px; background: var(--secondary);
+      overflow: hidden; position: relative;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 999px; background: var(--primary);
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .bar-fill::after {
+      content: ""; position: absolute; top: 2px; left: 6px; right: 6px; height: 3px;
+      border-radius: 999px; background: rgba(255, 255, 255, 0.32);
+    }
+    .bar-fill.accent { background: var(--accent); }
+    .bar-fill.warn { background: var(--warning); transition: width 0.1s linear; }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-base { font-size: 15px; }
+    .text-lg { font-size: 18px; }
+    .bold { font-weight: 700; }
+
+    .nav-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    /* Duolingo 3D Tactile Buttons */
+    .btn {
+      font-size: 12px; font-weight: 700; padding: 8px 13px; border-radius: 12px;
+      border: 2px solid var(--border); border-bottom-width: 4px;
+      background: var(--content); color: var(--fg);
+      cursor: pointer; transition: transform 0.08s ease, border-color 0.14s ease, filter 0.12s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--accent); filter: brightness(1.04); }
+    .btn:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary); color: #ffffff;
+      border-color: var(--primary-dark); border-bottom-color: var(--primary-dark);
+    }
+    .btn-primary:hover:not(:disabled) { border-color: var(--primary-dark); filter: brightness(1.06); }
+
+    .btn-accent {
+      background: var(--accent); color: #ffffff;
+      border-color: var(--accent-dark); border-bottom-color: var(--accent-dark);
+    }
+    .btn-accent:hover:not(:disabled) { border-color: var(--accent-dark); filter: brightness(1.06); }
+
+    .btn-secondary { background: var(--secondary); border-color: var(--border); }
+    .btn-success { background: var(--primary); color: #ffffff; border-color: var(--primary-dark); }
+    .btn-lg { font-size: 14px; padding: 11px 22px; border-radius: 14px; }
+
+    /* Pet Companion Stage */
+    .pet-stage {
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 14px; border-radius: 16px;
+      background: var(--content); border: 2px solid var(--border-soft);
+      position: relative;
+    }
+    .pet-stage.mood-happy { border-color: var(--primary); background: var(--success-bg); }
+    .pet-stage.mood-combo { border-color: var(--warning); background: rgba(255, 200, 0, 0.1); }
+    .pet-stage.mood-sad { border-color: var(--error); background: var(--error-bg); }
+
+    .pet-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0;
+    }
+    .pet-avatar {
+      width: 68px; height: 68px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease;
+    }
+    .pet-avatar:active { transform: scale(0.92); }
+    .pet-avatar.lg { width: 104px; height: 104px; margin: 0 auto; }
+
+    .pet-switch-btn {
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--secondary); color: var(--muted); cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .pet-switch-btn:hover { color: var(--fg); border-color: var(--accent); }
+
+    .speech-bubble {
+      flex: 1; min-width: 0; position: relative;
+      padding: 10px 14px; border-radius: 14px;
+      background: var(--card); border: 2px solid var(--border);
+      font-size: 13.5px; font-weight: 600; line-height: 1.48;
+    }
+    .speech-bubble::before {
+      content: ""; position: absolute; left: -8px; top: 50%; transform: translateY(-50%) rotate(45deg);
+      width: 12px; height: 12px; background: var(--card);
+      border-left: 2px solid var(--border); border-bottom: 2px solid var(--border);
+    }
+
+    /* Pet SVG Animations */
+    @keyframes petBreathe {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      50% { transform: translateY(-3px) scale(1.02, 0.98); }
+    }
+    @keyframes petJump {
+      0% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-14px) scale(1.07, 0.95) rotate(-5deg); }
+      55% { transform: translateY(-6px) scale(0.97, 1.04) rotate(5deg); }
+      80% { transform: translateY(-10px) scale(1.03); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes petWobble {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      20% { transform: rotate(-10deg) translateY(2px); }
+      45% { transform: rotate(9deg) translateY(3px); }
+      70% { transform: rotate(-6deg) translateY(2px); }
+    }
+    @keyframes petDance {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      25% { transform: translateY(-10px) rotate(5deg); }
+      50% { transform: translateY(0) rotate(4deg); }
+      75% { transform: translateY(-10px) rotate(-5deg); }
+    }
+    @keyframes wingFlap {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    .pet-anim-idle { animation: petBreathe 2.4s ease-in-out infinite; }
+    .pet-anim-happy { animation: petJump 0.65s ease-out both; }
+    .pet-anim-combo { animation: petDance 0.75s ease-in-out infinite; }
+    .pet-anim-sad { animation: petWobble 0.55s ease-in-out both; }
+    .pet-anim-win { animation: petDance 0.8s ease-in-out infinite; }
+
+    /* Hero & Level Grid */
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 720px) { .hero-grid { grid-template-columns: 2fr 1fr; } }
+
+    .blitz-card { padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    @media (min-width: 600px) { .blitz-card { flex-direction: row; align-items: center; } }
+
+    .mistake-card { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+
+    .levels-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 700px) { .levels-grid { grid-template-columns: 1fr 1fr; } }
+
+    .level-card {
+      padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .level-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .tag-box {
+      font-size: 12px; padding: 7px 10px; border-radius: 10px;
+      background: var(--content); border: 1px solid var(--border-soft); color: var(--muted);
+    }
+    .pattern-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pattern-chip { font-size: 12px; padding: 2px 8px; border-radius: 7px; background: var(--secondary); color: var(--fg); }
+
+    .divider-top {
+      padding-top: 10px; border-top: 1px solid var(--border-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    /* Play view */
+    .play-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .hud {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 12px; border-bottom: 2px solid var(--border-soft);
+    }
+
+    .passage-box {
+      padding: 15px 16px; border-radius: 14px;
+      background: var(--content); border: 2px solid var(--border);
+      font-size: 15.5px; line-height: 1.85;
+    }
+    .hl-term {
+      background: var(--accent); color: #ffffff;
+      padding: 2px 8px; border-radius: 8px; font-weight: 800;
+      display: inline-block; line-height: 1.4;
+    }
+
+    /* Clickable Mini-Dictionary Words */
+    .dict-word {
+      cursor: pointer;
+      border-bottom: 1.5px dotted var(--muted);
+      border-radius: 4px;
+      padding: 0 1px;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .dict-word:hover {
+      background: rgba(28, 176, 246, 0.18);
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+    .dict-word.active-word {
+      background: var(--accent);
+      color: #ffffff;
+      border-bottom-color: transparent;
+      padding: 1px 4px;
+    }
+
+    /* Floating Dictionary Popover */
+    .dict-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: transparent;
+    }
+    .dict-popover {
+      position: fixed; z-index: 100;
+      left: 50%; bottom: 18px; transform: translateX(-50%);
+      width: min(94vw, 440px);
+      background: var(--card); border: 2px solid var(--accent);
+      border-radius: 18px; padding: 14px 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      display: flex; flex-direction: column; gap: 8px;
+      animation: popUp 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes popUp {
+      0% { transform: translate(-50%, 16px) scale(0.95); opacity: 0; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+
+    .incoming-box {
+      padding: 14px; border-radius: 14px; background: var(--secondary);
+      border: 2px solid var(--border); display: flex; flex-direction: column; gap: 8px;
+    }
+
+    .mcq-list { display: flex; flex-direction: column; gap: 10px; }
+    .mcq-opt {
+      width: 100%; text-align: left; padding: 13px 14px; border-radius: 14px;
+      background: var(--content); border: 2px solid var(--border); border-bottom-width: 4px;
+      display: flex; align-items: flex-start; gap: 11px; cursor: pointer;
+      transition: border-color 0.12s ease, transform 0.08s ease, opacity 0.15s ease, background 0.14s ease;
+    }
+    .mcq-opt:hover:not(:disabled) { border-color: var(--accent); }
+    .mcq-opt:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+    .mcq-opt:disabled { cursor: default; }
+    .mcq-opt.is-correct { border-color: var(--primary); background: var(--success-bg); }
+    .mcq-opt.is-wrong { border-color: var(--error); background: var(--error-bg); }
+    .mcq-opt.is-dim { opacity: 0.4; }
+
+    .opt-key {
+      width: 26px; height: 26px; border-radius: 8px; background: var(--secondary); color: var(--fg);
+      font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .opt-key.ok { background: var(--primary); color: #ffffff; }
+    .opt-key.bad { background: var(--error); color: #ffffff; }
+
+    /* Clause builder */
+    .dropzone {
+      min-height: 76px; padding: 12px; border-radius: 14px;
+      background: var(--content); border: 2px dashed var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .dropzone.ok { border-color: var(--primary); border-style: solid; background: var(--success-bg); }
+    .dropzone.bad { border-color: var(--error); border-style: solid; background: var(--error-bg); }
+
+    .chip-pool { display: flex; flex-wrap: wrap; gap: 8px; }
+    .word-chip {
+      padding: 8px 13px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+      border: 2px solid var(--border); border-bottom-width: 4px;
+      background: var(--content); color: var(--fg); cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.12s ease, opacity 0.14s ease;
+    }
+    .word-chip:hover:not(:disabled) { border-color: var(--accent); }
+    .word-chip:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+    .word-chip.picked { background: var(--accent); color: #ffffff; border-color: var(--accent-dark); }
+    .word-chip.used { opacity: 0.22; background: var(--secondary); border-bottom-width: 2px; cursor: default; }
+
+    /* Exam Boss */
+    .exam-textarea {
+      width: 100%; min-height: 76px; padding: 10px 12px; border-radius: 12px;
+      border: 2px solid var(--border); background: var(--content); color: var(--fg);
+      font-size: 14px; line-height: 1.55; resize: vertical;
+    }
+    .exam-textarea:focus { outline: none; border-color: var(--accent); }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px;
+      border-radius: 12px; background: var(--content); border: 2px solid var(--border);
+      cursor: pointer; font-size: 13px; transition: border-color 0.12s ease;
+    }
+    .check-item.checked { border-color: var(--primary); background: var(--success-bg); }
+    .check-item input { margin-top: 3px; accent-color: var(--primary); flex-shrink: 0; }
+
+    .feedback {
+      padding: 14px 16px; border-radius: 14px; background: var(--content);
+      border: 2px solid var(--border); display: flex; flex-direction: column; gap: 6px;
+    }
+    .feedback.ok { border-color: var(--primary); background: var(--success-bg); }
+    .feedback.bad { border-color: var(--error); background: var(--error-bg); }
+
+    /* Glossary & Templates */
+    .tabs-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .gloss-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .gloss-grid { grid-template-columns: 1fr 1fr; } }
+
+    .gloss-item {
+      padding: 13px 14px; border-radius: 14px; background: var(--content);
+      border: 2px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .blur-txt { filter: blur(5px); user-select: none; transition: filter 0.16s ease; }
+    .blur-txt:hover { filter: none; }
+
+    .search-input {
+      padding: 9px 13px; border-radius: 12px; border: 2px solid var(--border);
+      background: var(--content); color: var(--fg); font-size: 13px; min-width: 180px; flex: 1;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 480px; margin: 0 auto; }
+    .stat-box { padding: 14px; border-radius: 14px; background: var(--content); border: 2px solid var(--border); }
+
+    /* Confetti & Floating XP */
+    #fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
+    .confetti-piece {
+      position: absolute; width: 9px; height: 14px; border-radius: 3px;
+      animation: confettiFall 1.15s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.6); opacity: 0; }
+    }
+    .float-xp {
+      position: fixed; left: 50%; top: 34%; transform: translateX(-50%);
+      font-size: 24px; font-weight: 900; color: var(--warning);
+      text-shadow: 0 3px 10px rgba(0,0,0,0.45);
+      animation: floatUp 0.95s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 10px) scale(0.7); opacity: 0; }
+      25% { transform: translate(-50%, -12px) scale(1.15); opacity: 1; }
+      100% { transform: translate(-50%, -62px) scale(1); opacity: 0; }
+    }
+
+    @keyframes popIn { 0% { transform: scale(0.97); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+    .anim-pop { animation: popIn 0.2s ease-out both; }
+    .anim-shake { animation: shake 0.34s ease-in-out both; }
+
+    .star-on { color: var(--warning); }
+    .star-off { color: var(--muted); opacity: 0.26; }
+    .heart-on { color: var(--error); }
+    .heart-off { color: var(--muted); opacity: 0.24; }
+    .txt-primary { color: var(--primary); }
+    .txt-accent { color: var(--accent); }
+    .txt-success { color: var(--primary); }
+    .txt-warning { color: var(--warning); }
+    .txt-error { color: var(--error); }
+
+    .footer-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-soft);
+      font-size: 12px; color: var(--muted);
+    }
+    .link-btn { font-size: 12px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+    .link-btn:hover { color: var(--error); }
+    .link-btn.danger { color: var(--error); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="fx-layer"></div>
+  <div id="app" class="container"></div>
+  <div id="dict-root"></div>
+
+  <script>
+    // =========================================================================
+    // 1. THEME, PACE, PET PREFERENCE & 11-SFX iPadOS-SAFE AUDIO ENGINE
+    // =========================================================================
+    const THEME_KEY = 'ee_exam_quest_theme_v1';
+    const PACE_KEY = 'ee_exam_quest_pace_v1';
+    const PET_KEY = 'ee_exam_quest_pet_v1';
+    const STORAGE_KEY = 'ee_exam_quest_zishuai_v1';
+
+    const PACES = [
+      { id: 'normal', label: '⏱️ 标准 20s', seconds: 20 },
+      { id: 'fast', label: '⚡ 极速 12s', seconds: 12 },
+      { id: 'off', label: '🌿 不限时', seconds: 0 }
+    ];
+
+    let currentTheme = (() => {
+      let s = null;
+      try { s = localStorage.getItem(THEME_KEY); } catch (e) {}
+      if (!s) s = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', s);
+      return s;
+    })();
+
+    let currentPace = (() => {
+      try { const s = localStorage.getItem(PACE_KEY); if (PACES.some(p => p.id === s)) return s; } catch (e) {}
+      return 'normal';
+    })();
+    function getPaceObj() { return PACES.find(p => p.id === currentPace) || PACES[0]; }
+
+    let currentPet = (() => {
+      try { const p = localStorage.getItem(PET_KEY); if (p === 'penguin' || p === 'dog') return p; } catch (e) {}
+      return 'penguin';
+    })();
+
+    let soundEnabled = true;
+    let audioCtx = null;
+    let audioUnlocked = false;
+    window.__lastUtter = null;
+    const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    if (ttsSupported && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (e) {} };
+    }
+
+    function unlockAudio() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) {
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const buf = audioCtx.createBuffer(1, 1, 22050);
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(audioCtx.destination);
+          src.start(0);
+        }
+      } catch (e) {}
+      try {
+        if (ttsSupported) { window.speechSynthesis.getVoices(); window.speechSynthesis.resume(); }
+      } catch (e) {}
+    }
+
+    ['touchstart', 'pointerdown', 'click'].forEach(evt => {
+      document.addEventListener(evt, unlockAudio, { once: true, passive: true });
+    });
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (e) { return null; }
+    }
+
+    function playNote(freq, startOffset, dur, type = 'sine', gainVal = 0.08, endFreq = null) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const t = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(gainVal, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      } catch (e) {}
+    }
+
+    // 11 Distinct Duolingo-inspired Synthesized Sound Effects
+    const sfx = {
+      click: () => {
+        playNote(580, 0, 0.05, 'triangle', 0.045, 420);
+      },
+      chipPick: (count = 1) => {
+        const base = 440 + Math.min(count, 8) * 42;
+        playNote(base, 0, 0.075, 'sine', 0.065, base * 1.24);
+      },
+      chipUndo: () => {
+        playNote(460, 0, 0.07, 'sine', 0.05, 310);
+      },
+      dictOpen: () => {
+        playNote(880, 0, 0.07, 'sine', 0.045);
+        playNote(1318, 0.055, 0.11, 'sine', 0.05);
+      },
+      petChirp: (pet = currentPet) => {
+        if (pet === 'penguin') {
+          // Cute "Gu-Gu!" dual upward chirp
+          playNote(680, 0, 0.08, 'triangle', 0.075, 920);
+          playNote(740, 0.1, 0.1, 'triangle', 0.08, 1080);
+        } else {
+          // Playful puppy "Woof-woof!"
+          playNote(340, 0, 0.09, 'sawtooth', 0.045, 520);
+          playNote(390, 0.11, 0.1, 'sawtooth', 0.045, 290);
+        }
+      },
+      correct: (combo = 1) => {
+        const shift = Math.min(combo - 1, 5) * 32;
+        playNote(523 + shift, 0, 0.11, 'triangle', 0.08);
+        playNote(659 + shift, 0.08, 0.12, 'triangle', 0.085);
+        playNote(784 + shift, 0.16, 0.2, 'sine', 0.09);
+      },
+      comboFever: () => {
+        // Sparkling 4-note streak fanfare
+        [587, 740, 880, 1175].forEach((f, i) => playNote(f, i * 0.065, 0.18, 'triangle', 0.08));
+        playNote(1760, 0.22, 0.22, 'sine', 0.045);
+      },
+      wrong: () => {
+        // Gentle cartoonish descending womp-womp
+        playNote(330, 0, 0.15, 'triangle', 0.07, 290);
+        playNote(277, 0.16, 0.24, 'triangle', 0.07, 210);
+      },
+      reveal: () => {
+        [440, 554, 659, 880].forEach((f, i) => playNote(f, i * 0.045, 0.14, 'sine', 0.05));
+      },
+      checkTick: (n = 1) => {
+        const f = 560 + n * 75;
+        playNote(f, 0, 0.08, 'triangle', 0.065, f * 1.15);
+      },
+      win: () => {
+        const notes = [523, 659, 784, 659, 1046];
+        const times = [0, 0.1, 0.2, 0.31, 0.42];
+        const durs  = [0.11, 0.11, 0.12, 0.11, 0.36];
+        notes.forEach((f, i) => playNote(f, times[i], durs[i], 'triangle', 0.09));
+        playNote(523, 0.42, 0.36, 'sine', 0.06);
+        playNote(784, 0.42, 0.36, 'sine', 0.06);
+      }
+    };
+
+    function pickEnglishVoice() {
+      try {
+        const voices = window.speechSynthesis.getVoices() || [];
+        return voices.find(v => v.localService && v.lang === 'en-US' && /samantha|alex|ava|allison|microsoft|google/i.test(v.name))
+          || voices.find(v => v.localService && v.lang && v.lang.toLowerCase().startsWith('en-us'))
+          || voices.find(v => v.localService && v.lang && v.lang.toLowerCase().startsWith('en'))
+          || null;
+      } catch (e) { return null; }
+    }
+
+    function speakText(text, rate = 0.95) {
+      if (!soundEnabled || !ttsSupported || !text) return;
+      try {
+        const synth = window.speechSynthesis;
+        const needCancel = synth.speaking || synth.pending;
+        if (needCancel) synth.cancel();
+        const run = () => {
+          try {
+            if (synth.paused) synth.resume();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = rate;
+            utter.volume = 1;
+            const voice = pickEnglishVoice();
+            if (voice) utter.voice = voice;
+            window.__lastUtter = utter;
+            synth.speak(utter);
+          } catch (e) {}
+        };
+        if (needCancel) setTimeout(run, 60);
+        else run();
+      } catch (e) {}
+    }
+
+    // Visual Effects: Confetti & Floating XP
+    function spawnConfetti(count = 20) {
+      const layer = document.getElementById('fx-layer');
+      if (!layer) return;
+      const colors = ['#58cc02', '#1cb0f6', '#ffc800', '#ff4b4b', '#ce82ff'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        const startX = 35 + Math.random() * 30;
+        const startY = 26 + Math.random() * 14;
+        const dx = (Math.random() - 0.5) * 340;
+        const dy = -90 + Math.random() * 360;
+        const rot = (Math.random() - 0.5) * 680;
+        el.style.left = startX + 'vw';
+        el.style.top = startY + 'vh';
+        el.style.background = colors[i % colors.length];
+        el.style.setProperty('--dx', dx + 'px');
+        el.style.setProperty('--dy', dy + 'px');
+        el.style.setProperty('--rot', rot + 'deg');
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+    }
+
+    function spawnFloatXp(text) {
+      const layer = document.getElementById('fx-layer');
+      if (!layer) return;
+      const el = document.createElement('div');
+      el.className = 'float-xp';
+      el.textContent = text;
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 1000);
+    }
+
+    // =========================================================================
+    // 2. CUTE ANIMATED PET SVG (Penguin "咕咕" & Puppy "汪汪")
+    // =========================================================================
+    function renderPetSvg(petType, mood = 'idle') {
+      const animClass = `pet-anim-${mood}`;
+      const isHappy = mood === 'happy' || mood === 'combo' || mood === 'win';
+      const isSad = mood === 'sad';
+      const isCrown = mood === 'combo' || mood === 'win';
+
+      if (petType === 'penguin') {
+        const eyes = isHappy
+          ? `<path d="M35 44 Q40 38 45 44" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+             <path d="M55 44 Q60 38 65 44" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>`
+          : isSad
+          ? `<circle cx="40" cy="45" r="3.4" fill="#1e293b"/><circle cx="60" cy="45" r="3.4" fill="#1e293b"/>
+             <path d="M34 39 L44 41" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+             <path d="M66 39 L56 41" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>`
+          : `<circle cx="40" cy="43" r="4" fill="#1e293b"/><circle cx="41.4" cy="41.6" r="1.4" fill="#ffffff"/>
+             <circle cx="60" cy="43" r="4" fill="#1e293b"/><circle cx="61.4" cy="41.6" r="1.4" fill="#ffffff"/>`;
+
+        const wings = isHappy
+          ? `<ellipse cx="18" cy="48" rx="9" ry="16" transform="rotate(-38 18 48)" fill="#334155"/>
+             <ellipse cx="82" cy="48" rx="9" ry="16" transform="rotate(38 82 48)" fill="#334155"/>`
+          : isSad
+          ? `<ellipse cx="22" cy="64" rx="7.5" ry="14" transform="rotate(14 22 64)" fill="#334155"/>
+             <ellipse cx="78" cy="64" rx="7.5" ry="14" transform="rotate(-14 78 64)" fill="#334155"/>`
+          : `<ellipse cx="21" cy="58" rx="8" ry="15" transform="rotate(18 21 58)" fill="#334155"/>
+             <ellipse cx="79" cy="58" rx="8" ry="15" transform="rotate(-18 79 58)" fill="#334155"/>`;
+
+        const crown = isCrown
+          ? `<path d="M38 18 L43 9 L50 15 L57 9 L62 18 Z" fill="#ffc800" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>`
+          : '';
+        const sweat = isSad
+          ? `<path d="M72 30 Q76 37 72 41 Q68 37 72 30 Z" fill="#38bdf8"/>`
+          : '';
+
+        return `
+          <svg viewBox="0 0 100 100" width="100%" height="100%" class="${animClass}">
+            ${wings}
+            <!-- Feet -->
+            <ellipse cx="38" cy="87" rx="9" ry="5" fill="#fb923c"/>
+            <ellipse cx="62" cy="87" rx="9" ry="5" fill="#fb923c"/>
+            <!-- Body -->
+            <ellipse cx="50" cy="56" rx="30" ry="33" fill="#334155"/>
+            <!-- White belly & face -->
+            <path d="M29 52 C29 30 43 32 50 39 C57 32 71 30 71 52 C71 74 63 84 50 84 C37 84 29 74 29 52 Z" fill="#f8fafc"/>
+            <!-- Cheeks -->
+            <ellipse cx="34" cy="50" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.8"/>
+            <ellipse cx="66" cy="50" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.8"/>
+            ${eyes}
+            <!-- Beak -->
+            <path d="M44 50 Q50 47 56 50 L50 57 Z" fill="#f59e0b"/>
+            ${isHappy ? `<path d="M46 53 Q50 58 54 53" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"/>` : ''}
+            ${crown}
+            ${sweat}
+          </svg>
+        `;
+      } else {
+        // Cute Shiba Puppy "汪汪"
+        const eyes = isHappy
+          ? `<path d="M34 49 Q39 43 44 49" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+             <path d="M56 49 Q61 43 66 49" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>`
+          : isSad
+          ? `<circle cx="39" cy="50" r="3.4" fill="#1e293b"/><circle cx="61" cy="50" r="3.4" fill="#1e293b"/>
+             <path d="M33 44 L43 46" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>
+             <path d="M67 44 L57 46" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>`
+          : `<circle cx="39" cy="48" r="4" fill="#1e293b"/><circle cx="40.4" cy="46.6" r="1.4" fill="#ffffff"/>
+             <circle cx="61" cy="48" r="4" fill="#1e293b"/><circle cx="62.4" cy="46.6" r="1.4" fill="#ffffff"/>`;
+
+        const mouth = isHappy
+          ? `<path d="M44 61 Q50 67 56 61" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+             <path d="M47 64 Q50 71 53 64 Z" fill="#fb7185"/>`
+          : isSad
+          ? `<path d="M45 65 Q50 61 55 65" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>`
+          : `<path d="M45 61 Q50 65 55 61" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>`;
+
+        const crown = isCrown
+          ? `<path d="M38 22 L43 13 L50 19 L57 13 L62 22 Z" fill="#ffc800" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>`
+          : '';
+        const sweat = isSad
+          ? `<path d="M76 34 Q80 41 76 45 Q72 41 76 34 Z" fill="#38bdf8"/>`
+          : '';
+
+        return `
+          <svg viewBox="0 0 100 100" width="100%" height="100%" class="${animClass}">
+            <!-- Ears -->
+            <path d="M24 40 L20 18 L40 28 Z" fill="#ea580c" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M76 40 L80 18 L60 28 Z" fill="#ea580c" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M26 35 L24 23 L35 29 Z" fill="#fed7aa"/>
+            <path d="M74 35 L76 23 L65 29 Z" fill="#fed7aa"/>
+            <!-- Head -->
+            <ellipse cx="50" cy="54" rx="32" ry="29" fill="#f97316"/>
+            <!-- Cream cheeks / muzzle -->
+            <path d="M22 58 C24 77 37 83 50 83 C63 83 76 77 78 58 C70 53 62 56 50 53 C38 56 30 53 22 58 Z" fill="#fff7ed"/>
+            <!-- Eyebrow dots -->
+            <ellipse cx="39" cy="40" rx="3.2" ry="2" fill="#fff7ed"/>
+            <ellipse cx="61" cy="40" rx="3.2" ry="2" fill="#fff7ed"/>
+            <!-- Blush -->
+            <ellipse cx="31" cy="57" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.75"/>
+            <ellipse cx="69" cy="57" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.75"/>
+            ${eyes}
+            <!-- Nose -->
+            <ellipse cx="50" cy="56" rx="4.5" ry="3.2" fill="#1e293b"/>
+            ${mouth}
+            ${crown}
+            ${sweat}
+          </svg>
+        `;
+      }
+    }
+
+    const PET_LINES = {
+      penguin: {
+        name: '企鹅咕咕',
+        idle: ['咕咕！点正文里任意陌生英文词都能直接查释义哦～', '先抓主谓主干，复合词拆开看，一点都不难！', '嘎嘎！今天拿下这一关，笔试 50 分稳稳过线！'],
+        happy: ['咕咕嘎嘎！太丝滑啦，考场就按这个手感来！', '漂亮！这一题稳稳拿满分～', '嘎嘎！电英术语越认越快了！'],
+        combo: ['🔥 咕咕起飞啦！连击暴走，北航笔试 80+ 在招手！', '👑 嘎嘎无敌！你这节奏改卷老师看了都要点赞！'],
+        sad: ['咕呜…没关系！踩过的坑记进复活池，考场绝不再掉进去！', '别慌咕咕！现在排掉一个雷，考场就多拿 5 分～'],
+        poke: ['咕咕嘎嘎！（拍拍小翅膀）加油，读博稳的！', '咕！别摸鱼啦，点一个不会的词查查看～', '嘎嘎！我已经帮你把错题都记在小本本里啦！']
+      },
+      dog: {
+        name: '柴犬汪汪',
+        idle: ['汪！句子里不认识的词直接点一下就能查词典哦～', '摇尾巴！先找主干再看修饰，翻译超轻松！', '汪汪！每天刷 5 分钟，电子信息术语全变熟面孔！'],
+        happy: ['汪汪汪！太棒了，精准命中！', '开心转圈圈！这波翻译超地道！', '好耶！又斩掉一个高频考点！'],
+        combo: ['🔥 汪汪暴走连击！状态火热到挡不住！', '👑 超级连击！你简直是电英翻译收割机！'],
+        sad: ['呜呜…不气馁！已经收进错题池，下次一口拿下它！', '没关系汪！考前踩雷比考场踩雷划算多了～'],
+        poke: ['汪汪！（蹭蹭你）继续冲，北航杭州等你！', '呜汪！累了就切“不限时”轻松刷两题～', '汪！点一下单词听发音，耳眼一起记更快！']
+      }
+    };
+
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    // =========================================================================
+    // 3. COMPLETE OFFLINE EE/ACADEMIC MINI-DICTIONARY (Tap-to-Define)
+    // =========================================================================
+    const STOP_WORDS = new Set([
+      'a','an','the','of','in','on','at','to','for','from','by','with','as','is','are','was','were','be','been','being',
+      'it','its','they','them','their','we','us','our','you','your','this','that','these','those','and','or','not','no',
+      'do','does','did','has','have','had','can','could','will','would','shall','should','may','might','must','into','onto',
+      'over','under','up','down','out','off','about','such','more','most','both','all','each','one','two','three','than','so',
+      'if','when','where','how','why','what','who','which','there','here','very','just','also','too','only','even','own'
+    ]);
+
+    // Comprehensive offline EE + Academic dictionary: [meaning, usage/collocation]
+    const MINI_DICT = {
+      'accelerator': ['n. 加速器', 'hardware accelerator（硬件加速器）'],
+      'account': ['v. 占；考虑，解释', 'account for constraints（考虑约束条件）'],
+      'accuracy': ['n. 准确率，精度', 'estimation accuracy（估计精度）'],
+      'achieve': ['v. 达到，实现', 'achieve fast convergence（实现快速收敛）'],
+      'across': ['prep. 跨越，在……之间', 'coupled payoffs across agents（智能体间的耦合收益）'],
+      'action': ['n. 动作，行为', 'control action / local action（控制动作/局部动作）'],
+      'actuator': ['n. 执行器', 'sensor–controller–actuator 闭环执行部件'],
+      'adapt': ['v. 适应，调整', 'adapt to changing environments（适应变化环境）'],
+      'adaptation': ['n. 适应，自适应', 'timely adaptation（及时适应）'],
+      'adaptive': ['adj. 自适应的', 'adaptive modulation（自适应调制）'],
+      'adc': ['n. 模数转换器', 'Analog-to-Digital Converter'],
+      'addition': ['n. 增加，补充', 'in addition（此外，另外）'],
+      'additional': ['adj. 额外的，增加的（中性词）', 'additional parameters（增加的参数，勿译“多余的”）'],
+      'address': ['v. 解决，应对（高频学术动词）', 'address the challenge / bottleneck（解决难题/瓶颈）'],
+      'adjust': ['v. 调整，调节', 'adjust transmission rates dynamically（动态调整传输速率）'],
+      'advantage': ['n. 优势，优点', 'advantages over cloud offloading（相比云卸载的优势）'],
+      'aerial': ['adj. 空中的，航空的', 'unmanned aerial vehicle / UAV（无人机）'],
+      'against': ['prep. 抗，对照，针对', 'robustness against noise（抗噪声鲁棒性）；compare against baselines'],
+      'agent': ['n. 智能体，代理', 'autonomous agent / multi-agent system'],
+      'aim': ['v. 旨在，目标是', 'aim to run locally（旨在本地运行）'],
+      'alarm': ['n. 警报，虚警', 'false alarm（虚警/误报）'],
+      'albeit': ['conj. 尽管，虽然', 'faster, albeit less programmable（更快，尽管可编程性略低）'],
+      'algorithm': ['n. 算法', 'distributed algorithm（分布式算法）'],
+      'allocation': ['n. 分配，配置', 'resource allocation（资源分配）'],
+      'allow': ['v. 允许，使能够', 'allow devices to make local decisions'],
+      'although': ['conj. 尽管，虽然（后不接 but）', 'Although A, B...（尽管 A，但 B……）'],
+      'amc': ['n. 自适应调制与编码', 'Adaptive Modulation and Coding'],
+      'analog': ['adj. 模拟的（连续信号）', 'analog signal vs digital signal（模拟信号 vs 数字信号）'],
+      'analog-to-digital': ['adj. 模拟转数字的', 'analog-to-digital converter（模数转换器）'],
+      'antenna': ['n. 天线', 'multi-antenna arrays（多天线阵列）'],
+      'applicability': ['n. 适用性', 'limit its applicability（限制其适用性）'],
+      'application': ['n. 应用，应用场景', 'latency-sensitive applications（时延敏感型应用）'],
+      'apply': ['v. 应用，施加', 'apply a filter（应用滤波器）；apply force（施加力）'],
+      'area': ['n. 面积，领域', 'chip area（芯片面积）'],
+      'array': ['n. 阵列，数组', 'antenna array（天线阵列）'],
+      'assess': ['v. 评估，评定', 'assess worst-case stability（评估最坏情况稳定性）'],
+      'assume': ['v. 假设，假定', 'assume stationary traffic（假设平稳流量）'],
+      'assumption': ['n. 假设，前提', 'underlying assumptions（基本/底层假设）'],
+      'asymptotic': ['adj. 渐近的', 'asymptotic stability（渐近稳定性）'],
+      'attenuation': ['n. 衰减', 'path attenuation（路径衰减）'],
+      'attribute': ['v. 归因于', 'be attributed to A rather than B（归因于 A 而非 B）'],
+      'autonomous': ['adj. 自主的，自动的', 'autonomous driving / autonomous agents'],
+      'available': ['adj. 可用的，可获得的', 'available spectrum（可用频谱）'],
+      'average': ['adj./n. 平均的，平均值', 'average performance（平均性能）'],
+      'background': ['n. 背景，底噪', 'background noise（背景噪声）'],
+      'balance': ['n./v. 平衡，权衡', 'strike a balance between A and B（在 A 与 B 间取得平衡）'],
+      'band': ['n. 频段，波段', 'idle frequency bands（空闲频段）'],
+      'bandwidth': ['n. 带宽', 'uplink bandwidth usage（上行带宽占用）'],
+      'base': ['v. 基于', 'based on real-time feedback（基于实时反馈）'],
+      'baseline': ['n. 基线，基准方法', 'outperform existing baselines（优于现有基线）'],
+      'battery': ['n. 电池', 'battery life（电池续航）'],
+      'battery-powered': ['adj. 电池供电的', 'battery-powered embedded devices'],
+      'beam': ['n. 波束，光束', 'radio beam（无线电波束）'],
+      'beamforming': ['n. 波束成形 / 波束赋形', '多天线定向聚焦信号的技术'],
+      'because': ['conj. 因为', '表因果：A happens because B...'],
+      'become': ['v. 变得，成为', 'become computationally intractable（变得计算难解）'],
+      'before': ['prep./conj. 在……之前', 'before transmission（在传输前）'],
+      'below': ['prep. 低于，在……之下', 'drop below the threshold（降至阈值以下）'],
+      'benefit': ['n. 好处，收益', 'two benefits of federated learning'],
+      'between': ['prep. 在两者之间', 'trade-off between A and B'],
+      'billion': ['num. 十亿', 'billions of transistors（数十亿个晶体管）'],
+      'binary': ['adj. 二进制的', 'binary representations（二进制表示）'],
+      'bit': ['n. 比特，二进制位', 'digital bits（数字比特）'],
+      'bottleneck': ['n. 瓶颈，制约环节', 'face two major bottlenecks（面临两大主要瓶颈）'],
+      'bounded': ['adj. 有界的', 'bounded external disturbances（有界外部扰动）'],
+      'broadcast': ['v. 广播，全向发射', 'broadcast energy uniformly（均匀广播能量）'],
+      'but': ['conj. 但是', 'not only A, but also B（不仅 A，而且 B）'],
+      'capacity': ['n. 容量', 'channel capacity（信道容量）'],
+      'cascading': ['adj. 级联的，连锁的', 'cascading failures（级联失效）'],
+      'cause': ['v./n. 导致，引起；原因', 'cause data leakage / higher latency'],
+      'central': ['adj. 中央的，中心的', 'central server / central coordinator'],
+      'centralized': ['adj. 集中式的', 'centralized coordination（集中式协调）'],
+      'challenge': ['n. 挑战，难题', 'a major challenge in IC design'],
+      'challenging': ['adj. 有挑战性的，困难的', 'is challenging because...（之所以困难是因为……）'],
+      'change': ['v./n. 变化，改变', 'when the environment changes over time'],
+      'channel': ['n. 信道（通信语境，非“渠道”）', 'shared wireless channel（共享无线信道）'],
+      'chip': ['n. 芯片', 'semiconductor chip / chip area（芯片面积）'],
+      'circuit': ['n. 电路', 'integrated circuit / IC（集成电路）'],
+      'closed-loop': ['adj. 闭环的', 'closed-loop feedback control（闭环反馈控制）'],
+      'cloud': ['n. 云端，云计算', 'offload data to the cloud（卸载数据至云端）'],
+      'co-channel': ['adj. 同频的，同信道的', 'co-channel interference（同频干扰）'],
+      'co-design': ['n. 协同设计', 'hardware-software co-design（软硬件协同设计）'],
+      'coding': ['n. 编码', 'adaptive modulation and coding'],
+      'collaboratively': ['adv. 协同地，协作地', 'collaboratively train a shared model'],
+      'collective': ['adj. 群体的，集体的', 'collective objectives / collective adaptation'],
+      'collision': ['n. 碰撞，冲突', 'packet collisions（数据包冲突）'],
+      'command': ['n. 指令，控制命令', 'compute a control command'],
+      'communication': ['n. 通信', 'communication overhead / latency（通信开销/时延）'],
+      'compare': ['v. 比较，对比', 'compare A with/against B'],
+      'comparison': ['n. 比较，对照', 'fair comparison（公平对照）'],
+      'compensate': ['v. 补偿，抵消', 'compensate for disturbances（补偿扰动）'],
+      'compete': ['v. 竞争', 'compete for limited bandwidth（竞争有限带宽）'],
+      'complete': ['adj. 完整的', 'complete English sentences（完整英文句）'],
+      'complex': ['adj. 复杂的', 'a more complex model（更复杂的模型）'],
+      'complexity': ['n. 复杂度', 'computational complexity（计算复杂度）'],
+      'compress': ['v. 压缩', 'compressed model（压缩后的模型）'],
+      'computation': ['n. 计算', 'joint communication and computation design'],
+      'computational': ['adj. 计算的', 'computational cost / overhead（计算成本/开销）'],
+      'computationally': ['adv. 在计算上', 'computationally intensive / intractable（计算密集/难解）'],
+      'compute': ['v. 计算', 'compute a command（计算控制指令）'],
+      'computing': ['n. 计算，算力', 'computing power（算力）；distributed computing'],
+      'concurrent': ['adj. 并发的，同时发生的', 'concurrent transmissions（并发传输）'],
+      'concurrently': ['adv. 并发地，同时地', 'transmit concurrently（并发传输）'],
+      'condition': ['n. 条件，状况', 'under identical conditions（在相同条件下）'],
+      'confirm': ['v. 确认，证实', 'confirm whether gains come from...'],
+      'consequently': ['adv. 因此，结果', '表因果结论，等同于 therefore'],
+      'constraint': ['n. 约束，限制', 'subject to strict constraints（受严格约束）'],
+      'consumption': ['n. 消耗，功耗', 'energy / power consumption（能耗/功耗）'],
+      'continue': ['v. 继续，持续', 'continue to shrink（持续缩小）'],
+      'continuous': ['adj. 连续的', 'continuous voltage signal（连续电压信号）'],
+      'continuously': ['adv. 持续地，不断地', 'continuously monitor outputs（持续监测输出）'],
+      'control': ['n./v. 控制', 'networked control system（网络化控制系统）'],
+      'controller': ['n. 控制器', 'closed-loop controller（闭环控制器）'],
+      'convergence': ['n. 收敛，收敛性', 'convergence speed（收敛速度）'],
+      'converter': ['n. 转换器', 'analog-to-digital converter（模数转换器）'],
+      'coordination': ['n. 协调，协同', 'decentralized coordination（去中心化协同）'],
+      'coordinator': ['n. 协调器', 'without a central coordinator（无需中央协调器）'],
+      'corrupt': ['v. 破坏，使受干扰失真', 'corrupted by noise（受噪声干扰/破坏）'],
+      'cost': ['n. 成本，代价', 'computational cost（计算成本）'],
+      'couple': ['v. 耦合', 'coupled payoffs（耦合收益）'],
+      'coupling': ['n. 耦合（相互关联影响）', 'strong coupling across nodes'],
+      'cps': ['n. 信息物理系统', 'Cyber-Physical System'],
+      'create': ['v. 产生，造成', 'create coupled payoffs'],
+      'critical': ['adj. 关键的，至关重要的', 'is critical for fast convergence'],
+      'cumulative': ['adj. 累积的', 'cumulative reward（累积奖励）'],
+      'current': ['n./adj. 电流；当前的', 'leakage current（漏电流）；current state（当前状态）'],
+      'currently': ['adv. 当前，目前', 'currently rewarding actions（当前高收益动作）'],
+      'cyber-physical': ['adj. 信息物理的', 'cyber-physical system（信息物理系统）'],
+      'data': ['n. 数据', 'raw local data（本地原始数据）；data leakage（数据泄漏）'],
+      'decentralized': ['adj. 去中心化的，分布式的', 'decentralized coordination（去中心化协同）'],
+      'decision': ['n. 决策', 'make local decisions（做出局部决策）'],
+      'decision-making': ['n. 决策过程', 'distributed decision-making'],
+      'decoding': ['n. 解码', 'decoding threshold（解码阈值）'],
+      'dedicated': ['adj. 专用的', 'dedicated hardware accelerators（专用硬件加速器）'],
+      'degrade': ['v. 下降，退化，恶化', 'performance degrades sharply（性能急剧下降）'],
+      'delay': ['n./v. 时延，延迟', 'communication delays（通信时延）'],
+      'delayed': ['adj. 延迟的', 'delayed feedback（延迟反馈）'],
+      'demonstrate': ['v. 表明，证明', 'simulation results demonstrate that...（仿真结果表明……）'],
+      'deploy': ['v. 部署', 'deploy models on embedded devices'],
+      'deployment': ['n. 部署', 'practical deployments（实际部署）'],
+      'design': ['n./v. 设计', 'control design / co-design'],
+      'desired': ['adj. 期望的，目标的', 'desired signal（目标/期望信号）'],
+      'destabilize': ['v. 使失稳，破坏稳定性', 'destabilize the closed-loop system'],
+      'detection': ['n. 检测，探测', 'target detection / missed detections（目标检测/漏检）'],
+      'device': ['n. 设备，器件', 'edge devices / embedded devices'],
+      'digital': ['adj. 数字的（离散）', 'digital bits / digital signal'],
+      'dimension': ['n. 尺寸，维度', 'transistor dimensions（晶体管尺寸）'],
+      'direction': ['n. 方向', 'in all directions（向各个方向）'],
+      'directly': ['adv. 直接地', 'learn directly from feedback'],
+      'discrete': ['adj. 离散的', 'discrete binary representations'],
+      'dissipation': ['n. 耗散，散热', 'heat dissipation（散热）'],
+      'distort': ['v. 使失真，扭曲', 'distort the desired signal / gradients（使信号/梯度失真）'],
+      'distributed': ['adj. 分布式的', 'distributed algorithms / edge devices'],
+      'disturbance': ['n. 扰动，外界干扰', 'bounded external disturbances（有界外部扰动）'],
+      'driving': ['n. 驾驶', 'autonomous driving（自动驾驶）'],
+      'drop': ['v. 下降，跌落', 'SNR drops below threshold'],
+      'due': ['adj. 由于', 'due to severe attenuation（由于严重衰减）'],
+      'during': ['prep. 在……期间', 'during training（在训练期间）'],
+      'dynamic': ['adj. 动态的，动力的', 'dynamic stability / dynamic spectrum access'],
+      'dynamically': ['adv. 动态地', 'adjust dynamically（动态调整）'],
+      'edge': ['n. 边缘（计算）', 'edge intelligence / edge devices（边缘智能/边缘设备）'],
+      'effective': ['adj. 有效的，高效的', 'an effective online learning algorithm'],
+      'efficiency': ['n. 效率，能效', 'energy efficiency（能效，区别于能耗 consumption）'],
+      'eliminate': ['v. 消除，去除', 'eliminate steady-state error（消除稳态误差）'],
+      'embedded': ['adj. 嵌入式的', 'embedded systems / embedded hardware'],
+      'empirical': ['adj. 经验的，实证的，实验的', 'empirical evaluation（实验评估）'],
+      'enable': ['v. 使能够', 'enable agents to make decisions'],
+      'encoding': ['n. 编码', 'channel encoding（信道编码）'],
+      'energy': ['n. 能量，能耗', 'energy consumption（能耗）；energy efficiency（能效）'],
+      'environment': ['n. 环境', 'GPS-denied / non-stationary environment'],
+      'error': ['n. 误差，错误', 'steady-state error（稳态误差）'],
+      'essential': ['adj. 必不可少的，关键的', 'is essential for fair evaluation'],
+      'estimate': ['n./v. 估计，估算', 'an overly optimistic estimate（过于乐观的估计）'],
+      'estimation': ['n. 估计', 'state estimation accuracy（状态估计精度）'],
+      'evaluate': ['v. 评估，评价', 'evaluate under identical conditions'],
+      'evaluation': ['n. 评估', 'final evaluation（最终评估）'],
+      'exceed': ['v. 超过，超出', 'exceed channel capacity（超过信道容量）'],
+      'excessive': ['adj. 过度的，过高的', 'excessive latency / exploration（过高时延/过度探索）'],
+      'exchange': ['v. 交换', 'exchange information over a network'],
+      'existing': ['adj. 现有的', 'existing baselines / existing studies'],
+      'expense': ['n. 代价，费用', 'at the expense of...（以……为代价）'],
+      'experiment': ['n. 实验', 'the experiment evaluates whether...'],
+      'exploitation': ['n. 利用（RL 术语，勿译“剥削”）', 'exploration–exploitation trade-off'],
+      'exploit': ['v. 利用（已知最优解）', 'exploiting currently rewarding actions'],
+      'exploration': ['n. 探索', 'insufficient exploration（探索不足）'],
+      'explore': ['v. 探索', 'exploring unknown actions'],
+      'external': ['adj. 外部的', 'external disturbances（外部扰动）'],
+      'face': ['v. 面临', 'face strict constraints / bottlenecks'],
+      'fail': ['v. 失效，失败', 'when communication links fail（当通信链路失效时）'],
+      'failure': ['n. 失效，故障', 'single-point failure（单点故障）；cascading failure（级联失效）'],
+      'fair': ['adj. 公平的', 'fair comparison（公平比较）'],
+      'false': ['adj. 错误的，虚假的', 'false positive / false alarm（误报/虚警）；false negative（漏检）'],
+      'fn': ['n. 假阴性（漏检）', 'False Negative；影响召回率 Recall = TP/(TP+FN)'],
+      'fp': ['n. 假阳性（误报/虚警）', 'False Positive；影响精确率 Precision = TP/(TP+FP)'],
+      'fast': ['adj. 快速的', 'fast convergence / fast transient response'],
+      'favor': ['v. 青睐，偏好', 'local mechanisms are favored（局部机制更受青睐）'],
+      'federated': ['adj. 联邦的', 'federated learning（联邦学习）'],
+      'feedback': ['n. 反馈', 'closed-loop feedback / real-time feedback'],
+      'filter': ['n./v. 滤波器；滤波', 'low-pass filter（低通滤波器）'],
+      'final': ['adj. 最终的', 'strictly for final evaluation'],
+      'fixed': ['adj. 固定的', 'a fixed decision rule（固定决策规则）'],
+      'footprint': ['n. 占用空间（内存/面积）', 'memory footprint（内存占用，勿直译“脚印”）'],
+      'force': ['n. 力', 'apply physical force（施加物理作用力）'],
+      'frequency': ['n. 频率', 'frequency spectrum / high-frequency noise'],
+      'fusion': ['n. 融合', 'sensor fusion（传感器融合）'],
+      'gain': ['n. 增益，提升', 'performance gains（性能提升）'],
+      'generalization': ['n. 泛化，泛化能力', 'improve generalization on unseen data'],
+      'gps-denied': ['adj. 无 GPS 信号的 / GPS 拒止的', 'GPS-denied environments（无人机/导航高频词）'],
+      'gradient': ['n. 梯度', 'uploaded model gradients（上传的模型梯度）'],
+      'ground': ['n. 地面', 'centralized ground control（集中式地面控制）'],
+      'grow': ['v. 增长，扩大', 'as the number of nodes grows'],
+      'guarantee': ['v. 保证，确保', 'guarantee asymptotic stability（保证渐近稳定性）'],
+      'happen': ['v. 发生', 'what happens when...'],
+      'hardware': ['n. 硬件', 'embedded hardware / hardware accelerator'],
+      'hardware-software': ['adj. 软硬件的', 'hardware-software co-design（软硬件协同设计）'],
+      'harmful': ['adj. 有害的', 'harmful interference（有害干扰）'],
+      'hazard': ['n. 危险，隐患', 'safety hazards（安全隐患）'],
+      'heat': ['n. 热量', 'heat dissipation（散热）'],
+      'help': ['v. 有助于，帮助', 'helps maintain stability'],
+      'heterogeneous': ['adj. 异构的，异质的', 'heterogeneous devices（算力/规格不同的异构设备）'],
+      'high-frequency': ['adj. 高频的', 'high-frequency noise（高频噪声）'],
+      'higher': ['adj. 更高的', 'higher accuracy / higher latency'],
+      'hinder': ['v. 阻碍，妨碍', 'hinder real-time planning（阻碍实时规划）'],
+      'however': ['adv. 然而（强转折）', '高频考场转折词，后面往往是考点'],
+      'hyperparameter': ['n. 超参数', 'tune hyperparameters on validation set'],
+      'ideal': ['adj. 理想的', 'under ideal assumptions（在理想假设下）'],
+      'identical': ['adj. 相同的，一致的', 'under identical conditions/settings（在相同条件下）'],
+      'idle': ['adj. 空闲的', 'idle frequency bands（空闲频段）'],
+      'imperfection': ['n. 缺陷，不完美因素', 'network imperfections（网络非理想因素）'],
+      'improve': ['v. 提升，改善', 'improve reliability / energy efficiency'],
+      'increase': ['v./n. 增加，提高', 'increasing transmission latency'],
+      'increasingly': ['adv. 越来越，日益', 'increasingly rely on / favored'],
+      'incur': ['v. 招致，产生（开销/代价）', 'incur high computational overhead（带来高计算开销）'],
+      'indicate': ['v. 表明，说明', 'indicating that...（表明……）'],
+      'individual': ['adj. 个体的，单独的', 'individual or collective objectives'],
+      'industrial': ['adj. 工业的', 'industrial robotics（工业机器人）'],
+      'inevitably': ['adv. 不可避免地', 'inevitably raises overhead'],
+      'inference': ['n. 推理（模型前向预测）', '≠ interference（干扰）；real-time inference'],
+      'information': ['n. 信息', 'exchange information（交换信息）'],
+      'initialization': ['n. 初始化', 'random initialization（随机初始化）'],
+      'insufficient': ['adj. 不足的，不充分的', 'insufficient exploration（探索不足）'],
+      'integrate': ['v. 集成，整合', 'integrate billions of transistors'],
+      'integrated': ['adj. 集成的', 'integrated circuit / IC（集成电路）'],
+      'intelligence': ['n. 智能', 'edge intelligence（边缘智能）'],
+      'intensify': ['v. 加剧，增强', 'interference may intensify（干扰可能加剧）'],
+      'intensive': ['adj. 密集的，高耗的', 'computationally intensive（计算密集型的）'],
+      'interference': ['n. 干扰（信号串扰）', '≠ inference（推理）；co-channel interference'],
+      'intractable': ['adj. （计算上）难以处理的，难解的', 'becomes intractable as nodes grow'],
+      'introduce': ['v. 引入，带来', 'introduce communication delays'],
+      'joint': ['adj. 联合的，共同的', 'joint communication and computation design'],
+      'large-scale': ['adj. 大规模的', 'large-scale networks / IoT deployments'],
+      'latency': ['n. 时延，延迟', 'transmission latency（传输时延）'],
+      'latency-sensitive': ['adj. 时延敏感的', 'latency-sensitive applications'],
+      'lead': ['v. 导致', 'lead to higher latency（导致更高时延）'],
+      'leakage': ['n. 泄漏，漏电', 'data leakage（数据泄漏）；leakage current（漏电流）'],
+      'learning': ['n. 学习', 'federated / reinforcement / online learning'],
+      'life': ['n. 寿命，续航', 'battery life（电池续航）'],
+      'lightweight': ['adj. 轻量化的', 'lightweight models（轻量化模型）'],
+      'limit': ['v./n. 限制', 'limit scalability / applicability'],
+      'limited': ['adj. 有限的，受限的', 'limited spectrum / limited resources'],
+      'link': ['n. 链路，连接', 'communication links fail（通信链路失效）'],
+      'local': ['adj. 局部的，本地的', 'local feedback / local processing'],
+      'locally': ['adv. 在本地，局部地', 'run algorithms locally'],
+      'loop': ['n. 回路，环路', 'feedback loop（反馈回路）'],
+      'loss': ['n. 丢失，损耗', 'packet losses（丢包）'],
+      'low-pass': ['adj. 低通的', 'low-pass filter（低通滤波器）'],
+      'low-power': ['adj. 低功耗的', 'low-power wireless terminals'],
+      'lower': ['adj. 更低的', 'lower throughput（更低吞吐量）'],
+      'machine': ['n. 机器', 'machine learning（机器学习）'],
+      'maintain': ['v. 维持，保持', 'maintain system stability / reliability'],
+      'major': ['adj. 主要的，重大的', 'a major challenge / bottleneck'],
+      'manage': ['v. 管理，控制', 'managing heat dissipation（散热管理）'],
+      'margin': ['n. 幅度，余量', 'by a notable margin（大幅度地，勿译“边缘”）'],
+      'maximize': ['v. 最大化', 'maximize cumulative reward'],
+      'measure': ['v. 测量', 'the sensor measures the current state'],
+      'measurement': ['n. 测量值，观测值', 'sensor measurements（传感器测量值）'],
+      'mechanism': ['n. 机制', 'resource allocation mechanism'],
+      'medium': ['n. 介质，媒介', 'wireless medium（无线介质）'],
+      'meet': ['v. 满足，符合', 'meet stringent requirements（满足严格要求）'],
+      'memory': ['n. 内存，存储器', 'memory footprint（内存占用）'],
+      'method': ['n. 方法', 'the proposed method（所提出的方法）'],
+      'missed': ['adj. 漏掉的，错过的', 'missed detections（漏检）'],
+      'model': ['n. 模型', 'shared model / lightweight models'],
+      'modern': ['adj. 现代的', 'modern wireless networks'],
+      'modulation': ['n. 调制', 'adaptive modulation and coding'],
+      'monitor': ['v. 监测，监控', 'continuously monitors system outputs'],
+      'moreover': ['adv. 此外，而且', '表递进，常引出第二条论点'],
+      'multi-agent': ['adj. 多智能体的', 'multi-agent systems'],
+      'multi-antenna': ['adj. 多天线的', 'multi-antenna arrays（多天线阵列）'],
+      'multiple': ['adj. 多个的', 'multiple users compete for...'],
+      'necessarily': ['adv. 必然地', 'do not necessarily improve（并不必然提升）'],
+      'necessitate': ['v. 使成为必要，必然需要', 'necessitates lightweight models'],
+      'need': ['v./n. 需要', 'does not need to be sent'],
+      'network': ['n. 网络', 'wireless network / neural network'],
+      'networked': ['adj. 网络化的', 'networked control systems'],
+      'neural': ['adj. 神经的', 'neural networks（神经网络）'],
+      'newly': ['adv. 新近，新提出的', 'a newly proposed method'],
+      'node': ['n. 节点', 'edge nodes / number of nodes'],
+      'noise': ['n. 噪声', 'background noise / channel noise'],
+      'noisy': ['adj. 有噪声的', 'noisy wireless channels（有噪无线信道）'],
+      'non-stationary': ['adj. 非平稳的（随时间变化的）', 'non-stationary environment（非平稳环境）'],
+      'notable': ['adj. 显著的，明显的', 'by a notable margin（大幅度地）'],
+      'number': ['n. 数量', 'as the number of nodes grows'],
+      'objective': ['n. 目标', 'individual or collective objectives'],
+      'offline': ['adj. 离线的', 'offline training（离线训练）'],
+      'offload': ['v. 卸载（把计算/数据转移到云端）', 'offloading data to the cloud'],
+      'onboard': ['adj. 机载的，板载的', 'onboard sensor fusion（机载传感器融合）'],
+      'online': ['adj. 在线的', 'online learning algorithm'],
+      'open-loop': ['adj. 开环的', 'unlike open-loop control（与开环控制不同）'],
+      'operate': ['v. 运行，工作', 'operate in GPS-denied environments'],
+      'optimistic': ['adj. 乐观的', 'an overly optimistic estimate（过于乐观的估计）'],
+      'optimization': ['n. 优化', 'centralized optimization（集中式优化）'],
+      'outperform': ['v. 表现优于', 'outperforms existing baselines'],
+      'output': ['n. 输出', 'monitor system outputs'],
+      'overall': ['adj. 整体的，总体的', 'overall network throughput'],
+      'overhead': ['n. 开销（计算/通信额外代价）', 'communication overhead（通信开销，勿译“头顶”）'],
+      'overly': ['adv. 过度地，过于', 'overly optimistic（过于乐观）'],
+      'packet': ['n. 数据包，分组', 'packet collisions and losses（数据包冲突与丢包）'],
+      'parameter': ['n. 参数', 'additional parameters（增加的参数）'],
+      'parametric': ['adj. 参数的', 'parametric uncertainties（参数不确定性）'],
+      'path': ['n. 路径', 'path attenuation（路径衰减）'],
+      'payoff': ['n. 收益，报酬', 'coupled payoffs across agents（耦合收益）'],
+      'performance': ['n. 性能，表现', 'transient / generalization performance'],
+      'physical': ['adj. 物理的', 'physical force / cyber-physical system'],
+      'planning': ['n. 规划', 'real-time trajectory planning（实时轨迹规划）'],
+      'plant': ['n. 被控对象（控制领域专义，非“植物”）', 'apply force to the plant'],
+      'policy': ['n. 策略（强化学习决策规则，非“政策”）', 'update its policy'],
+      'power': ['n. 功率，算力，电源', 'computing power（算力）；power consumption（功耗）'],
+      'practical': ['adj. 实际的，工程应用的', 'in practical deployments（在实际部署中）'],
+      'precision': ['n. 精确率，精度', 'TP/(TP+FP)，控误报/虚警'],
+      'prefer': ['v. 更偏好，更倾向于', 'are preferred over centralized control'],
+      'preserve': ['v. 保护，维持', 'preserving user privacy / preserve reliability'],
+      'prevent': ['v. 阻止，防止', 'prevent data leakage / timely adaptation'],
+      'prior': ['adj. 在……之前的', 'prior to sampling（在采样之前）'],
+      'privacy': ['n. 隐私', 'protect user privacy（保护用户隐私）'],
+      'processing': ['n. 处理', 'signal processing / local processing'],
+      'programmability': ['n. 可编程性', 'reduced programmability（可编程性降低）'],
+      'propose': ['v. 提出', 'the proposed method/scheme（所提出的方法/方案）'],
+      'protect': ['v. 保护', 'protect user privacy'],
+      'provide': ['v. 提供', 'provides a standard reference'],
+      'pursue': ['v. 追求', 'pursuing individual objectives'],
+      'quantization': ['n. 量化（降低数值位宽以压缩模型）', 'quantization reduces memory footprint'],
+      'radar': ['n. 雷达', 'radar target detection（雷达目标检测）'],
+      'radio': ['n. 无线电，射频', 'radio waves（无线电波）'],
+      'raise': ['v. 提高，增加', 'raises communication overhead'],
+      'random': ['adj. 随机的', 'random initialization（随机初始化）'],
+      'rate': ['n. 速率，率', 'sampling rate（采样率）；transmission rate（传输速率）'],
+      'rather': ['adv. 宁可，而非', 'rather than...（而不是……）'],
+      'ratio': ['n. 比率，比值', 'signal-to-noise ratio（信噪比）'],
+      'raw': ['adj. 原始的，未处理的', 'raw local data（本地原始数据）'],
+      'real-time': ['adj. 实时的', 'real-time inference / trajectory planning'],
+      'recall': ['n. 召回率', 'TP/(TP+FN)，控漏检'],
+      'receive': ['v. 接收', 'received SNR（接收信噪比）'],
+      'receiver': ['n. 接收机，接收端', 'toward a specific receiver'],
+      'reduce': ['v. 降低，减少', 'reduce latency and power consumption'],
+      'reduction': ['n. 降低，减少', 'the reduction in error（误差的降低）'],
+      'reference': ['n. 参照，基准', 'a standard reference for comparison'],
+      'reliability': ['n. 可靠性', 'maintain communication reliability'],
+      'rely': ['v. 依赖，依靠', 'rely on onboard sensor fusion'],
+      'representation': ['n. 表示，表征', 'discrete binary representations'],
+      'requirement': ['n. 要求，需求', 'meet stringent requirements'],
+      'researcher': ['n. 研究者', 'researchers must evaluate...'],
+      'resource': ['n. 资源', 'limited communication or computing resources'],
+      'resource-constrained': ['adj. 资源受限的', 'resource-constrained embedded devices'],
+      'response': ['n. 响应', 'transient response（暂态响应）'],
+      'result': ['n./v. 结果；导致', 'simulation results（仿真结果）；result from（源于）'],
+      'reward': ['n. 奖励，回报', 'maximize cumulative reward'],
+      'rewarding': ['adj. 高收益的，有回报的', 'currently rewarding actions'],
+      'rigorously': ['adv. 严谨地，严格地', 'evaluate such systems rigorously'],
+      'robotic': ['adj. 机器人的', 'robotic feedback loop'],
+      'robotics': ['n. 机器人技术', 'industrial robotics'],
+      'robustness': ['n. 鲁棒性，稳健性', 'robustness against channel noise'],
+      'rule': ['n. 规则', 'a fixed decision rule'],
+      'run': ['v. 运行', 'run algorithms directly on devices'],
+      'safety': ['n. 安全', 'safety hazards（安全隐患）'],
+      'sample': ['v./n. 采样；样本', 'samples continuous signals into discrete bits'],
+      'sampling': ['n. 采样', 'sampling rate（采样率）'],
+      'scalability': ['n. 可扩展性', 'improve scalability in large-scale systems'],
+      'scheme': ['n. 方案，机制', 'the proposed scheme（所提方案）'],
+      'semiconductor': ['n. 半导体', 'modern semiconductor chips'],
+      'sensor': ['n. 传感器', 'sensor fusion / sensor measurements'],
+      'separate': ['v. 分离，隔开', 'separate training, validation, and test sets'],
+      'server': ['n. 服务器', 'central server（中央服务器）'],
+      'set': ['n. 集合，集', 'training / validation / test set'],
+      'setting': ['n. 设置，条件', 'under identical settings（在相同设置下）'],
+      'severe': ['adj. 严重的，剧烈的', 'severe path attenuation（严重路径衰减）'],
+      'share': ['v. 共享', 'share limited resources / shared channel'],
+      'sharply': ['adv. 急剧地，大幅地', 'degrade sharply（急剧下降）'],
+      'shrink': ['v. 缩小，收缩', 'transistor dimensions continue to shrink'],
+      'signal': ['n. 信号', 'desired signal / signal processing'],
+      'signal-to-noise': ['adj. 信噪（比）的', 'signal-to-noise ratio / SNR（信噪比）'],
+      'significantly': ['adv. 显著地，大幅地', 'vary significantly / significantly improve'],
+      'simulation': ['n. 仿真，模拟', 'simulation results demonstrate...'],
+      'single-point': ['adj. 单点的', 'single-point failures（单点故障）'],
+      'snr': ['n. 信噪比', 'Signal-to-Noise Ratio'],
+      'specific': ['adj. 特定的，具体的', 'toward a specific receiver'],
+      'spectrum': ['n. 频谱', 'available frequency spectrum'],
+      'speed': ['n. 速度', 'convergence speed（收敛速度）'],
+      'stability': ['n. 稳定性', 'asymptotic / worst-case stability'],
+      'standard': ['adj./n. 标准的；标准', 'standard reference（标准参照）'],
+      'state': ['n. 状态', 'state estimation / steady-state error'],
+      'stay': ['v. 保留，停留', 'raw data stays on each device'],
+      'steady-state': ['adj. 稳态的', 'steady-state error（稳态误差）'],
+      'steer': ['v. 引导，定向转向', 'steers radio waves toward a receiver'],
+      'strict': ['adj. 严格的', 'strict constraints on battery life'],
+      'strictly': ['adv. 严格地', 'strictly for final evaluation'],
+      'strike': ['v. 达成（平衡）', 'strike a balance between A and B（取得平衡）'],
+      'stringent': ['adj. 严格的，苛刻的', 'stringent real-time requirements'],
+      'strong': ['adj. 强的，有力的', 'strong baselines / strong coupling'],
+      'subject': ['adj. 受……约束的', 'subject to disturbances（在扰动约束下）'],
+      'suffer': ['v. 遭受，受困于', 'suffers from single-point failures（存在单点故障问题）'],
+      'suppress': ['v. 抑制，压制', 'suppress high-frequency noise（抑制高频噪声）'],
+      'swarm': ['n. 集群，群', 'UAV swarms（无人机集群）'],
+      'system': ['n. 系统', 'closed-loop / multi-agent / embedded system'],
+      'target': ['n. 目标', 'radar target detection（雷达目标检测）'],
+      'task': ['n. 任务', 'signal processing tasks'],
+      'term': ['n. 方面，术语', 'in terms of...（在……方面，非“条款”）'],
+      'test': ['n. 测试', 'test set（测试集）'],
+      'thereby': ['adv. 从而，借此', 'thereby preserving user privacy'],
+      'therefore': ['adv. 因此', '引出结论句'],
+      'threaten': ['v. 威胁，危及', 'threaten a networked control system'],
+      'threshold': ['n. 阈值，门限', 'decoding threshold（解码阈值）'],
+      'throughput': ['n. 吞吐量', 'overall network throughput'],
+      'time': ['n. 时间', 'over time（随时间推移）'],
+      'timely': ['adj. 及时的', 'timely adaptation（及时适应）'],
+      'topology': ['n. 拓扑（连接结构）', 'network topology（网络拓扑）'],
+      'toward': ['prep. 朝向，指向', 'steers waves toward a receiver'],
+      'tp': ['n. 真阳性（正确检出）', 'True Positive；Recall 与 Precision 的共同分子'],
+      'trade-off': ['n. 权衡，折中', 'exploration–exploitation trade-off'],
+      'train': ['v. 训练', 'collaboratively train a shared model'],
+      'training': ['n. 训练', 'training set / offline training'],
+      'trajectory': ['n. 轨迹，航迹', 'real-time trajectory planning（实时轨迹规划）'],
+      'transient': ['adj. 暂态的，瞬态的', 'transient response / transient performance'],
+      'transistor': ['n. 晶体管', 'transistor dimensions（晶体管尺寸）'],
+      'transmission': ['n. 传输（发送上链路）', 'transmission latency / transmission rate'],
+      'transmit': ['v. 传输，发射', 'transmit concurrently（并发传输）'],
+      'trigger': ['v. 触发，引发', 'trigger cascading failures（引发级联失效）'],
+      'truly': ['adv. 真正地', 'truly result from the proposed method'],
+      'tune': ['v. 调参，调优', 'tuning hyperparameters（调整超参数）'],
+      'typical': ['adj. 典型的', 'typical latency-sensitive applications'],
+      'uav': ['n. 无人机', 'Unmanned Aerial Vehicle（北航高频词）'],
+      'uncertainty': ['n. 不确定性', 'parametric uncertainties（参数不确定性）'],
+      'undergo': ['v. 经历，经过', 'undergo encoding and modulation'],
+      'underlying': ['adj. 底层的，基本的，潜在的', '≠ underlined（划线的）；underlying assumptions'],
+      'unexpected': ['adj. 意外的，未预期的', 'unexpected disturbances（意外扰动）'],
+      'uniformly': ['adv. 均匀地', 'broadcasting energy uniformly'],
+      'unknown': ['adj. 未知的', 'exploring unknown actions'],
+      'unlike': ['prep. 与……不同', 'Unlike open-loop control, ...（引导对比）'],
+      'unmanned': ['adj. 无人的', 'unmanned aerial vehicle（无人机）'],
+      'unseen': ['adj. 未见过的（测试新样本）', 'degrades on unseen data（在未见数据上性能下降）'],
+      'update': ['v. 更新', 'continuously update its policy'],
+      'uplink': ['n. 上行链路（终端→服务器）', 'uplink bandwidth usage（上行带宽占用）'],
+      'upload': ['v. 上传', 'uploading raw local data / model gradients'],
+      'use': ['v. 使用，采用', 'used / using；is widely used to reduce...'],
+      'usage': ['n. 使用量，占用量', 'bandwidth usage（带宽占用）'],
+      'user': ['n. 用户', 'user privacy（用户隐私）'],
+      'validation': ['n. 验证', 'validation set（验证集，用于调超参）'],
+      'vary': ['v. 变化，存在差异', 'vary significantly in computing power'],
+      'vehicle': ['n. 飞行器，车辆', 'unmanned aerial vehicle（无人机）'],
+      'verify': ['v. 验证，核实', 'verify that the reduction is attributed to...'],
+      'violate': ['v. 违背，违反', 'when assumptions are violated（当假设不成立/被违背时）'],
+      'voltage': ['n. 电压', 'continuous voltage signals（连续电压信号）'],
+      'waste': ['v. 浪费', 'excessive exploration wastes resources'],
+      'wave': ['n. 波，电磁波', 'radio waves（无线电波）'],
+      'well-designed': ['adj. 设计良好的', 'a well-designed controller'],
+      'whereas': ['conj. 而，然而（表鲜明对比）', 'A increases, whereas B decreases'],
+      'whether': ['conj. 是否', 'evaluate whether A improves B'],
+      'while': ['conj. 尽管，虽然；同时', '句首常表让步“尽管”，句中常表“同时”'],
+      'widely': ['adv. 广泛地', 'quantization is widely used'],
+      'wireless': ['adj. 无线的', 'wireless networks / noisy wireless channels'],
+      'without': ['prep. 而不，无需', 'without distorting / without a central coordinator'],
+      'worst-case': ['adj. 最坏情况的', 'worst-case stability（最坏情况稳定性）'],
+      'yield': ['v. 产生，得出（高频学术动词）', 'yields an overly optimistic estimate']
+    };
+
+    function lookupDict(rawWord) {
+      const clean = String(rawWord || '').toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, '');
+      if (!clean || STOP_WORDS.has(clean)) return null;
+      if (MINI_DICT[clean]) return { key: clean, entry: MINI_DICT[clean] };
+      // Smart inflection fallback
+      const candidates = [];
+      if (clean.endsWith('ies')) candidates.push(clean.slice(0, -3) + 'y');
+      if (clean.endsWith('es')) candidates.push(clean.slice(0, -2), clean.slice(0, -1));
+      if (clean.endsWith('s')) candidates.push(clean.slice(0, -1));
+      if (clean.endsWith('ing')) {
+        const stem = clean.slice(0, -3);
+        candidates.push(stem, stem + 'e', stem.replace(/(.)\1$/, '$1'));
+      }
+      if (clean.endsWith('ied')) candidates.push(clean.slice(0, -3) + 'y');
+      if (clean.endsWith('ed')) {
+        const stem = clean.slice(0, -2);
+        candidates.push(stem, stem + 'e', stem.replace(/(.)\1$/, '$1'));
+      }
+      for (const c of candidates) {
+        if (MINI_DICT[c]) return { key: c, entry: MINI_DICT[c] };
+      }
+      return null;
+    }
+
+    // Tokenize English text into clickable dictionary spans (never breaks HTML escaping!)
+    function renderClickableEn(text) {
+      if (!text) return '';
+      const parts = String(text).split(/([A-Za-z][A-Za-z\-]*[A-Za-z]|[A-Za-z]+)/g);
+      return parts.map(part => {
+        if (/^[A-Za-z]/.test(part) && lookupDict(part)) {
+          const safeWord = part.replace(/[^A-Za-z\-]/g, '');
+          const isActive = state.dictPopup && state.dictPopup.raw.toLowerCase() === safeWord.toLowerCase();
+          return `<span class="dict-word ${isActive ? 'active-word' : ''}" onclick="openDict('${safeWord}')">${esc(part)}</span>`;
+        }
+        return esc(part);
+      }).join('');
+    }
+
+    // =========================================================================
+    // 4. LEVELS DATA (6 Worlds: Unknown Terms + Signal/Comm + Control + AI + Hardware + Mock Exam)
+    // =========================================================================
+    const LEVELS = [
+      {
+        id: 'ee1',
+        num: 1,
+        title: '第一关 · 陌生术语拆解与排雷',
+        subtitle: '考场见生词不慌：构词法猜词 + 高频学术陷阱',
+        tag: '破题核心：合成词/词根速猜 + 熟词僻义 + 避免过度脑补',
+        terms: ['beamforming', 'cyber-physical', 'latency-sensitive', 'underlying', 'precision / recall', 'data leakage'],
+        questions: [
+          {
+            id: 'e1_q1',
+            type: 'term',
+            domain: '构词法猜词 · 陌生电子信息词破局',
+            sentenceBefore: 'In 5G/6G multi-antenna arrays, ',
+            highlight: 'beamforming',
+            sentenceAfter: ' steers radio waves toward a specific receiver rather than broadcasting energy uniformly in all directions.',
+            speakPhrase: 'beamforming',
+            prompt: '就算考前没背过这个词，拆开 beam（波束）+ forming（成形）并结合后文 steers radio waves，它在通信文献中指：',
+            options: [
+              { text: '波束成形 / 波束赋形（把电磁波定向聚焦到目标接收端）', correct: true },
+              { text: '横梁搭建（天线铁塔的机械支撑结构）', correct: false },
+              { text: '信号随机广播（向所有方向均匀发散能量）', correct: false },
+              { text: '电源滤波（把交流电转换为直流电）', correct: false }
+            ],
+            explain: '考场保命第一技：电子信息 60% 的陌生词是“复合词”！拆成 beam（波束）+ form（形成），再看后文 steers toward a specific receiver（指向特定接收端），不用背过也能稳拿满分。'
+          },
+          {
+            id: 'e1_q2',
+            type: 'term',
+            domain: '高危形近词 & 熟词僻义',
+            sentenceBefore: 'Its convergence is not guaranteed when the ',
+            highlight: 'underlying assumptions',
+            sentenceAfter: ' are violated in practical deployments.',
+            speakPhrase: 'underlying assumptions',
+            prompt: '在科技论文里，高亮词组最准确的中文译法是：',
+            options: [
+              { text: '基本假设 / 底层假设', correct: true },
+              { text: '划线的假设', correct: false },
+              { text: '低估的假设', correct: false },
+              { text: '附加的冗余假设', correct: false }
+            ],
+            explain: '高频形近雷区：underlying = 底层的、根本的、潜在的；“划线的”是 underlined。科技翻译里看清词根 under + lie（位于其下）。'
+          },
+          {
+            id: 'e1_q3',
+            type: 'term',
+            domain: '评估指标 · 工程检测必考',
+            sentenceBefore: 'In a radar target detection task with TP=72, FP=18, and FN=8, reducing missed detections improves ',
+            highlight: 'recall',
+            sentenceAfter: ' (90%), whereas reducing false alarms improves precision (80%).',
+            speakPhrase: 'recall and precision',
+            prompt: '结合雷达检测语境（missed detections 漏检 / false alarms 虚警误报），recall 与 precision 分别对应：',
+            options: [
+              { text: 'recall = 召回率（查全率，控漏检）；precision = 精确率（查准率，控虚警误报）', correct: true },
+              { text: 'recall = 精确率（控误报）；precision = 召回率（控漏检）', correct: false },
+              { text: 'recall = 信道反馈率；precision = 硬件采样精度', correct: false },
+              { text: 'recall = 泛化率；precision = 训练集准确率', correct: false }
+            ],
+            explain: '口诀：Precision = TP/(TP+FP) 管“误报/虚警”；Recall = TP/(TP+FN) 管“漏检”（把漏掉的目标召回来）。'
+          },
+          {
+            id: 'e1_q4',
+            type: 'trans_bug',
+            domain: '英译汉排雷 · 避免“脑补贬义”和“绝对化”',
+            en: 'Although a more complex model achieves higher accuracy on the training set, its performance degrades on unseen data, indicating that additional parameters do not necessarily improve generalization.',
+            prompt: '下面 4 个译文中，哪一个忠实原意、没有扣分硬伤？',
+            options: [
+              { text: '尽管更复杂的模型在训练集上准确率更高，但其在未见数据上的性能下降，表明增加参数并不必然提升泛化能力。', correct: true },
+              { text: '尽管更复杂的模型在数据集上准确率更高，但其在未知数据上衰退，说明多余的参数无法提升泛化能力。', correct: false },
+              { text: '虽然复杂模型在测试集上准确率高，但它在新数据上变差，说明额外参数一定降低了泛化性。', correct: false },
+              { text: '尽管更复杂的模型在训练集上达到更高精确率，但其表现退化，说明参数越多泛化越差。', correct: false }
+            ],
+            explain: '考场翻译三大减分项：① training set 是“训练集”不是泛泛的“数据集”；② additional 是中性的“增加的/额外的”，别自行脑补成贬义的“多余的”；③ do not necessarily 是“并不必然”，别翻死成“无法/一定降低”。'
+          },
+          {
+            id: 'e1_q5',
+            type: 'clause_build',
+            domain: '意群拼装翻译 · 控制变量与归因句',
+            en: 'To verify that the reduction in error is attributed to the proposed method rather than random initialization, all baselines are evaluated under identical conditions.',
+            answer: ['为了验证误差的降低', '归因于所提方法', '而非随机初始化，', '所有基线方法', '均在相同条件下进行评估。'],
+            distractors: ['归功于划线的假设', '在不同数据集上测试。'],
+            fullZh: '为了验证误差的降低归因于所提方法而非随机初始化，所有基线方法均在相同条件下进行评估。',
+            explain: '高频文献句型：be attributed to A rather than B（归因于 A 而非 B）；under identical conditions（在相同条件下）。'
+          },
+          {
+            id: 'e1_q6',
+            type: 'term',
+            timed: true,
+            domain: '限时速辨 · 复合词速拆',
+            sentenceBefore: 'Autonomous driving and industrial robotics are typical ',
+            highlight: 'latency-sensitive',
+            sentenceAfter: ' cyber-physical applications where delayed feedback can cause safety hazards.',
+            speakPhrase: 'latency-sensitive cyber-physical applications',
+            prompt: '拆词判断：latency-sensitive 与 cyber-physical 分别译为：',
+            options: [
+              { text: '时延敏感的；信息物理的（计算/通信与物理实体深度耦合）', correct: true },
+              { text: '功耗不敏感的；纯虚拟仿真的', correct: false },
+              { text: '潜在危险的；网络安全的', correct: false },
+              { text: '带宽受限的；物理隔离的', correct: false }
+            ],
+            explain: '记住科技英语“名词-形容词”连字符套路：latency-sensitive（时延敏感的）、resource-constrained（资源受限的）、battery-powered（电池供电的）、cyber-physical system / CPS（信息物理系统，北航极高频！）。'
+          },
+          {
+            id: 'e1_q7',
+            type: 'exam_boss',
+            domain: '✍️ 笔试实战 · 翻译 + 英文简答',
+            passage: 'In empirical evaluation, comparing a newly proposed method against strong baselines under identical settings is essential. Moreover, researchers must separate the training, validation, and test sets strictly. Tuning hyperparameters on the test set causes data leakage, which yields an overly optimistic estimate of the model\'s generalization performance.',
+            translateTarget: 'Tuning hyperparameters on the test set causes data leakage, which yields an overly optimistic estimate of the model\'s generalization performance.',
+            translateRef: '在测试集上调整超参数会导致数据泄漏，从而对模型的泛化性能产生过于乐观的估计。',
+            shortQ: 'Q (English Short Answer): Why should researchers compare a proposed method with a baseline under identical settings? (Answer in 1–2 complete English sentences.)',
+            shortRef: 'A baseline provides a standard reference for fair comparison. Evaluating both methods under identical settings helps confirm whether performance gains truly result from the proposed method.',
+            checklist: [
+              '译文准确翻出 hyperparameters（超参数）、data leakage（数据泄漏）、generalization performance（泛化性能）',
+              '译文把 overly optimistic estimate 译为“过于乐观的估计”（不误译为“过拟合”）',
+              '英文简答句子主谓完整（没有漏主语，如不写 “so need a baseline”）',
+              '英文简答点出了“公平基准对比 / 确认性能提升来源”的核心逻辑'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ee2',
+        num: 2,
+        title: '第二关 · 信号、通信与无线网络',
+        subtitle: '电子信息最高频考场域：信道、时延、滤波与信噪比',
+        tag: '精准狙击：transmission vs propagation / SNR / throughput / modulation / spectrum',
+        terms: ['bandwidth', 'interference', 'throughput', 'transmission latency', 'SNR', 'modulation', 'spectrum', 'attenuation'],
+        questions: [
+          {
+            id: 'e2_q1',
+            type: 'term',
+            domain: '通信术语 · 精准区分',
+            sentenceBefore: 'The experiment evaluates whether additional bandwidth improves reliability without significantly increasing ',
+            highlight: 'transmission latency',
+            sentenceAfter: '.',
+            speakPhrase: 'transmission latency',
+            prompt: '在通信与网络论文中，transmission latency 最规范的中文译名是：',
+            options: [
+              { text: '传输时延（区别于 propagation delay 传播时延）', correct: true },
+              { text: '传播延迟（电磁波在介质里走的时间）', correct: false },
+              { text: '信号衰减（幅值变弱的程度）', correct: false },
+              { text: '信道吞吐量（单位时间数据量）', correct: false }
+            ],
+            explain: '精准区分通信两类时延：transmission latency/delay = 传输时延（把比特推上链路的耗时）；propagation delay 才是“传播时延”（电磁波在介质中传播的耗时）。'
+          },
+          {
+            id: 'e2_q2',
+            type: 'term',
+            domain: '信号处理 · 核心物理量',
+            sentenceBefore: 'Due to severe path ',
+            highlight: 'attenuation',
+            sentenceAfter: ' and background noise, the received signal-to-noise ratio (SNR) drops below the decoding threshold.',
+            speakPhrase: 'path attenuation and signal to noise ratio',
+            prompt: '高亮词 attenuation 与整句中的 SNR、decoding 分别对应：',
+            options: [
+              { text: '衰减；信噪比；解码', correct: true },
+              { text: '放大；采样率；调制', correct: false },
+              { text: '带宽；吞吐量；滤波', correct: false },
+              { text: '相位；频谱；编码', correct: false }
+            ],
+            explain: '通信必备词链：signal attenuation（信号衰减）→ SNR drops（信噪比下降）→ decoding fails（解码失败）。'
+          },
+          {
+            id: 'e2_q3',
+            type: 'trans_bug',
+            domain: '英译汉排雷 · 无线网络段落',
+            en: 'If too many devices transmit concurrently over a shared channel, co-channel interference may intensify and overall network throughput may degrade sharply.',
+            prompt: '选出翻译最准确、没有把情态动词 may 翻过头的选项：',
+            options: [
+              { text: '如果过多设备在共享信道上并发传输，同频干扰可能会加剧，网络整体吞吐量也可能会急剧下降。', correct: true },
+              { text: '如果过多设备在共享渠道上同时传输，同频干扰必然加剧，网络整体流量一定会崩溃。', correct: false },
+              { text: '如果设备在共享信道上传输过多，干扰会减少，网络吞吐率可能大幅提高。', correct: false },
+              { text: '如果过多设备在独立信道上发送，交互干扰可能变强，整体延迟会急剧下降。', correct: false }
+            ],
+            explain: '科技翻译铁律：① channel 译“信道”（别翻“渠道”）；② throughput 译“吞吐量”；③ may 必须保留“可能”，绝不能擅自改成“必然/一定”。'
+          },
+          {
+            id: 'e2_q4',
+            type: 'clause_build',
+            domain: '意群拼装翻译 · 信号滤波与采样',
+            en: 'By applying a low-pass filter prior to sampling, high-frequency noise can be suppressed without distorting the desired signal.',
+            answer: ['通过在采样前', '应用低通滤波器，', '可以抑制高频噪声', '而不会使目标信号', '发生失真。'],
+            distractors: ['通过放大高频干扰', '导致采样率下降。'],
+            fullZh: '通过在采样前应用低通滤波器，可以抑制高频噪声而不会使目标信号发生失真。',
+            explain: '信号处理黄金搭配：low-pass filter（低通滤波器）、prior to sampling（在采样之前）、suppress noise（抑制噪声）、distort（失真）。'
+          },
+          {
+            id: 'e2_q5',
+            type: 'term',
+            timed: true,
+            domain: '限时速辨 · 通信全链路',
+            sentenceBefore: 'Before transmission over a wireless medium, digital bits undergo channel ',
+            highlight: 'encoding and modulation',
+            sentenceAfter: ' to adapt to the available frequency spectrum.',
+            speakPhrase: 'encoding and modulation',
+            prompt: 'encoding、modulation 与 frequency spectrum 的准确中文是：',
+            options: [
+              { text: '编码、调制、频谱', correct: true },
+              { text: '解码、滤波、幅值', correct: false },
+              { text: '加密、采样、相位', correct: false },
+              { text: '压缩、放大、数据包', correct: false }
+            ],
+            explain: '记住通信标准流水线：information → encoding（编码）→ modulation（调制）→ channel transmission（信道传输）→ reception → demodulation & decoding（解调与解码）。'
+          },
+          {
+            id: 'e2_q6',
+            type: 'exam_boss',
+            domain: '✍️ 笔试实战 · 通信文献翻译 + 英文简答',
+            passage: 'In modern wireless networks, multiple users compete for limited spectrum and channel bandwidth. When concurrent transmissions exceed channel capacity, packet collisions and interference increase, leading to higher latency and lower throughput. Adaptive modulation and coding (AMC) schemes adjust transmission rates dynamically based on real-time channel feedback to maintain communication reliability.',
+            translateTarget: 'Adaptive modulation and coding schemes adjust transmission rates dynamically based on real-time channel feedback to maintain communication reliability.',
+            translateRef: '自适应调制与编码方案根据实时信道反馈动态调整传输速率，以维持通信可靠性。',
+            shortQ: 'Q (English Short Answer): What happens when concurrent transmissions exceed channel capacity, and how do AMC schemes address changing channels?',
+            shortRef: 'When concurrent transmissions exceed channel capacity, packet collisions and interference increase, causing higher latency and lower throughput. AMC schemes dynamically adjust transmission rates using real-time channel feedback to preserve reliability.',
+            checklist: [
+              '准确译出 adaptive modulation and coding（自适应调制与编码）、channel feedback（信道反馈）、reliability（可靠性）',
+              '没有把传输速率（transmission rates）翻错成“采样率”或“时延”',
+              '英文简答同时回答了题目的两问（发生什么后果 + AMC 如何应对）',
+              '英文简答语法完整，直接用原文关键词重组而没有中式硬译'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ee3',
+        num: 3,
+        title: '第三关 · 控制、系统与网络拓扑',
+        subtitle: '衔接你的动力系统优势，补齐控制工程术语',
+        tag: '精准狙击：closed-loop / transient vs steady state / actuator / disturbance / coupling',
+        terms: ['closed-loop', 'transient', 'steady state', 'disturbance', 'actuator', 'sensor', 'coupling', 'network topology'],
+        questions: [
+          {
+            id: 'e3_q1',
+            type: 'term',
+            domain: '控制工程 · 核心状态区分',
+            sentenceBefore: 'A well-designed controller should achieve fast ',
+            highlight: 'transient response',
+            sentenceAfter: ' while eliminating steady-state error.',
+            speakPhrase: 'transient response and steady-state error',
+            prompt: 'transient response 与 steady-state error 在控制系统里分别指：',
+            options: [
+              { text: '暂态响应（过渡过程表现）；稳态误差（长期稳定后的偏差）', correct: true },
+              { text: '传输响应（通信速度）；静态功耗（待机耗电）', correct: false },
+              { text: '随机扰动（外部噪声）；平衡点分岔', correct: false },
+              { text: '透明传输；持续故障', correct: false }
+            ],
+            explain: '控制必考对子：transient = 暂态/瞬态（刚受到输入或扰动时的过渡阶段）；steady state = 稳态（系统最终趋于稳定的状态）。'
+          },
+          {
+            id: 'e3_q2',
+            type: 'term',
+            domain: '闭环硬件链 · 部件识别',
+            sentenceBefore: 'In a robotic feedback loop, the sensor measures the current state, the controller computes a command, and the ',
+            highlight: 'actuator',
+            sentenceAfter: ' applies physical force to the plant.',
+            speakPhrase: 'sensor, controller, and actuator',
+            prompt: '高亮词 actuator 在控制与机电系统中意为：',
+            options: [
+              { text: '执行器（把控制信号转化为物理动作的部件）', correct: true },
+              { text: '传感器（采集外部物理量的部件）', correct: false },
+              { text: '滤波器（滤除高频噪声的模块）', correct: false },
+              { text: '估算器（推断隐含状态的算法）', correct: false }
+            ],
+            explain: '控制四步链一口气记住：sensor（传感器测状态）→ controller（控制器做决策）→ actuator（执行器施加动作）→ feedback（反馈新信息）。顺带记住：plant 在控制里常指“被控对象”，不是“植物”！'
+          },
+          {
+            id: 'e3_q3',
+            type: 'trans_bug',
+            domain: '英译汉排雷 · 鲁棒控制长句',
+            en: 'The proposed closed-loop controller guarantees asymptotic stability subject to bounded external disturbances and parametric uncertainties.',
+            prompt: '选出术语最专业、逻辑无误的译文：',
+            options: [
+              { text: '在有界外部扰动和参数不确定性的约束下，所提出的闭环控制器能够保证系统的渐近稳定性。', correct: true },
+              { text: '所提出的开环控制器在无边界外部干扰下，能够猜测系统的暂时稳定性。', correct: false },
+              { text: '该闭环控制算法服从外部障碍物，并保证了所有参数的确定性。', correct: false },
+              { text: '在外部扰动下，该闭环控制器可以完全消除所有参数的不确定性。', correct: false }
+            ],
+            explain: '高分学术表达：subject to = 在……约束/条件下；bounded external disturbances = 有界外部扰动；parametric uncertainties = 参数不确定性；asymptotic stability = 渐近稳定性。'
+          },
+          {
+            id: 'e3_q4',
+            type: 'clause_build',
+            domain: '意群拼装翻译 · 反馈机制',
+            en: 'Unlike open-loop control, closed-loop feedback continuously monitors system outputs to compensate for unexpected disturbances.',
+            answer: ['与开环控制不同，', '闭环反馈', '持续监测系统输出，', '以补偿', '意外的外部扰动。'],
+            distractors: ['与闭环控制相同，', '以放大系统误差。'],
+            fullZh: '与开环控制不同，闭环反馈持续监测系统输出，以补偿意外的外部扰动。',
+            explain: '高频动词搭配：continuously monitor（持续监测）、compensate for disturbances（补偿扰动）。'
+          },
+          {
+            id: 'e3_q5',
+            type: 'term',
+            timed: true,
+            domain: '限时速辨 · 网络化系统',
+            sentenceBefore: 'Strong ',
+            highlight: 'coupling',
+            sentenceAfter: ' across nodes and changes in network topology can trigger cascading failures in a dynamic system.',
+            speakPhrase: 'coupling and network topology',
+            prompt: '句中 coupling 与 network topology 的准确含义是：',
+            options: [
+              { text: '耦合（节点间相互影响）；网络拓扑（连接结构）', correct: true },
+              { text: '配对（蓝牙连接）；网络带宽（传输速率）', correct: false },
+              { text: '同步（时间对齐）；数据包路由协议', correct: false },
+              { text: '解耦（彻底隔离）；信号频谱分布', correct: false }
+            ],
+            explain: '复杂系统与电子信息交叉高频词：coupling（耦合）、decoupling（解耦）、network topology（网络拓扑）、cascading failures（级联失效）。'
+          },
+          {
+            id: 'e3_q6',
+            type: 'exam_boss',
+            domain: '✍️ 笔试实战 · 控制系统翻译 + 英文简答',
+            passage: 'In networked control systems, sensors, controllers, and actuators exchange information over a shared communication network. While feedback helps maintain system stability under disturbances, communication delays and packet losses can degrade transient performance or even destabilize the closed-loop system. Therefore, control design must account for both dynamic stability and network constraints.',
+            translateTarget: 'While feedback helps maintain system stability under disturbances, communication delays and packet losses can degrade transient performance or even destabilize the closed-loop system.',
+            translateRef: '尽管反馈有助于在扰动下维持系统稳定性，但通信时延和丢包可能会降低暂态性能，甚至使闭环系统失稳。',
+            shortQ: 'Q (English Short Answer): Why can a shared communication network threaten a networked control system?',
+            shortRef: 'A shared communication network introduces communication delays and packet losses. These imperfections can degrade transient performance and even destabilize the closed-loop system.',
+            checklist: [
+              '句首 While 准确译成让步“尽管/虽然”（而非“当……时候”）',
+              '准确译出 packet losses（丢包）、transient performance（暂态性能）、destabilize（使失稳）',
+              '英文简答准确点出 delays 和 packet losses 两个原因及后果',
+              '英文简答句子结构完整、主谓一致（introduces / can degrade）'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ee4',
+        num: 4,
+        title: '第四关 · 算法、AI 与多智能体决策',
+        subtitle: '连接你的科研主线与电子信息 AI 文献',
+        tag: '精准狙击：scalability / inference / policy / non-stationary / exploration–exploitation',
+        terms: ['computational complexity', 'scalability', 'inference', 'policy', 'non-stationary', 'resource allocation', 'distributed'],
+        questions: [
+          {
+            id: 'e4_q1',
+            type: 'term',
+            domain: '分布式计算 · 核心指标',
+            sentenceBefore: 'Centralized optimization becomes intractable as the number of nodes grows, limiting the ',
+            highlight: 'scalability',
+            sentenceAfter: ' of the algorithm.',
+            speakPhrase: 'intractable and scalability',
+            prompt: '高亮词 scalability（以及前文的 intractable）在算法文献中指：',
+            options: [
+              { text: '可扩展性（规模扩大时仍能高效运行的能力）；intractable = 计算上难以处理的', correct: true },
+              { text: '可缩放性（图片放大不模糊）；intractable = 不可追踪的', correct: false },
+              { text: '灵敏度（对噪声敏感）；intractable = 不可交互的', correct: false },
+              { text: '鲁棒性（抗攻击能力）；intractable = 不可收敛的', correct: false }
+            ],
+            explain: '电子信息/计算机超级高频词：scalability（可扩展性）、computationally intractable（计算上难解/不可行）。'
+          },
+          {
+            id: 'e4_q2',
+            type: 'term',
+            domain: '强化学习 · 多义词排雷',
+            sentenceBefore: 'In a ',
+            highlight: 'non-stationary',
+            sentenceAfter: ' environment, an agent must continuously update its policy rather than relying on a fixed decision rule.',
+            speakPhrase: 'non-stationary environment and policy',
+            prompt: '在强化学习与多臂老虎机文献中，non-stationary 与 policy 应译为：',
+            options: [
+              { text: '非平稳的（环境规律/收益随时间变化）；策略（智能体的决策规则）', correct: true },
+              { text: '非静态的（物体在移动）；政策（政府法规）', correct: false },
+              { text: '不稳定的（必然发散）；保险单', correct: false },
+              { text: '不连续的；奖赏函数', correct: false }
+            ],
+            explain: '熟词僻义重点盯防！policy 在 RL 文献中一律译“策略”，绝不要翻成“政策”；non-stationary = 非平稳的（正好对应你的动态多臂课题！）。'
+          },
+          {
+            id: 'e4_q3',
+            type: 'trans_bug',
+            domain: '英译汉排雷 · 探索与利用权衡',
+            en: 'An effective online learning algorithm must strike a balance between exploring unknown actions and exploiting currently rewarding ones to maximize cumulative reward.',
+            prompt: '选出翻译最地道、术语最贴合 AI 文献习惯的一项：',
+            options: [
+              { text: '高效的在线学习算法必须在探索未知动作与利用当前高收益动作之间取得平衡，以最大化累积奖励。', correct: true },
+              { text: '有效的网络学习算法必须打破探索未知行动与剥削当前奖励之间的平衡，以增加平均回报。', correct: false },
+              { text: '在线学习方法要打击未知动作的开发，并只利用已知结果来得到单次最大奖励。', correct: false },
+              { text: '高效的离线学习算法必须在探索与利用之间二选一，以最小化计算成本。', correct: false }
+            ],
+            explain: '三大高频搭配：strike a balance between A and B（在 A 和 B 间取得平衡）、exploitation（利用，切勿翻成“剥削”！）、cumulative reward（累积奖励）。'
+          },
+          {
+            id: 'e4_q4',
+            type: 'clause_build',
+            domain: '意群拼装翻译 · 分布式多智能体',
+            en: 'To improve scalability in large-scale systems, distributed algorithms enable each agent to make local decisions without a central coordinator.',
+            answer: ['为了提高大规模系统的', '可扩展性，', '分布式算法使每个智能体', '无需中央协调器', '即可做出局部决策。'],
+            distractors: ['为了降低系统稳定性，', '必须依赖全局控制器'],
+            fullZh: '为了提高大规模系统的可扩展性，分布式算法使每个智能体无需中央协调器即可做出局部决策。',
+            explain: '分布式电子信息系统核心句：distributed algorithms（分布式算法）、central coordinator（中央协调器）、local decisions（局部决策）。'
+          },
+          {
+            id: 'e4_q5',
+            type: 'term',
+            timed: true,
+            domain: '限时速辨 · 训练 vs 推理',
+            sentenceBefore: 'Although offline training is computationally intensive, the compressed model achieves real-time ',
+            highlight: 'inference',
+            sentenceAfter: ' on edge devices.',
+            speakPhrase: 'real-time inference',
+            prompt: '在深度学习与工程部署语境下，inference 指的是：',
+            options: [
+              { text: '推理（用已训练好的模型对新输入做前向预测/计算）', correct: true },
+              { text: '干扰（电磁信号之间的串扰）', correct: false },
+              { text: '迭代（反复更新梯度的过程）', correct: false },
+              { text: '标注（人工给数据集贴标签）', correct: false }
+            ],
+            explain: '千万别把 inference（推理）和 interference（干扰）看混！长得很像但差了 ter，在电子信息试卷里经常同时出现！'
+          },
+          {
+            id: 'e4_q6',
+            type: 'exam_boss',
+            domain: '✍️ 笔试实战 · 多智能体与资源分配（贴合你的博士计划）',
+            passage: 'In multi-agent systems, autonomous agents often share limited communication or computing resources while pursuing individual or collective objectives. Designing a distributed resource allocation mechanism is challenging because local actions create coupled payoffs across agents. Moreover, when the environment changes over time, agents face an exploration–exploitation trade-off: excessive exploration wastes resources, whereas insufficient exploration prevents timely adaptation.',
+            translateTarget: 'Moreover, when the environment changes over time, agents face an exploration–exploitation trade-off: excessive exploration wastes resources, whereas insufficient exploration prevents timely adaptation.',
+            translateRef: '此外，当环境随时间变化时，智能体面临探索与利用的权衡：过度探索会浪费资源，而探索不足则会阻碍及时适应。',
+            shortQ: 'Q (English Short Answer): Why is designing a distributed resource allocation mechanism challenging in multi-agent systems?',
+            shortRef: 'It is challenging because agents share limited resources and their local actions lead to coupled payoffs. In addition, when the environment changes, agents must balance exploration and exploitation to adapt in time.',
+            checklist: [
+              '准确译出 trade-off（权衡）、excessive（过度的）、whereas（而，表对比）、timely adaptation（及时适应）',
+              '中文流畅自然，没有把 coupled payoffs 错译或遗漏对比结构',
+              '英文简答点出“资源受限 + 局部动作导致收益耦合（coupled payoffs）”',
+              '英文简答句法完整，无中式逐字直译或拼写错误'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ee5',
+        num: 5,
+        title: '第五关 · 电子硬件与嵌入式补盲',
+        subtitle: '数学背景最容易陌生的硬件/芯片/低功耗术语急救',
+        tag: '精准狙击：analog vs digital / semiconductor / power consumption / quantization / real-time',
+        terms: ['semiconductor', 'transistor', 'integrated circuit', 'analog / digital', 'power consumption', 'embedded system', 'quantization'],
+        questions: [
+          {
+            id: 'e5_q1',
+            type: 'term',
+            domain: '电路与信号基础 · 必识词',
+            sentenceBefore: 'An ',
+            highlight: 'analog-to-digital converter (ADC)',
+            sentenceAfter: ' samples continuous physical voltage signals into discrete binary representations.',
+            speakPhrase: 'analog to digital converter',
+            prompt: '句中 analog、digital 与 voltage 分别指：',
+            options: [
+              { text: '模拟（连续信号）、数字（离散二进制）、电压', correct: true },
+              { text: '类比（方法对比）、手指的、电流', correct: false },
+              { text: '模拟（计算机仿真）、数据的、电阻', correct: false },
+              { text: '异步的、同步的、功率', correct: false }
+            ],
+            explain: '硬件基础铁三角：voltage（电压）、current（电流）、resistance（电阻）、power（功率）；analog（模拟量，连续）vs digital（数字量，离散）。'
+          },
+          {
+            id: 'e5_q2',
+            type: 'term',
+            domain: '嵌入式与边缘计算 · 高频词',
+            sentenceBefore: 'To deploy neural networks on battery-powered ',
+            highlight: 'embedded systems',
+            sentenceAfter: ', quantization is widely used to reduce memory footprint and energy consumption.',
+            speakPhrase: 'embedded systems and quantization',
+            prompt: '句中 embedded systems、quantization 与 memory footprint 分别指：',
+            options: [
+              { text: '嵌入式系统；量化（降低数值位宽以压缩模型）；内存占用', correct: true },
+              { text: '内置软件；量子计算；存储脚印', correct: false },
+              { text: '分布式集群；正则化；计算耗时', correct: false },
+              { text: '集成电路；归一化；电池容量', correct: false }
+            ],
+            explain: '电子信息工程最爱考的交叉词：memory footprint（内存占用）、energy/power consumption（能耗/功耗）、quantization（量化）。'
+          },
+          {
+            id: 'e5_q3',
+            type: 'trans_bug',
+            domain: '英译汉排雷 · 硬件加速权衡句',
+            en: 'Dedicated hardware accelerators can significantly improve energy efficiency for signal processing tasks, albeit at the expense of reduced programmability.',
+            prompt: '选出精准处理 albeit 与 at the expense of 的满分译文：',
+            options: [
+              { text: '专用硬件加速器能够显著提升信号处理任务的能效，尽管这是以降低可编程性为代价的。', correct: true },
+              { text: '专用的软件加速器能轻微提升信号处理能耗，并且额外增加了可编程性的费用。', correct: false },
+              { text: '普通硬件处理器能保证信号处理零功耗，同时大幅提升可编程性。', correct: false },
+              { text: '专用硬件加速器显著降低了信号处理效率，因为其编程成本过高。', correct: false }
+            ],
+            explain: '文献高频连接词：albeit = 尽管/虽然；at the expense of = 以……为代价；energy efficiency = 能效（能量效率，不是“能耗”！）。'
+          },
+          {
+            id: 'e5_q4',
+            type: 'clause_build',
+            domain: '意群拼装翻译 · 低功耗芯片设计',
+            en: 'As transistor dimensions continue to shrink, managing heat dissipation and leakage current has become a major challenge in integrated circuit design.',
+            answer: ['随着晶体管尺寸', '不断缩小，', '控制散热与漏电流', '已成为集成电路设计中的', '一大主要挑战。'],
+            distractors: ['随着芯片体积不断扩大，', '电阻测量变得毫无意义。'],
+            fullZh: '随着晶体管尺寸不断缩小，控制散热与漏电流已成为集成电路设计中的一大主要挑战。',
+            explain: '芯片科普级必识词：transistor（晶体管）、semiconductor（半导体）、integrated circuit / IC（集成电路）、heat dissipation（散热）。'
+          },
+          {
+            id: 'e5_q5',
+            type: 'term',
+            timed: true,
+            domain: '限时速辨 · 硬件基础词群',
+            sentenceBefore: 'Modern ',
+            highlight: 'semiconductor',
+            sentenceAfter: ' chips integrate billions of transistors to meet stringent real-time and low-power requirements.',
+            speakPhrase: 'semiconductor and stringent real-time requirements',
+            prompt: 'semiconductor 与 stringent real-time requirements 的准确中文是：',
+            options: [
+              { text: '半导体；严格的实时性要求', correct: true },
+              { text: '超导体；宽松的离线要求', correct: false },
+              { text: '绝缘体；高延迟传输要求', correct: false },
+              { text: '传感器；常规硬件接口要求', correct: false }
+            ],
+            explain: 'stringent = 严格的、苛刻的（科技论文里经常替代 strict，如 stringent latency/power constraints）。'
+          },
+          {
+            id: 'e5_q6',
+            type: 'exam_boss',
+            domain: '✍️ 笔试实战 · 嵌入式边缘 AI 硬件（翻译 + 简答）',
+            passage: 'Edge intelligence aims to run signal processing and machine learning algorithms directly on resource-constrained embedded devices rather than offloading all data to the cloud. Local processing reduces transmission latency and protects user privacy. However, embedded hardware faces strict constraints on battery life, chip area, and computing power, which necessitates lightweight models and hardware-software co-design.',
+            translateTarget: 'However, embedded hardware faces strict constraints on battery life, chip area, and computing power, which necessitates lightweight models and hardware-software co-design.',
+            translateRef: '然而，嵌入式硬件在电池续航、芯片面积和算力方面面临严格约束，这使得轻量化模型与软硬件协同设计成为必要。',
+            shortQ: 'Q (English Short Answer): What are two advantages of local edge processing over cloud offloading?',
+            shortRef: 'Running algorithms locally on edge devices reduces transmission latency and helps protect user privacy because raw data does not need to be sent to the cloud.',
+            checklist: [
+              '准确译出 chip area（芯片面积）、computing power（算力/计算能力）、lightweight models（轻量化模型）、co-design（协同设计）',
+              '准确处理 which necessitates...（使得……成为必要 / 必然需要……）',
+              '英文简答清晰写出两个优势（reduces transmission latency + protects user privacy）',
+              '英文简答使用完整句，无主语缺失或拼写错误'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ee6',
+        num: 6,
+        title: '第六关 · 👑 笔试全真模拟舱',
+        subtitle: '去年师兄同款形态：IEEE 文献翻译 + 英文简答冲刺',
+        tag: '综合检验：跨学科长句拆解 + 北航高频通信/无人机/联邦学习模拟段',
+        terms: ['outperform', 'in terms of', 'federated learning', 'sensor fusion', 'UAV swarm', 'overhead', 'robustness'],
+        questions: [
+          {
+            id: 'e6_q1',
+            type: 'trans_bug',
+            domain: '考场高危句法总检 · 实验结果段',
+            en: 'Simulation results demonstrate that the proposed scheme outperforms existing baselines by a notable margin in terms of both convergence speed and robustness against channel noise.',
+            prompt: '选出完全拿满分的科技论文标准译文：',
+            options: [
+              { text: '仿真结果表明，在收敛速度和抗信道噪声鲁棒性两方面，所提方案均大幅优于现有基线方法。', correct: true },
+              { text: '模拟结果证明，所提方案在收敛速度方面表现落后于现有基线，但边缘噪声更小。', correct: false },
+              { text: '仿真结果展示了该计划在条款和鲁棒性方面超出基线一点点边界。', correct: false },
+              { text: '实验说明该算法只提升了收敛速度，但对信道噪声完全没有鲁棒性。', correct: false }
+            ],
+            explain: '三大必背实验结论表达：outperform A by a notable margin（大幅优于 A）、in terms of（在……方面，绝不是“在条款中”！）、robustness against noise（抗噪声鲁棒性）。'
+          },
+          {
+            id: 'e6_q2',
+            type: 'clause_build',
+            domain: '综合长难句意群拼装 · 跨通信与控制',
+            en: 'Although increasing the sampling rate improves state estimation accuracy, it inevitably raises communication overhead and energy consumption.',
+            answer: ['尽管提高采样率', '能够改善状态估计精度，', '但它不可避免地会', '增加通信开销', '和能耗。'],
+            distractors: ['尽管降低采样频率', '会消除全部通信延迟。'],
+            fullZh: '尽管提高采样率能够改善状态估计精度，但它不可避免地会增加通信开销和能耗。',
+            explain: 'communication overhead = 通信开销（极高频！overhead 在计算机/通信里一律译“开销”，不是“头顶上”！）。'
+          },
+          {
+            id: 'e6_q3',
+            type: 'exam_boss',
+            domain: '👑 全真模拟卷 A · 边缘联邦学习与无线通信',
+            passage: 'Federated learning enables distributed edge devices to collaboratively train a shared model without uploading raw local data to a central server, thereby preserving user privacy and reducing uplink bandwidth usage. However, deploying federated learning over wireless networks faces two major bottlenecks: heterogeneous devices vary significantly in computing power, and noisy wireless channels can distort uploaded model gradients. Consequently, joint communication and computation design is critical for fast convergence.',
+            translateTarget: 'However, deploying federated learning over wireless networks faces two major bottlenecks: heterogeneous devices vary significantly in computing power, and noisy wireless channels can distort uploaded model gradients.',
+            translateRef: '然而，在无线网络上部署联邦学习面临两大主要瓶颈：异构设备在算力上差异显著，且有噪无线信道可能会使上传的模型梯度发生失真。',
+            shortQ: 'Q (English Short Answer): What are two benefits of federated learning compared with uploading raw data to a central server?',
+            shortRef: 'Federated learning preserves user privacy because raw local data stays on each device, and it also reduces uplink bandwidth usage during training.',
+            checklist: [
+              '准确译出 federated learning（联邦学习）、bottlenecks（瓶颈）、heterogeneous devices（异构设备）、distort gradients（使梯度失真）',
+              '准确区分 noisy wireless channels（有噪无线信道），未把 vary significantly 漏译',
+              '英文简答清晰写出两点好处（preserves user privacy + reduces uplink bandwidth usage）',
+              '英文简答使用完整主谓句，没有照抄残缺短语'
+            ]
+          },
+          {
+            id: 'e6_q4',
+            type: 'exam_boss',
+            domain: '👑 全真模拟卷 B · 无人机集群协同与传感器融合（北航高频方向）',
+            passage: 'Unmanned aerial vehicle (UAV) swarms increasingly rely on onboard sensor fusion and decentralized coordination to operate in GPS-denied environments. Because centralized ground control suffers from single-point failures and excessive communication latency, local feedback mechanisms are favored for real-time trajectory planning. To evaluate such cyber-physical systems rigorously, researchers must assess not only average performance under ideal assumptions, but also worst-case stability when communication links fail or sensor measurements are corrupted by noise.',
+            translateTarget: 'To evaluate such cyber-physical systems rigorously, researchers must assess not only average performance under ideal assumptions, but also worst-case stability when communication links fail or sensor measurements are corrupted by noise.',
+            translateRef: '为了严谨地评估此类信息物理系统，研究者不仅必须评估理想假设下的平均性能，还必须评估当通信链路失效或传感器测量值受到噪声干扰时的最坏情况稳定性。',
+            shortQ: 'Q (English Short Answer): Why are local feedback mechanisms preferred over centralized ground control in UAV swarms?',
+            shortRef: 'Local feedback mechanisms are preferred because centralized ground control suffers from single-point failures and excessive communication latency, which hinder real-time trajectory planning.',
+            checklist: [
+              '准确译出 cyber-physical systems（信息物理系统）、rigorously（严谨地）、worst-case stability（最坏情况稳定性）、corrupted by noise（受噪声干扰/破坏）',
+              '准确保留 not only... but also... 的递进逻辑结构',
+              '英文简答精准抓出 single-point failures（单点故障）和 excessive communication latency（过高通信时延）',
+              '英文简答语法准确、主谓完整'
+            ]
+          }
+        ]
+      }
+    ];
+
+    const TEMPLATES = [
+      {
+        id: 't1',
+        type: '① 问原因（Why is X important / challenging / preferred?）',
+        skeleton: '[X] is important / preferred because [Reason 1]. In addition, it helps [Reason 2].',
+        tip: '别直接以 "Because ..." 开头写残句！一定要把题干里的主语搬下来当开头，再接 because。',
+        example: 'Local feedback mechanisms are preferred because centralized coordination suffers from single-point failures and excessive latency.'
+      },
+      {
+        id: 't2',
+        type: '② 问优缺点 / 权衡（What are the advantages / limitations / trade-offs?）',
+        skeleton: 'On the one hand, [X] improves [Benefit 1] and reduces [Cost 1]. However, it faces limitations in [Constraint / Drawback].',
+        tip: '电子信息文献极爱考 trade-off（比如精度 vs 功耗、性能 vs 时延），用 On the one hand... However... 一句稳拿满分。',
+        example: 'On the one hand, edge processing reduces transmission latency and protects privacy. However, it faces strict constraints on battery life and computing power.'
+      },
+      {
+        id: 't3',
+        type: '③ 问对比（How does A differ from B? / Compared with B, what does A do?）',
+        skeleton: 'Unlike [B], which relies on [Feature B], [A] uses [Feature A] to achieve [Goal].',
+        tip: '对比题套 Unlike B, A ... 或 Compared with B, A ...，逻辑一眼清晰，改卷老师扫一眼就给满分。',
+        example: 'Unlike open-loop control, closed-loop feedback continuously monitors system outputs to compensate for external disturbances.'
+      },
+      {
+        id: 't4',
+        type: '④ 问机制 / 怎么工作（How does X solve / address Y?）',
+        skeleton: '[X] addresses [Y] by [Method / V-ing], which enables the system to [Result].',
+        tip: '问 How 的题，核心结构就是 by + V-ing（通过做某事），后面加一个 which enables... 说明效果。',
+        example: 'AMC schemes address varying channels by dynamically adjusting transmission rates based on real-time feedback, which helps maintain reliability.'
+      },
+      {
+        id: 't5',
+        type: '⑤ 问影响 / 后果（What happens when X occurs?）',
+        skeleton: 'When [Condition X] occurs, [Direct Effect] increases / decreases, which may lead to [Consequence].',
+        tip: '注意情态动词别写太绝对（用 may / can lead to），千万别漏掉主语直接写 "When X happens, will cause Y"！',
+        example: 'When concurrent transmissions exceed channel capacity, interference increases, which may lead to higher latency and lower throughput.'
+      }
+    ];
+
+    const GLOSSARY = [
+      {
+        id: 'gA',
+        title: 'A · 科研公共与易错 (18)',
+        desc: '几乎每篇电子信息试卷都会出现的高频骨架词与易混词',
+        items: [
+          { en: 'underlying', zh: '底层的 / 基本的 / 潜在的', tip: '≠ underlined（划线的）；underlying assumptions' },
+          { en: 'significantly', zh: '显著地 / 大幅地', tip: '搭配 significantly reduces/improves；不默认统计显著' },
+          { en: 'baseline', zh: '基线 / 基准方法', tip: 'compared with existing baselines' },
+          { en: 'benchmark', zh: '基准测试 / 标准参照', tip: 'evaluated on standard benchmarks' },
+          { en: 'robustness', zh: '鲁棒性 / 稳健性', tip: 'robustness against noise / disturbances' },
+          { en: 'trade-off', zh: '权衡 / 折中', tip: 'accuracy–latency trade-off' },
+          { en: 'convergence', zh: '收敛 / 收敛性', tip: 'guarantee fast convergence' },
+          { en: 'generalization', zh: '泛化 / 泛化能力', tip: 'generalization to unseen data' },
+          { en: 'outperform', zh: '表现优于', tip: 'outperform baselines by a notable margin' },
+          { en: 'constraint', zh: '约束 / 限制条件', tip: 'subject to strict resource constraints' },
+          { en: 'derivation', zh: '推导 / 数学推演', tip: 'analytical derivation' },
+          { en: 'validate / verify', zh: '验证 / 核验', tip: 'validate theoretical results via simulation' },
+          { en: 'attributed to', zh: '归因于', tip: 'be attributed to A rather than B' },
+          { en: 'in terms of', zh: '在……方面', tip: '≠ 在条款中；in terms of throughput and latency' },
+          { en: 'at the expense of', zh: '以……为代价', tip: 'reduce latency at the expense of accuracy' },
+          { en: 'albeit', zh: '尽管 / 虽然', tip: 'faster, albeit slightly less accurate' },
+          { en: 'overhead', zh: '开销（计算/通信代价）', tip: 'communication / computational overhead' },
+          { en: 'stringent', zh: '严格的 / 苛刻的', tip: 'meet stringent real-time requirements' }
+        ]
+      },
+      {
+        id: 'gB',
+        title: 'B · 信号、通信与网络 (19)',
+        desc: '电子信息第一高频领域：记住“编码→调制→信道→解码”整条链',
+        items: [
+          { en: 'bandwidth', zh: '带宽', tip: 'limited channel bandwidth' },
+          { en: 'spectrum', zh: '频谱', tip: 'dynamic spectrum access（动态频谱接入）' },
+          { en: 'interference', zh: '干扰（电磁/同频串扰）', tip: '≠ inference（推理）；suppress interference' },
+          { en: 'signal-to-noise ratio (SNR)', zh: '信噪比', tip: 'improve received SNR' },
+          { en: 'throughput', zh: '吞吐量', tip: 'maximize overall network throughput' },
+          { en: 'transmission latency', zh: '传输时延', tip: '区别于 propagation delay（传播时延）' },
+          { en: 'packet loss', zh: '丢包', tip: 'packet collisions and losses' },
+          { en: 'channel capacity', zh: '信道容量', tip: 'exceed channel capacity' },
+          { en: 'modulation', zh: '调制', tip: 'adaptive modulation and coding (AMC)' },
+          { en: 'encoding / decoding', zh: '编码 / 解码', tip: 'channel encoding and decoding' },
+          { en: 'sampling rate', zh: '采样率', tip: 'prior to sampling' },
+          { en: 'filter', zh: '滤波器 / 滤波', tip: 'low-pass / band-pass filter' },
+          { en: 'attenuation', zh: '衰减', tip: 'path attenuation（路径衰减）' },
+          { en: 'distortion', zh: '失真', tip: 'without distorting the desired signal' },
+          { en: 'amplitude / phase', zh: '幅值 / 相位', tip: 'signal amplitude and phase' },
+          { en: 'reliability', zh: '可靠性', tip: 'maintain communication reliability' },
+          { en: 'wireless terminal', zh: '无线终端', tip: 'low-power wireless terminals' },
+          { en: 'concurrent transmission', zh: '并发传输', tip: 'devices transmit concurrently' },
+          { en: 'beamforming', zh: '波束成形 / 波束赋形', tip: 'beam（波束）+ forming（成形），5G/6G 天线高频' }
+        ]
+      },
+      {
+        id: 'gC',
+        title: 'C · 控制与系统 (18)',
+        desc: '记住闭环链：sensor → controller → actuator → feedback',
+        items: [
+          { en: 'closed-loop / open-loop', zh: '闭环 / 开环', tip: 'closed-loop feedback control' },
+          { en: 'feedback', zh: '反馈', tip: 'real-time feedback mechanism' },
+          { en: 'transient', zh: '暂态 / 瞬态', tip: 'transient response（暂态响应）' },
+          { en: 'steady state', zh: '稳态', tip: 'steady-state error（稳态误差）' },
+          { en: 'disturbance', zh: '扰动', tip: 'compensate for external disturbances' },
+          { en: 'uncertainty', zh: '不确定性', tip: 'model / parametric uncertainties' },
+          { en: 'sensor', zh: '传感器', tip: 'measure the current system state' },
+          { en: 'actuator', zh: '执行器', tip: 'apply control actions to the plant' },
+          { en: 'plant', zh: '被控对象（控制语境）', tip: '≠ 植物；the controlled plant' },
+          { en: 'state estimation', zh: '状态估计', tip: 'improve state estimation accuracy' },
+          { en: 'asymptotic stability', zh: '渐近稳定性', tip: 'guarantee asymptotic stability' },
+          { en: 'destabilize', zh: '使失稳 / 破坏稳定', tip: 'delays can destabilize the system' },
+          { en: 'coupling / decoupling', zh: '耦合 / 解耦', tip: 'strong coupling across nodes' },
+          { en: 'network topology', zh: '网络拓扑', tip: 'time-varying network topology' },
+          { en: 'equilibrium', zh: '平衡点 / 均衡', tip: 'local stability of an equilibrium' },
+          { en: 'cascading failure', zh: '级联失效', tip: 'trigger cascading failures' },
+          { en: 'cyber-physical system (CPS)', zh: '信息物理系统', tip: '计算、通信与物理控制深度融合，北航极高频' },
+          { en: 'sensor fusion', zh: '传感器融合', tip: '多传感器数据融合以提升感知精度' }
+        ]
+      },
+      {
+        id: 'gD',
+        title: 'D · 算法、AI 与多智能体 (19)',
+        desc: '电子信息 AI 文献与你的博士课题重叠度最高',
+        items: [
+          { en: 'precision / recall', zh: '精确率 / 召回率', tip: '误报降 precision，漏检降 recall' },
+          { en: 'training / validation / test set', zh: '训练 / 验证 / 测试集', tip: '验证集调超参，测试集只做最终评估' },
+          { en: 'data leakage', zh: '数据泄漏', tip: '在测试集调参会导致 data leakage' },
+          { en: 'overfitting', zh: '过拟合', tip: '训练集好但未见数据差' },
+          { en: 'hyperparameter', zh: '超参数', tip: 'tune hyperparameters on validation set' },
+          { en: 'variance', zh: '方差', tip: '注意拼写 vari-ance（非 varience）' },
+          { en: 'scalability', zh: '可扩展性', tip: 'scalability in large-scale systems' },
+          { en: 'computational complexity', zh: '计算复杂度', tip: 'reduce computational complexity' },
+          { en: 'intractable', zh: '（计算上）难以处理的', tip: 'becomes computationally intractable' },
+          { en: 'inference', zh: '推理（前向预测）', tip: '≠ interference（干扰）；real-time inference' },
+          { en: 'policy', zh: '策略（RL 决策规则）', tip: '≠ 政府政策；learn an optimal policy' },
+          { en: 'non-stationary', zh: '非平稳的（随时间变化）', tip: 'non-stationary environments' },
+          { en: 'exploration–exploitation', zh: '探索与利用', tip: 'exploitation 译“利用”，勿译“剥削”' },
+          { en: 'cumulative reward', zh: '累积奖励', tip: 'maximize cumulative reward' },
+          { en: 'distributed computing', zh: '分布式计算', tip: 'without a central coordinator' },
+          { en: 'resource allocation', zh: '资源分配', tip: 'distributed resource allocation' },
+          { en: 'multi-agent system', zh: '多智能体系统', tip: 'autonomous agents with coupled payoffs' },
+          { en: 'heterogeneous', zh: '异构的 / 异质的', tip: 'heterogeneous sensors and nodes' },
+          { en: 'federated learning', zh: '联邦学习', tip: '数据不出本地、协同训练共享模型' }
+        ]
+      },
+      {
+        id: 'gE',
+        title: 'E · 电子硬件与嵌入式 (14)',
+        desc: '首轮做到“一眼认识中文含义”，不需去学电路课程',
+        items: [
+          { en: 'semiconductor', zh: '半导体', tip: 'semiconductor fabrication / chips' },
+          { en: 'transistor', zh: '晶体管', tip: 'transistor dimensions shrink' },
+          { en: 'integrated circuit (IC)', zh: '集成电路', tip: 'integrated circuit design' },
+          { en: 'analog / digital', zh: '模拟的 / 数字的', tip: 'analog-to-digital converter (ADC)' },
+          { en: 'voltage / current / resistance', zh: '电压 / 电流 / 电阻', tip: 'leakage current（漏电流）' },
+          { en: 'power / energy consumption', zh: '功耗 / 能耗', tip: 'reduce power consumption' },
+          { en: 'energy efficiency', zh: '能效（能量效率）', tip: 'improve energy efficiency' },
+          { en: 'embedded system', zh: '嵌入式系统', tip: 'resource-constrained embedded devices' },
+          { en: 'hardware accelerator', zh: '硬件加速器', tip: 'dedicated hardware accelerators' },
+          { en: 'quantization', zh: '量化（模型位宽压缩）', tip: 'reduce memory footprint' },
+          { en: 'memory footprint', zh: '内存占用', tip: 'lightweight models with small footprint' },
+          { en: 'heat dissipation', zh: '散热', tip: 'thermal management and heat dissipation' },
+          { en: 'edge device / offloading', zh: '边缘设备 / 卸载（到云端）', tip: 'offloading data to the cloud' },
+          { en: 'hardware-software co-design', zh: '软硬件协同设计', tip: 'meet real-time and power limits' }
+        ]
+      },
+      {
+        id: 'gF',
+        title: 'F · 你的个人论文主动词 (12)',
+        desc: '笔试英文简答 + 面试都能直接拿来用的核心输出词',
+        items: [
+          { en: 'evolutionary game theory', zh: '演化博弈论', tip: '研究群体策略演化的核心框架' },
+          { en: 'replicator dynamics', zh: '复制者动力学', tip: '描述策略频率演化方程' },
+          { en: 'payoff feedback', zh: '收益反馈', tip: 'payoff-driven individual exploration' },
+          { en: 'collective adaptation', zh: '群体适应', tip: 'adaptation in changing environments' },
+          { en: 'incentive mechanism', zh: '激励机制', tip: 'incentive regulation in crowdsourcing' },
+          { en: 'peer review', zh: '同行评审', tip: 'coupled task execution and peer review' },
+          { en: 'aggregate monitoring', zh: '聚合监控', tip: 'platform observes aggregate completion' },
+          { en: 'collusion', zh: '合谋', tip: 'potential collusion between platform and workers' },
+          { en: 'bistability', zh: '双稳态', tip: 'local stability ≠ global convergence' },
+          { en: 'finite population', zh: '有限群体', tip: 'finite-population robustness' },
+          { en: 'stationary distribution', zh: '稳态分布', tip: 'long-run stationary distribution' },
+          { en: 'sensitivity analysis', zh: '敏感性分析', tip: 'test parameter robustness' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. STATE, PERSISTENCE & SAVE CODE (EEQ1-...)
+    // =========================================================================
+    function loadProgress() {
+      const defaults = {
+        xp: 0, completedLevels: {}, mistakes: [], masteredTerms: [], sessionsDone: 0,
+        log: { sessions: [], wrongDetails: [], bossDrafts: [], dictCounts: {} }
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        const merged = { ...defaults, ...parsed };
+        merged.log = {
+          sessions: [], wrongDetails: [], bossDrafts: [], dictCounts: {},
+          ...(parsed.log || {})
+        };
+        return merged;
+      } catch (e) { return defaults; }
+    }
+
+    function nowStamp() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function buildMarkdownReport() {
+      const p = state.progress;
+      const log = p.log || { sessions: [], wrongDetails: [], bossDrafts: [], dictCounts: {} };
+      const rank = getRank(p.xp);
+      const cleared = Object.keys(p.completedLevels).length;
+      const lines = [];
+      lines.push(`# 电英笔试突围战 · 学习复盘日志（${nowStamp()}）`);
+      lines.push('');
+      lines.push(`- **当前段位**：${rank.title}（${p.xp} XP｜已通关 ${cleared}/6 关｜累计练习 ${p.sessionsDone} 局｜已斩术语 ${p.masteredTerms.length} 词）`);
+      lines.push(`- **当前错题池（${p.mistakes.length} 题）**：${p.mistakes.length ? p.mistakes.join(', ') : '无'}`);
+
+      const dictEntries = Object.entries(log.dictCounts || {}).sort((a, b) => b[1] - a[1]).slice(0, 18);
+      if (dictEntries.length) {
+        lines.push('');
+        lines.push('## 一、高频点查词典生词（按查询次数排序）');
+        lines.push(dictEntries.map(([w, c]) => `- \`${w}\`（查 ${c} 次）`).join('\n'));
+      }
+
+      if (log.wrongDetails && log.wrongDetails.length) {
+        lines.push('');
+        lines.push('## 二、近期错题与真实误选明细');
+        log.wrongDetails.slice(-15).forEach((w, i) => {
+          lines.push(`${i + 1}. **[${w.id}] ${w.domain}**（${w.time}）`);
+          lines.push(`   - 我的作答：${w.picked}`);
+          lines.push(`   - 标准答案：${w.correct}`);
+        });
+      }
+
+      if (log.bossDrafts && log.bossDrafts.length) {
+        lines.push('');
+        lines.push('## 三、笔试实战（翻译 + 英文简答）作答与自评记录');
+        log.bossDrafts.slice(-8).forEach((b, i) => {
+          lines.push(`${i + 1}. **[${b.id}] ${b.domain}**（${b.time}｜自评 ${b.hit}/${b.total}）`);
+          if (b.userTrans) lines.push(`   - 我的中文译文：${b.userTrans.replace(/\n+/g, ' ')}`);
+          if (b.userShort) lines.push(`   - 我的英文简答：${b.userShort.replace(/\n+/g, ' ')}`);
+          if (b.missed && b.missed.length) lines.push(`   - 未勾选得分点：${b.missed.join('；')}`);
+          if (!b.userTrans && !b.userShort) lines.push(`   - （口头/纸上作答，未在输入框键入）`);
+        });
+      }
+
+      if (log.sessions && log.sessions.length) {
+        lines.push('');
+        lines.push('## 四、最近练习记录');
+        log.sessions.slice(-10).forEach(s => {
+          lines.push(`- ${s.time}｜${s.title}｜准确率 ${s.acc}%｜最高连击 ${s.maxCombo}｜+${s.xp} XP`);
+        });
+      }
+
+      lines.push('');
+      lines.push(`> 附当前进度存档码：\`${encodeSaveCode()}\``);
+      return lines.join('\n');
+    }
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); } catch (e) {}
+    }
+
+    const RANKS = [
+      { minXp: 0, title: 'Lv.1 术语初见生', next: 140 },
+      { minXp: 140, title: 'Lv.2 文献排雷手', next: 320 },
+      { minXp: 320, title: 'Lv.3 长句拆解师', next: 540 },
+      { minXp: 540, title: 'Lv.4 电英稳过线', next: 800 },
+      { minXp: 800, title: 'Lv.5 北航笔试 80+ 战神', next: 1200 }
+    ];
+
+    function getRank(xp) {
+      let cur = RANKS[0];
+      for (const r of RANKS) { if (xp >= r.minXp) cur = r; }
+      const pct = Math.min(100, Math.round(((xp - cur.minXp) / Math.max(1, cur.next - cur.minXp)) * 100));
+      return { ...cur, pct };
+    }
+
+    const state = {
+      view: 'home',
+      progress: loadProgress(),
+      session: null,
+      activeGloss: 'gA',
+      glossHideMode: 'none',
+      glossSearch: '',
+      confirmReset: false,
+      showSyncPanel: false,
+      syncInput: '',
+      syncMsg: null,
+      petMood: 'idle',
+      petLine: PET_LINES[currentPet].idle[0],
+      dictPopup: null // { raw, key, meaning, usage }
+    };
+
+    function setPetReaction(mood, customLine = null) {
+      state.petMood = mood;
+      const bank = PET_LINES[currentPet];
+      if (customLine) state.petLine = customLine;
+      else if (bank[mood]) state.petLine = pickRandom(bank[mood]);
+    }
+
+    function encodeSaveCode() {
+      const payload = {
+        v: 1,
+        x: state.progress.xp || 0,
+        c: state.progress.completedLevels || {},
+        m: state.progress.mistakes || [],
+        t: state.progress.masteredTerms || [],
+        s: state.progress.sessionsDone || 0,
+        pa: currentPace
+      };
+      try {
+        const json = JSON.stringify(payload);
+        const b64 = btoa(unescape(encodeURIComponent(json)))
+          .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return 'EEQ1-' + b64;
+      } catch (e) { return ''; }
+    }
+
+    function decodeSaveCode(raw) {
+      const cleaned = String(raw || '').trim().replace(/\s+/g, '');
+      if (!cleaned.startsWith('EEQ1-')) throw new Error('存档码格式不对，笔试版应以 EEQ1- 开头');
+      let b64 = cleaned.slice(5).replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const json = decodeURIComponent(escape(atob(b64)));
+      const data = JSON.parse(json);
+      if (!data || data.v !== 1 || typeof data.x !== 'number') throw new Error('存档内容损坏或版本不兼容');
+      return data;
+    }
+
+    let timerHandle = null;
+    function clearTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getAllQuestions() {
+      const map = {};
+      LEVELS.forEach(lv => lv.questions.forEach(q => { map[q.id] = { ...q, levelTitle: lv.title }; }));
+      return map;
+    }
+
+    // =========================================================================
+    // 6. SESSION ENGINE
+    // =========================================================================
+    function prepareQuestion(q) {
+      const copy = JSON.parse(JSON.stringify(q));
+      if (copy.type === 'term' || copy.type === 'trans_bug') {
+        copy.shuffledOptions = shuffle(copy.options);
+      } else if (copy.type === 'clause_build') {
+        copy.pool = shuffle([...copy.answer, ...(copy.distractors || [])]).map((text, idx) => ({
+          uid: idx, text, used: false
+        }));
+        copy.selected = [];
+      } else if (copy.type === 'exam_boss') {
+        copy.userTrans = '';
+        copy.userShort = '';
+        copy.revealed = false;
+        copy.checked = copy.checklist.map(() => false);
+      }
+      return copy;
+    }
+
+    function startLevel(levelId) {
+      sfx.click();
+      const lv = LEVELS.find(l => l.id === levelId);
+      if (!lv) return;
+      startSession({ mode: 'level', levelId: lv.id, title: lv.title, questions: lv.questions.map(prepareQuestion) });
+    }
+
+    function startDailyBlitz() {
+      sfx.click();
+      const qMap = getAllQuestions();
+      const fastPool = Object.values(qMap).filter(q => q.type !== 'exam_boss');
+      const mistakeQs = state.progress.mistakes.map(id => qMap[id]).filter(Boolean);
+      const picked = [];
+      const used = new Set();
+      shuffle(mistakeQs).slice(0, 3).forEach(q => { picked.push(q); used.add(q.id); });
+      shuffle(fastPool).forEach(q => { if (picked.length < 5 && !used.has(q.id)) { picked.push(q); used.add(q.id); } });
+      const bossPool = Object.values(qMap).filter(q => q.type === 'exam_boss');
+      if (bossPool.length) picked.push(shuffle(bossPool)[0]);
+      startSession({ mode: 'blitz', levelId: null, title: '⚡ 每日 3 分钟术语 + 翻译盲盒', questions: picked.map(prepareQuestion) });
+    }
+
+    function startMistakeArena() {
+      sfx.click();
+      const qMap = getAllQuestions();
+      const list = state.progress.mistakes.map(id => qMap[id]).filter(Boolean);
+      if (!list.length) return;
+      startSession({ mode: 'mistakes', levelId: null, title: '🩹 错题复活竞技场', questions: shuffle(list).map(prepareQuestion) });
+    }
+
+    function startSession({ mode, levelId, title, questions }) {
+      clearTimer();
+      state.dictPopup = null;
+      state.session = {
+        mode, levelId, title, questions,
+        idx: 0, hearts: 3, maxHearts: 3,
+        combo: 0, maxCombo: 0, correctCount: 0,
+        totalScorable: questions.length,
+        earnedXp: 0, answered: false, lastCorrect: null,
+        selectedOptionIdx: null, shakeWrong: false,
+        timeLeft: null, timeLimit: null, timedOut: false
+      };
+      setPetReaction('idle');
+      state.view = 'play';
+      render();
+      initQuestionLifecycle();
+    }
+
+    function initQuestionLifecycle() {
+      clearTimer();
+      if (state.view !== 'play' || !state.session) return;
+      const q = state.session.questions[state.session.idx];
+      if (!q) return;
+
+      if (q.type === 'term' && q.timed) {
+        const pace = getPaceObj();
+        state.session.timeLimit = pace.seconds;
+        state.session.timeLeft = pace.seconds;
+        state.session.timedOut = false;
+        const curIdx = state.session.idx;
+        if (pace.seconds > 0) {
+          timerHandle = setInterval(() => {
+            if (!state.session || state.session.answered || state.session.idx !== curIdx) { clearTimer(); return; }
+            state.session.timeLeft = Math.max(0, +(state.session.timeLeft - 0.1).toFixed(1));
+            const bar = document.getElementById('timed-bar');
+            const lbl = document.getElementById('timed-label');
+            if (bar) bar.style.width = ((state.session.timeLeft / state.session.timeLimit) * 100) + '%';
+            if (lbl) lbl.textContent = state.session.timeLeft > 0 ? (state.session.timeLeft.toFixed(1) + 's') : '可继续选';
+            if (state.session.timeLeft <= 0) {
+              clearTimer();
+              state.session.timedOut = true;
+              const note = document.getElementById('timed-note');
+              if (note) note.style.display = 'block';
+            }
+          }, 100);
+        }
+      }
+    }
+
+    function recordMistake(qId) { if (qId && !state.progress.mistakes.includes(qId)) state.progress.mistakes.push(qId); }
+    function clearMistake(qId) { if (qId) state.progress.mistakes = state.progress.mistakes.filter(id => id !== qId); }
+
+    function selectMcq(optIdx) {
+      const s = state.session;
+      if (!s || s.answered) return;
+      clearTimer();
+      state.dictPopup = null;
+      const q = s.questions[s.idx];
+      const opt = q.shuffledOptions[optIdx];
+      if (!opt) return;
+      s.answered = true;
+      s.selectedOptionIdx = optIdx;
+      s.lastCorrect = !!opt.correct;
+
+      if (opt.correct) {
+        s.combo += 1;
+        s.maxCombo = Math.max(s.maxCombo, s.combo);
+        s.correctCount += 1;
+        const speedBonus = (q.timed && s.timeLimit > 0 && s.timeLeft > 0) ? 10 : 0;
+        const gain = 20 + speedBonus + Math.min(15, (s.combo - 1) * 5);
+        s.earnedXp += gain;
+        clearMistake(q.id);
+        if (s.combo >= 3) {
+          sfx.comboFever();
+          setPetReaction('combo');
+          spawnConfetti(22);
+        } else {
+          sfx.correct(s.combo);
+          setPetReaction('happy');
+          spawnConfetti(10);
+        }
+        spawnFloatXp('+' + gain + ' XP');
+      } else {
+        s.combo = 0;
+        s.hearts = Math.max(0, s.hearts - 1);
+        s.shakeWrong = true;
+        recordMistake(q.id);
+        const rightOpt = q.shuffledOptions.find(o => o.correct);
+        state.progress.log.wrongDetails.push({
+          id: q.id, domain: q.domain, time: nowStamp(),
+          picked: opt.text, correct: rightOpt ? rightOpt.text : ''
+        });
+        if (state.progress.log.wrongDetails.length > 40) state.progress.log.wrongDetails.shift();
+        sfx.wrong();
+        setPetReaction('sad');
+      }
+      if (q.speakPhrase) speakText(q.speakPhrase, 0.94);
+      saveProgress();
+      render();
+    }
+
+    function toggleChip(uid) {
+      const s = state.session;
+      if (!s || s.answered) return;
+      const q = s.questions[s.idx];
+      const chip = q.pool.find(c => c.uid === uid);
+      if (!chip) return;
+      if (chip.used) {
+        chip.used = false;
+        q.selected = q.selected.filter(c => c.uid !== uid);
+        sfx.chipUndo();
+      } else {
+        chip.used = true;
+        q.selected.push(chip);
+        sfx.chipPick(q.selected.length);
+      }
+      render();
+    }
+
+    function removeSelectedChip(posIdx) {
+      const s = state.session;
+      if (!s || s.answered) return;
+      sfx.chipUndo();
+      const q = s.questions[s.idx];
+      const removed = q.selected.splice(posIdx, 1)[0];
+      if (removed) {
+        const chip = q.pool.find(c => c.uid === removed.uid);
+        if (chip) chip.used = false;
+      }
+      render();
+    }
+
+    function checkClauseBuild() {
+      const s = state.session;
+      if (!s || s.answered) return;
+      state.dictPopup = null;
+      const q = s.questions[s.idx];
+      if (!q.selected.length) return;
+      const userSeq = q.selected.map(c => c.text);
+      const isRight = userSeq.length === q.answer.length && userSeq.every((t, i) => t === q.answer[i]);
+      s.answered = true;
+      s.lastCorrect = isRight;
+
+      if (isRight) {
+        s.combo += 1;
+        s.maxCombo = Math.max(s.maxCombo, s.combo);
+        s.correctCount += 1;
+        const gain = 25 + Math.min(15, (s.combo - 1) * 5);
+        s.earnedXp += gain;
+        clearMistake(q.id);
+        if (s.combo >= 3) { sfx.comboFever(); setPetReaction('combo'); spawnConfetti(22); }
+        else { sfx.correct(s.combo); setPetReaction('happy'); spawnConfetti(12); }
+        spawnFloatXp('+' + gain + ' XP');
+      } else {
+        s.combo = 0;
+        s.hearts = Math.max(0, s.hearts - 1);
+        s.shakeWrong = true;
+        recordMistake(q.id);
+        state.progress.log.wrongDetails.push({
+          id: q.id, domain: q.domain, time: nowStamp(),
+          picked: userSeq.join(''), correct: q.fullZh
+        });
+        if (state.progress.log.wrongDetails.length > 40) state.progress.log.wrongDetails.shift();
+        sfx.wrong();
+        setPetReaction('sad');
+      }
+      saveProgress();
+      render();
+    }
+
+    function updateExamInput(field, val) {
+      const q = state.session && state.session.questions[state.session.idx];
+      if (q && q.type === 'exam_boss') q[field] = val;
+    }
+
+    function revealExamBoss() {
+      const q = state.session && state.session.questions[state.session.idx];
+      if (!q || q.type !== 'exam_boss') return;
+      sfx.reveal();
+      q.revealed = true;
+      setPetReaction('idle', '来逐条核对一下得分点吧，勾选你写对的地方～');
+      render();
+    }
+
+    function toggleCheckItem(idx) {
+      const q = state.session && state.session.questions[state.session.idx];
+      if (!q || q.type !== 'exam_boss' || state.session.answered) return;
+      q.checked[idx] = !q.checked[idx];
+      const count = q.checked.filter(Boolean).length;
+      sfx.checkTick(count);
+      render();
+    }
+
+    function submitExamBoss() {
+      const s = state.session;
+      const q = s && s.questions[s.idx];
+      if (!q || q.type !== 'exam_boss' || s.answered) return;
+      state.dictPopup = null;
+      const hit = q.checked.filter(Boolean).length;
+      const missed = q.checklist.filter((_, idx) => !q.checked[idx]);
+      state.progress.log.bossDrafts.push({
+        id: q.id, domain: q.domain, time: nowStamp(),
+        hit, total: q.checklist.length,
+        userTrans: (q.userTrans || '').trim(),
+        userShort: (q.userShort || '').trim(),
+        missed
+      });
+      if (state.progress.log.bossDrafts.length > 20) state.progress.log.bossDrafts.shift();
+      const pass = hit >= Math.ceil(q.checklist.length * 0.75);
+      s.answered = true;
+      s.lastCorrect = pass;
+      if (pass) {
+        s.combo += 1;
+        s.maxCombo = Math.max(s.maxCombo, s.combo);
+        s.correctCount += 1;
+        const gain = 30 + hit * 5;
+        s.earnedXp += gain;
+        clearMistake(q.id);
+        sfx.comboFever();
+        setPetReaction('combo', '太强啦！考场翻译 + 简答 Boss 被你稳稳拿下！');
+        spawnConfetti(26);
+        spawnFloatXp('+' + gain + ' XP');
+      } else {
+        s.combo = 0;
+        s.earnedXp += 15;
+        recordMistake(q.id);
+        sfx.wrong();
+        setPetReaction('sad', '有几个关键得分点漏掉了，已收进复活池下次重点练！');
+      }
+      saveProgress();
+      render();
+    }
+
+    function nextQuestion() {
+      const s = state.session;
+      if (!s) return;
+      sfx.click();
+      clearTimer();
+      state.dictPopup = null;
+      if (s.idx < s.questions.length - 1) {
+        s.idx += 1; s.answered = false; s.lastCorrect = null;
+        s.selectedOptionIdx = null; s.shakeWrong = false; s.timedOut = false;
+        setPetReaction('idle');
+        render();
+        initQuestionLifecycle();
+      } else {
+        finishSession();
+      }
+    }
+
+    function finishSession() {
+      clearTimer();
+      state.dictPopup = null;
+      const s = state.session;
+      const acc = Math.round((s.correctCount / Math.max(1, s.totalScorable)) * 100);
+      const stars = acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
+      s.earnedXp += (stars === 3 ? 35 : stars === 2 ? 20 : 10);
+      s.finalAcc = acc;
+      s.finalStars = stars;
+
+      state.progress.xp += s.earnedXp;
+      state.progress.sessionsDone += 1;
+      state.progress.log.sessions.push({
+        time: nowStamp(), title: s.title, acc, maxCombo: s.maxCombo, xp: s.earnedXp
+      });
+      if (state.progress.log.sessions.length > 25) state.progress.log.sessions.shift();
+      if (s.mode === 'level' && s.levelId) {
+        const prev = state.progress.completedLevels[s.levelId];
+        state.progress.completedLevels[s.levelId] = {
+          stars: Math.max(prev ? prev.stars : 0, stars),
+          bestAcc: Math.max(prev ? prev.bestAcc : 0, acc)
+        };
+      }
+      saveProgress();
+      sfx.win();
+      setPetReaction('win', stars === 3 ? '三星满星通关！今天状态简直封神！' : '顺利通关！离北航笔试稳过又近一大步！');
+      spawnConfetti(38);
+      state.view = 'result';
+      render();
+    }
+
+    function quitToHome() {
+      clearTimer();
+      state.dictPopup = null;
+      if (ttsSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      sfx.click();
+      state.view = 'home';
+      state.session = null;
+      setPetReaction('idle');
+      render();
+    }
+
+    // =========================================================================
+    // 7. RENDERING
+    // =========================================================================
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderPetBar(customLine = null) {
+      const line = customLine || state.petLine;
+      const otherLabel = currentPet === 'penguin' ? '换 🐶' : '换 🐧';
+      return `
+        <div class="pet-stage mood-${state.petMood}">
+          <div class="pet-wrap">
+            <div class="pet-avatar" onclick="pokePet()" title="戳一戳 ${esc(PET_LINES[currentPet].name)}">
+              ${renderPetSvg(currentPet, state.petMood)}
+            </div>
+            <button onclick="switchPet()" class="pet-switch-btn">${otherLabel}</button>
+          </div>
+          <div class="speech-bubble">
+            <div class="text-xs bold txt-accent" style="margin-bottom:2px">${esc(PET_LINES[currentPet].name)}</div>
+            <div>${esc(line)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDictPopover() {
+      const root = document.getElementById('dict-root');
+      if (!root) return;
+      const d = state.dictPopup;
+      if (!d) { root.innerHTML = ''; return; }
+      root.innerHTML = `
+        <div class="dict-backdrop" onclick="closeDict()"></div>
+        <div class="dict-popover" role="dialog">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="text-base bold mono txt-accent">${esc(d.raw)}</span>
+              ${d.key !== d.raw.toLowerCase() ? `<span class="pill mono">原形：${esc(d.key)}</span>` : ''}
+            </div>
+            <div style="display:flex;gap:6px">
+              ${ttsSupported ? `<button onclick="speakDictWord()" class="btn btn-secondary">🔊 发音</button>` : ''}
+              <button onclick="closeDict()" class="btn btn-secondary">✕</button>
+            </div>
+          </div>
+          <div class="text-sm bold">${esc(d.meaning)}</div>
+          <div class="tag-box" style="color:var(--fg)"><b>常用搭配：</b>${esc(d.usage)}</div>
+        </div>
+      `;
+    }
+
+    function renderTopBar() {
+      const rank = getRank(state.progress.xp);
+      const cleared = Object.keys(state.progress.completedLevels).length;
+      const masteredCount = state.progress.masteredTerms.length;
+      return `
+        <header class="card topbar">
+          <div class="brand">
+            <button onclick="quitToHome()" class="logo-btn" title="返回地图">EE</button>
+            <div style="min-width:0">
+              <div class="title-row">
+                <h1>电英笔试突围战 · EE-Exam Quest</h1>
+                <span class="pill">${esc(rank.title)}</span>
+              </div>
+              <div class="xp-row">
+                <div class="bar-track" style="width:130px"><div class="bar-fill" style="width:${rank.pct}%"></div></div>
+                <span class="text-xs muted mono">${state.progress.xp} XP · ${cleared}/6 关 · 已斩 ${masteredCount} 词</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-actions">
+            <button onclick="switchTab('home')" class="btn ${state.view === 'home' ? 'btn-primary' : ''}">🗺️ 闯关</button>
+            <button onclick="switchTab('glossary')" class="btn ${state.view === 'glossary' ? 'btn-primary' : ''}">📚 100词</button>
+            <button onclick="switchTab('templates')" class="btn ${state.view === 'templates' ? 'btn-primary' : ''}">📝 简答模板</button>
+            <button onclick="cyclePace()" class="btn" title="切换速辨题计时节奏">${esc(getPaceObj().label)}</button>
+            <button onclick="toggleSyncPanel()" class="btn ${state.showSyncPanel ? 'btn-accent' : ''}" title="跨设备存档码与复盘日志">💾 存档/日志</button>
+            <button onclick="toggleTheme()" class="btn" title="切换浅色/深色">${currentTheme === 'dark' ? '☀️' : '🌙'}</button>
+            <button onclick="toggleSound()" class="btn" title="音效开关">${soundEnabled ? '🔊' : '🔇'}</button>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderHome() {
+      const mCount = state.progress.mistakes.length;
+      const totalStars = Object.values(state.progress.completedLevels).reduce((acc, v) => acc + v.stars, 0);
+
+      const logSummary = state.progress.log || { sessions: [], wrongDetails: [], bossDrafts: [], dictCounts: {} };
+      const dictCountTotal = Object.keys(logSummary.dictCounts || {}).length;
+      const syncPanelHtml = state.showSyncPanel ? `
+        <section class="card card-primary anim-pop" style="padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="text-sm bold">💾 存档同步 & 📊 学习复盘日志</span>
+            <button onclick="toggleSyncPanel()" class="btn btn-secondary">收起</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="text-xs muted">① 导出学习复盘日志（含点查生词统计、误选明细、手写翻译/简答草稿，直接粘贴发给 AI 诊断调题或存入 Obsidian）</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button onclick="copyLearningLog()" class="btn btn-primary">📊 一键复制复盘日志</button>
+              <button onclick="clearLearningLog()" class="btn btn-secondary">🧹 清空历史日志</button>
+              <span class="text-xs muted mono">已记：${logSummary.sessions.length} 局 · ${logSummary.wrongDetails.length} 错选 · ${logSummary.bossDrafts.length} 实战稿 · ${dictCountTotal} 查词</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border-soft)">
+            <span class="text-xs muted">② 导出跨设备存档码（发微信/备忘录在电脑 ↔ iPad 间同步星级与 XP）</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="export-code-input" type="text" readonly value="${esc(encodeSaveCode())}" onclick="this.select()" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:2px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
+              <button onclick="copySaveCode()" class="btn btn-accent">📋 复制存档码</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border-soft)">
+            <span class="text-xs muted">③ 导入其他设备的存档码：粘贴后点击恢复</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="import-code-input" type="text" value="${esc(state.syncInput)}" oninput="onSyncInput(this.value)" placeholder="粘贴以 EEQ1- 开头的存档码…" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:2px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
+              <button onclick="applySaveCode()" class="btn btn-primary">📥 导入恢复</button>
+            </div>
+          </div>
+          ${state.syncMsg ? `<div class="text-xs bold ${state.syncMsg.ok ? 'txt-success' : 'txt-error'}">${esc(state.syncMsg.text)}</div>` : ''}
+        </section>
+      ` : '';
+
+      const levelCards = LEVELS.map(lv => {
+        const rec = state.progress.completedLevels[lv.id];
+        const stars = rec ? rec.stars : 0;
+        const starHtml = [1, 2, 3].map(n => `<span class="${n <= stars ? 'star-on' : 'star-off'}">★</span>`).join('');
+        return `
+          <div class="card level-card">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="pill mono">DOMAIN 0${lv.num}</span>
+                <div style="font-size:17px;letter-spacing:2px">${starHtml}</div>
+              </div>
+              <div>
+                <div class="text-base bold">${esc(lv.title)}</div>
+                <div class="text-xs muted" style="margin-top:2px">${esc(lv.subtitle)}</div>
+              </div>
+              <div class="tag-box">🎯 ${esc(lv.tag)}</div>
+              <div class="pattern-tags">
+                ${lv.terms.map(t => `<span class="pattern-chip mono">${esc(t)}</span>`).join('')}
+              </div>
+            </div>
+            <div class="divider-top">
+              <span class="text-xs muted">${lv.questions.length} 题（含翻译+简答 Boss）</span>
+              <button onclick="startLevel('${lv.id}')" class="btn btn-primary">${rec ? '二刷拿满星 →' : '开始闯关 →'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        ${renderTopBar()}
+        ${syncPanelHtml}
+        ${renderPetBar()}
+
+        <section class="hero-grid anim-pop">
+          <div class="card card-primary blitz-card">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <span class="text-xs bold txt-accent">⚡ 北航杭州 085400 电子信息 · 笔试过线 50 / 冲刺 80+</span>
+              <div class="text-lg bold">每日 3 分钟术语 + 翻译盲盒</div>
+              <div class="text-xs muted" style="line-height:1.6">
+                优先混抽你的历史错题 + 电子信息 6 大域高频术语、长句排雷、意群拼装，附带 1 篇「翻译 + 英文简答」真题感演练。
+              </div>
+            </div>
+            <button onclick="startDailyBlitz()" class="btn btn-primary btn-lg" style="flex-shrink:0">立即开局 ⚡</button>
+          </div>
+
+          <div class="card mistake-card">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="text-xs bold muted">🩹 笔试错题复活池</span>
+                <span class="pill mono ${mCount > 0 ? 'pill-error' : ''}">${mCount} 题</span>
+              </div>
+              <div class="text-xs muted">
+                ${mCount > 0 ? '术语选错、译文踩坑或简答要点没凑齐的题都在这，考前清零最稳。' : '目前零积压！去挑不熟的领域开刷吧。'}
+              </div>
+            </div>
+            <div class="divider-top">
+              <span class="text-xs muted">总星级：${totalStars}/18 ★</span>
+              <button onclick="startMistakeArena()" ${mCount === 0 ? 'disabled' : ''} class="btn">去清错题</button>
+            </div>
+          </div>
+        </section>
+
+        <section style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <span class="text-xs bold muted" style="letter-spacing:0.05em">6 大主线域（覆盖电子信息全核心文献 + 翻译简答模拟舱）</span>
+            <span class="text-xs muted">答题中点击任意带虚线英文词可即时查词典 📖</span>
+          </div>
+          <div class="levels-grid">${levelCards}</div>
+        </section>
+
+        <footer class="footer-bar">
+          <span>💡 笔试诀窍：60 分钟满百过 50 即过关；长句先抓主干、遇到生词先拆词根，英文简答用 2 句主谓完整的短句稳拿高分。</span>
+          <button onclick="resetAll()" class="link-btn ${state.confirmReset ? 'danger' : ''}">${state.confirmReset ? '再次点击确认重置' : '重置进度'}</button>
+        </footer>
+      `;
+    }
+
+    function renderPlay() {
+      const s = state.session;
+      const q = s.questions[s.idx];
+      const progressPct = Math.round(((s.idx + (s.answered ? 1 : 0)) / s.questions.length) * 100);
+      const heartsHtml = Array.from({ length: s.maxHearts }, (_, i) =>
+        `<span class="${i < s.hearts ? 'heart-on' : 'heart-off'}">♥</span>`
+      ).join('');
+
+      const paceObj = getPaceObj();
+      const typeLabel = {
+        term: q.timed && paceObj.seconds > 0 ? `⏱️ 术语限时速辨 (${paceObj.seconds}s)` : '🎯 语境术语狙击',
+        trans_bug: '✂️ 长难句翻译排雷',
+        clause_build: '🧱 文献英译汉 · 意群拼装',
+        exam_boss: '✍️ 考场实战 · 翻译 + 英文简答'
+      }[q.type];
+
+      let bodyHtml = '';
+
+      if (q.type === 'term' || q.type === 'trans_bug') {
+        const optsHtml = q.shuffledOptions.map((opt, i) => {
+          let cls = '', keyCls = '', keyLabel = String.fromCharCode(65 + i);
+          if (s.answered) {
+            if (opt.correct) { cls = 'is-correct'; keyCls = 'ok'; keyLabel = '✓'; }
+            else if (i === s.selectedOptionIdx) { cls = 'is-wrong'; keyCls = 'bad'; keyLabel = '✕'; }
+            else { cls = 'is-dim'; }
+          }
+          return `
+            <button onclick="selectMcq(${i})" ${s.answered ? 'disabled' : ''} class="mcq-opt ${cls}">
+              <span class="opt-key mono ${keyCls}">${keyLabel}</span>
+              <span class="text-sm" style="font-weight:500">${esc(opt.text)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const timerRow = (q.type === 'term' && q.timed && s.timeLimit > 0) ? `
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="bar-track" style="flex:1"><div id="timed-bar" class="bar-fill warn" style="width:${((s.timeLeft ?? s.timeLimit) / s.timeLimit) * 100}%"></div></div>
+            <span id="timed-label" class="text-xs bold mono txt-warning" style="min-width:56px;text-align:right">${s.timedOut ? '可继续选' : (s.timeLeft ?? s.timeLimit).toFixed(1) + 's'}</span>
+          </div>
+          <div id="timed-note" class="text-xs muted" style="display:${s.timedOut && !s.answered ? 'block' : 'none'}">⏳ 超过建议时间：放心看清再选（不扣血，仅少 10 XP 加速分）</div>
+        ` : '';
+
+        // In 'term' questions: surrounding context words ARE clickable, while the target highlight term is LOCKED until answered!
+        const highlightHtml = s.answered
+          ? `<span class="hl-term">${renderClickableEn(q.highlight)}</span>`
+          : `<span class="hl-term" title="本题待猜考点词，作答后解锁释义">${esc(q.highlight)}</span>`;
+
+        const stemBox = q.type === 'term' ? `
+          <div class="passage-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap">
+              <span class="text-xs bold muted">📄 文献原句（除高亮考点外，其余带虚线词可点查 📖）：</span>
+              ${ttsSupported && q.speakPhrase ? `<button onclick="speakCurrentPhrase()" class="btn btn-secondary">🔊 听术语发音</button>` : ''}
+            </div>
+            <div>${renderClickableEn(q.sentenceBefore)}${highlightHtml}${renderClickableEn(q.sentenceAfter)}</div>
+          </div>
+        ` : `
+          <div class="passage-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap">
+              <span class="text-xs bold muted">📄 待翻译 IEEE 长句（点击任意带虚线词可查释义 📖）：</span>
+              ${ttsSupported ? `<button onclick="speakCurrentEn()" class="btn btn-secondary">🔊 朗读原句</button>` : ''}
+            </div>
+            <div style="font-weight:600">${renderClickableEn(q.en)}</div>
+          </div>
+        `;
+
+        bodyHtml = `
+          ${timerRow}
+          ${stemBox}
+          <div class="text-sm bold">${esc(q.prompt)}</div>
+          <div class="mcq-list">${optsHtml}</div>
+        `;
+      } else if (q.type === 'clause_build') {
+        const pickedHtml = q.selected.length
+          ? q.selected.map((c, pos) => `<button onclick="removeSelectedChip(${pos})" ${s.answered ? 'disabled' : ''} class="word-chip picked">${esc(c.text)}</button>`).join('')
+          : `<span class="text-xs muted">按自然中文科研语序，依次点击下方中文意群芯片……</span>`;
+
+        const poolHtml = q.pool.map(c => `
+          <button onclick="toggleChip(${c.uid})" ${s.answered || c.used ? 'disabled' : ''} class="word-chip ${c.used ? 'used' : ''}">${esc(c.text)}</button>
+        `).join('');
+
+        bodyHtml = `
+          <div class="passage-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap">
+              <span class="text-xs bold muted">📄 英文原句（点击任意带虚线词可查释义 📖）：</span>
+              ${ttsSupported ? `<button onclick="speakCurrentEn()" class="btn btn-secondary">🔊 听读原句</button>` : ''}
+            </div>
+            <div style="font-weight:600">${renderClickableEn(q.en)}</div>
+          </div>
+
+          <div class="dropzone ${s.answered ? (s.lastCorrect ? 'ok' : 'bad') : ''}">${pickedHtml}</div>
+          <div class="chip-pool">${poolHtml}</div>
+
+          ${!s.answered ? `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:4px">
+              <span class="text-xs muted">⚠️ 芯片池里有 2 个错译干扰项，无需全选</span>
+              <button onclick="checkClauseBuild()" ${q.selected.length === 0 ? 'disabled' : ''} class="btn btn-primary btn-lg">提交译文 ✓</button>
+            </div>
+          ` : ''}
+        `;
+      } else if (q.type === 'exam_boss') {
+        const checksHtml = q.checklist.map((item, i) => `
+          <label class="check-item ${q.checked[i] ? 'checked' : ''}">
+            <input type="checkbox" ${q.checked[i] ? 'checked' : ''} ${s.answered ? 'disabled' : ''} onchange="toggleCheckItem(${i})" />
+            <span>${esc(item)}</span>
+          </label>
+        `).join('');
+
+        bodyHtml = `
+          <div class="passage-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
+              <span class="text-xs bold txt-accent">📑 模拟考场选段（点击任意带虚线词可随时点查 📖）：</span>
+              ${ttsSupported ? `<button onclick="speakPassage()" class="btn btn-secondary">🔊 朗读全段</button>` : ''}
+            </div>
+            <div>${renderClickableEn(q.passage)}</div>
+          </div>
+
+          <div class="incoming-box">
+            <div class="text-xs bold txt-primary">任务 ① · 英译汉（请翻译下面这句，也可先口头/草稿纸翻译再揭晓）：</div>
+            <div class="text-sm bold" style="line-height:1.7">${renderClickableEn(q.translateTarget)}</div>
+            <textarea class="exam-textarea" ${q.revealed ? 'readonly' : ''} oninput="updateExamInput('userTrans', this.value)" placeholder="可在此输入你的中文译文（选填，不打字也可直接口头/纸上做完后点核对）…">${esc(q.userTrans)}</textarea>
+          </div>
+
+          <div class="incoming-box">
+            <div class="text-xs bold txt-accent">任务 ② · 英文简答（用 1–2 句主谓完整的英文作答）：</div>
+            <div class="text-sm bold" style="line-height:1.7">${renderClickableEn(q.shortQ)}</div>
+            <textarea class="exam-textarea" ${q.revealed ? 'readonly' : ''} oninput="updateExamInput('userShort', this.value)" placeholder="Write 1–2 complete English sentences (optional to type)…">${esc(q.userShort)}</textarea>
+          </div>
+
+          ${!q.revealed ? `
+            <button onclick="revealExamBoss()" class="btn btn-accent btn-lg" style="width:100%">我写好了，揭晓参考答案与得分点核对 🔍</button>
+          ` : `
+            <div class="card card-primary anim-pop" style="padding:15px 16px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span class="text-xs bold txt-success">✅ 任务 ① 参考译文：</span>
+                <div class="text-sm bold" style="font-weight:600">${esc(q.translateRef)}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--border-soft)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <span class="text-xs bold txt-accent">✅ 任务 ② 英文简答示范（点词可查）：</span>
+                  ${ttsSupported ? `<button onclick="speakShortRef()" class="btn btn-secondary">🔊 听读示范</button>` : ''}
+                </div>
+                <div class="text-sm" style="font-weight:600;line-height:1.75">${renderClickableEn(q.shortRef)}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;padding-top:8px;border-top:1px solid var(--border-soft)">
+                <span class="text-xs bold muted">📋 勾选你实际做到的得分点（达到 3/4 即算过关，否则送入错题池）：</span>
+                ${checksHtml}
+              </div>
+              ${!s.answered ? `
+                <button onclick="submitExamBoss()" class="btn btn-primary btn-lg" style="width:100%">确认自评并结算本题 ✓</button>
+              ` : `
+                <div class="text-xs bold ${s.lastCorrect ? 'txt-success' : 'txt-warning'}">
+                  ${s.lastCorrect ? '🎉 实战过关！你的笔试翻译和简答节奏稳步提升。' : '📌 本题已自动收入错题复活池，明天热身会帮你巩固这几个失分点。'}
+                </div>
+              `}
+            </div>
+          `}
+        `;
+      }
+
+      let feedbackHtml = '';
+      if (s.answered && q.type !== 'exam_boss') {
+        const rightText = q.type === 'clause_build' ? q.fullZh : (q.shuffledOptions.find(o => o.correct) || {}).text;
+        feedbackHtml = `
+          <div class="feedback ${s.lastCorrect ? 'ok' : 'bad'} anim-pop">
+            <span class="text-sm bold ${s.lastCorrect ? 'txt-success' : 'txt-error'}">
+              ${s.lastCorrect ? `✅ 精准命中！${s.combo >= 2 ? `🔥 ${s.combo} 连击！` : ''}` : '💡 踩坑了，已自动送入错题复活池'}
+            </span>
+            ${!s.lastCorrect && rightText ? `<div class="text-sm bold">标准答案：${esc(rightText)}</div>` : ''}
+            <div class="text-xs muted">${esc(q.explain)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="card play-card ${s.shakeWrong ? 'anim-shake' : 'anim-pop'}">
+          <div class="hud">
+            <button onclick="quitToHome()" class="btn btn-secondary">← 退出</button>
+            <div style="flex:1;max-width:440px;display:flex;flex-direction:column;gap:5px">
+              <div style="display:flex;justify-content:space-between;font-size:12px">
+                <span class="bold">${esc(s.title)}</span>
+                <span class="mono muted">${s.idx + 1}/${s.questions.length}</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${progressPct}%"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+              ${s.combo >= 2 ? `<span class="pill" style="background:rgba(255,200,0,0.2);color:var(--warning)">🔥×${s.combo}</span>` : ''}
+              <div style="font-size:17px;letter-spacing:3px">${heartsHtml}</div>
+            </div>
+          </div>
+
+          ${renderPetBar()}
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <span class="pill pill-accent">${typeLabel}</span>
+            <span class="pattern-chip" style="background:var(--content);border:1px solid var(--border)">${esc(q.domain)}</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">${bodyHtml}</div>
+          ${feedbackHtml}
+
+          ${s.answered ? `
+            <div style="display:flex;justify-content:flex-end;padding-top:4px">
+              <button onclick="nextQuestion()" class="btn btn-primary btn-lg">
+                ${s.idx < s.questions.length - 1 ? '下一题 → (Enter)' : '查看通关战报 🏆 (Enter)'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderResult() {
+      const s = state.session;
+      const rank = getRank(state.progress.xp);
+      const starHtml = [1, 2, 3].map(n =>
+        `<span style="font-size:36px" class="${n <= s.finalStars ? 'star-on' : 'star-off'}">★</span>`
+      ).join('');
+      const nextIdx = s.levelId ? LEVELS.findIndex(l => l.id === s.levelId) + 1 : -1;
+      const nextLv = (nextIdx > 0 && nextIdx < LEVELS.length) ? LEVELS[nextIdx] : null;
+
+      return `
+        ${renderTopBar()}
+        <div class="card anim-pop" style="padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:18px">
+          <div class="pet-avatar lg" onclick="pokePet()">${renderPetSvg(currentPet, 'win')}</div>
+          <div>
+            <div style="letter-spacing:6px">${starHtml}</div>
+            <h2 style="margin:8px 0 6px;font-size:22px">通关完成！${esc(s.title)}</h2>
+            <p class="text-xs muted" style="margin:0">${esc(state.petLine)}</p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="text-xs muted">本局 XP</div>
+              <div class="mono bold txt-primary" style="font-size:22px;margin-top:4px">+${s.earnedXp}</div>
+            </div>
+            <div class="stat-box">
+              <div class="text-xs muted">准确率</div>
+              <div class="mono bold txt-accent" style="font-size:22px;margin-top:4px">${s.finalAcc}%</div>
+            </div>
+            <div class="stat-box">
+              <div class="text-xs muted">最高连击</div>
+              <div class="mono bold txt-warning" style="font-size:22px;margin-top:4px">${s.maxCombo} 🔥</div>
+            </div>
+          </div>
+
+          <div style="max-width:420px;width:100%;margin:0 auto;padding:14px;border-radius:14px;background:var(--secondary);display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
+              <span>当前段位：${esc(rank.title)}</span>
+              <span class="mono">${state.progress.xp} / ${rank.next} XP</span>
+            </div>
+            <div class="bar-track" style="background:var(--card)"><div class="bar-fill" style="width:${rank.pct}%"></div></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+            <button onclick="quitToHome()" class="btn btn-lg">返回地图</button>
+            ${s.mode === 'level' && s.levelId ? `<button onclick="startLevel('${s.levelId}')" class="btn btn-secondary btn-lg">再刷一次</button>` : ''}
+            ${nextLv
+              ? `<button onclick="startLevel('${nextLv.id}')" class="btn btn-primary btn-lg">进入下一关：${esc(nextLv.title)} →</button>`
+              : `<button onclick="startDailyBlitz()" class="btn btn-primary btn-lg">再来一局盲盒热身 ⚡</button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGlossary() {
+      const qStr = state.glossSearch.trim().toLowerCase();
+      const curCat = GLOSSARY.find(g => g.id === state.activeGloss) || GLOSSARY[0];
+
+      const tabs = GLOSSARY.map(g => `
+        <button onclick="selectGloss('${g.id}')" class="btn ${!qStr && g.id === curCat.id ? 'btn-accent' : ''}">${esc(g.title)}</button>
+      `).join('');
+
+      let list = [];
+      if (qStr) {
+        GLOSSARY.forEach(g => g.items.forEach((it, idx) => {
+          if (it.en.toLowerCase().includes(qStr) || it.zh.includes(qStr) || it.tip.toLowerCase().includes(qStr)) {
+            list.push({ ...it, catId: g.id, idx });
+          }
+        }));
+      } else {
+        list = curCat.items.map((it, idx) => ({ ...it, catId: curCat.id, idx }));
+      }
+
+      const cards = list.length ? list.map(it => {
+        const mastered = state.progress.masteredTerms.includes(it.en);
+        return `
+          <div class="gloss-item">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div class="text-base bold mono txt-accent ${state.glossHideMode === 'en' ? 'blur-txt' : ''}">${esc(it.en)}</div>
+              <div class="text-sm bold ${state.glossHideMode === 'zh' ? 'blur-txt' : ''}">${esc(it.zh)}</div>
+              <div class="text-xs muted">💡 ${esc(it.tip)}</div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:6px;border-top:1px solid var(--border-soft)">
+              ${ttsSupported ? `<button onclick="speakGloss('${it.catId}', ${it.idx})" class="btn btn-secondary">🔊 发音</button>` : ''}
+              <button onclick="toggleMasteredTerm('${it.catId}', ${it.idx})" class="btn ${mastered ? 'btn-primary' : ''}">
+                ${mastered ? '✓ 已斩' : '标为已斩'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="tag-box">没有搜到匹配“${esc(state.glossSearch)}”的术语。</div>`;
+
+      return `
+        ${renderTopBar()}
+        <section class="card anim-pop" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border-soft)">
+            <div>
+              <div class="text-base bold">📚 电子信息 6 大域核心术语库（共 100 词）</div>
+              <div class="text-xs muted" style="margin-top:2px">悬停模糊项即可偷看答案；考前把 6 组过一遍，看懂陌生电子信息摘要就不发怵。</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button onclick="setGlossHide('none')" class="btn ${state.glossHideMode === 'none' ? 'btn-accent' : ''}">全显</button>
+              <button onclick="setGlossHide('zh')" class="btn ${state.glossHideMode === 'zh' ? 'btn-accent' : ''}">🙈 遮中文(测英译中)</button>
+              <button onclick="setGlossHide('en')" class="btn ${state.glossHideMode === 'en' ? 'btn-accent' : ''}">🙈 遮英文(测回忆)</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input type="text" class="search-input" value="${esc(state.glossSearch)}" oninput="onGlossSearch(this.value)" placeholder="🔍 跨全部 100 词快速搜索英文或中文（如 latency / 耦合 / 量化）…" />
+            ${state.glossSearch ? `<button onclick="clearGlossSearch()" class="btn btn-secondary">清空</button>` : ''}
+          </div>
+
+          ${!qStr ? `<div class="tabs-scroll">${tabs}</div><div class="tag-box">📌 ${esc(curCat.desc)}</div>` : `<div class="tag-box">🔎 全库搜索结果：共 ${list.length} 条</div>`}
+
+          <div class="gloss-grid">${cards}</div>
+        </section>
+      `;
+    }
+
+    function renderTemplates() {
+      const cards = TEMPLATES.map((t, idx) => `
+        <div class="card" style="padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="text-sm bold txt-accent">${esc(t.type)}</span>
+            ${ttsSupported ? `<button onclick="speakTemplate(${idx})" class="btn btn-secondary">🔊 听示范句</button>` : ''}
+          </div>
+          <div class="passage-box mono" style="padding:10px 12px;font-size:13px;font-weight:700">${esc(t.skeleton)}</div>
+          <div class="text-xs muted">⚠️ 避坑：${esc(t.tip)}</div>
+          <div class="tag-box" style="color:var(--fg);line-height:1.75"><b>示范（点词可查）：</b>${renderClickableEn(t.example)}</div>
+        </div>
+      `).join('');
+
+      return `
+        ${renderTopBar()}
+        <section class="card anim-pop" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+          <div>
+            <div class="text-base bold">📝 笔试英文简答 · 5 大考场零失误改写模板</div>
+            <div class="text-xs muted" style="margin-top:3px">博士英语笔试简答不考文采，只考“信息找对 + 句子主谓完整 + 不整段硬抄”。考场上直接选下面对应骨架，把原文关键词填进去就行。</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">${cards}</div>
+        </section>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById('app');
+      if (!root) return;
+      if (state.view === 'home') root.innerHTML = renderHome();
+      else if (state.view === 'play') root.innerHTML = renderPlay();
+      else if (state.view === 'result') root.innerHTML = renderResult();
+      else if (state.view === 'glossary') root.innerHTML = renderGlossary();
+      else if (state.view === 'templates') root.innerHTML = renderTemplates();
+      renderDictPopover();
+    }
+
+    // =========================================================================
+    // 8. GLOBAL ACTIONS, PET INTERACTION, DICT & KEYBOARD SHORTCUTS
+    // =========================================================================
+    window.openDict = function(word) {
+      const hit = lookupDict(word);
+      if (!hit) return;
+      sfx.dictOpen();
+      const dc = state.progress.log.dictCounts;
+      dc[hit.key] = (dc[hit.key] || 0) + 1;
+      saveProgress();
+      state.dictPopup = { raw: word, key: hit.key, meaning: hit.entry[0], usage: hit.entry[1] };
+      render();
+    };
+    window.closeDict = function() {
+      if (!state.dictPopup) return;
+      sfx.click();
+      state.dictPopup = null;
+      render();
+    };
+    window.speakDictWord = function() {
+      if (state.dictPopup) speakText(state.dictPopup.raw, 0.9);
+    };
+
+    window.pokePet = function() {
+      sfx.petChirp(currentPet);
+      state.petMood = 'happy';
+      state.petLine = pickRandom(PET_LINES[currentPet].poke);
+      render();
+      setTimeout(() => {
+        if (state.petMood === 'happy' && state.view === 'home') {
+          state.petMood = 'idle';
+          render();
+        }
+      }, 900);
+    };
+
+    window.switchPet = function() {
+      currentPet = currentPet === 'penguin' ? 'dog' : 'penguin';
+      try { localStorage.setItem(PET_KEY, currentPet); } catch (e) {}
+      sfx.petChirp(currentPet);
+      setPetReaction('happy', currentPet === 'penguin' ? '咕咕嘎嘎！小企鹅报到，陪你稳过笔试！' : '汪汪！小柴犬上线，术语翻译包在我身上！');
+      render();
+    };
+
+    window.switchTab = function(tab) {
+      clearTimer(); state.dictPopup = null; sfx.click(); state.view = tab; state.session = null;
+      if (tab === 'home') setPetReaction('idle');
+      render();
+    };
+    window.toggleSound = function() {
+      soundEnabled = !soundEnabled; if (soundEnabled) sfx.click(); render();
+    };
+    window.toggleTheme = function() {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      try { localStorage.setItem(THEME_KEY, currentTheme); } catch (e) {}
+      sfx.click(); render();
+    };
+    window.cyclePace = function() {
+      const idx = PACES.findIndex(p => p.id === currentPace);
+      currentPace = PACES[(idx + 1) % PACES.length].id;
+      try { localStorage.setItem(PACE_KEY, currentPace); } catch (e) {}
+      sfx.click(); render();
+    };
+    window.toggleSyncPanel = function() {
+      sfx.click();
+      state.dictPopup = null;
+      if (state.view !== 'home') {
+        clearTimer(); state.view = 'home'; state.session = null; state.showSyncPanel = true;
+      } else {
+        state.showSyncPanel = !state.showSyncPanel;
+      }
+      state.syncMsg = null;
+      render();
+    };
+    window.onSyncInput = function(val) { state.syncInput = val; };
+    window.copyLearningLog = function() {
+      const md = buildMarkdownReport();
+      const doneOk = () => {
+        sfx.correct(2);
+        state.syncMsg = { ok: true, text: '✅ Markdown 复盘日志已复制！直接粘贴发给我，就能帮你精准诊断弱点并定制新题。' };
+        render();
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = md;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); doneOk(); }
+        catch (e) { state.syncMsg = { ok: false, text: '自动复制受限，请重试或换浏览器权限。' }; render(); }
+        ta.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(doneOk).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    };
+    window.clearLearningLog = function() {
+      state.progress.log = { sessions: [], wrongDetails: [], bossDrafts: [], dictCounts: {} };
+      saveProgress();
+      sfx.click();
+      state.syncMsg = { ok: true, text: '🧹 历史日志已清空（你的 XP、星级与错题池均已完整保留）。' };
+      render();
+    };
+    window.copySaveCode = function() {
+      const code = encodeSaveCode();
+      const el = document.getElementById('export-code-input');
+      const ok = () => { sfx.correct(1); state.syncMsg = { ok: true, text: '✅ 笔试存档码已复制！发到微信/备忘录即可在另一台设备粘贴恢复。' }; render(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(ok).catch(() => {
+          if (el) { el.select(); try { document.execCommand('copy'); ok(); return; } catch (e) {} }
+          state.syncMsg = { ok: false, text: '请点击输入框全选后手动复制。' }; render();
+        });
+      } else if (el) {
+        el.select();
+        try { document.execCommand('copy'); ok(); }
+        catch (e) { state.syncMsg = { ok: false, text: '请点击输入框全选后手动复制。' }; render(); }
+      }
+    };
+    window.applySaveCode = function() {
+      const el = document.getElementById('import-code-input');
+      const raw = el ? el.value : state.syncInput;
+      if (!raw || !raw.trim()) { sfx.wrong(); state.syncMsg = { ok: false, text: '请先粘贴以 EEQ1- 开头的存档码。' }; render(); return; }
+      try {
+        const data = decodeSaveCode(raw);
+        state.progress = {
+          xp: data.x || 0,
+          completedLevels: (data.c && typeof data.c === 'object') ? data.c : {},
+          mistakes: Array.isArray(data.m) ? data.m : [],
+          masteredTerms: Array.isArray(data.t) ? data.t : [],
+          sessionsDone: data.s || 0,
+          log: state.progress.log || { sessions: [], wrongDetails: [], bossDrafts: [], dictCounts: {} }
+        };
+        if (data.pa && PACES.some(p => p.id === data.pa)) {
+          currentPace = data.pa;
+          try { localStorage.setItem(PACE_KEY, currentPace); } catch (e) {}
+        }
+        saveProgress();
+        state.syncInput = '';
+        sfx.win();
+        spawnConfetti(20);
+        setPetReaction('happy', '存档导入成功啦！无缝衔接继续冲！');
+        state.syncMsg = { ok: true, text: `🎉 导入成功！已恢复 ${state.progress.xp} XP、${Object.keys(state.progress.completedLevels).length} 关进度与 ${state.progress.masteredTerms.length} 个已斩术语。` };
+        render();
+      } catch (err) {
+        sfx.wrong();
+        state.syncMsg = { ok: false, text: '❌ 导入失败：' + (err.message || '存档码无效。') };
+        render();
+      }
+    };
+    window.resetAll = function() {
+      if (!state.confirmReset) {
+        state.confirmReset = true; sfx.click(); render();
+        setTimeout(() => { if (state.confirmReset) { state.confirmReset = false; render(); } }, 4000);
+        return;
+      }
+      state.confirmReset = false;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state.progress = loadProgress();
+      state.view = 'home';
+      sfx.click(); render();
+    };
+
+    window.selectGloss = function(id) { sfx.click(); state.activeGloss = id; render(); };
+    window.setGlossHide = function(mode) { sfx.click(); state.glossHideMode = mode; render(); };
+    window.onGlossSearch = function(val) { state.glossSearch = val; render(); const inp = document.querySelector('.search-input'); if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); } };
+    window.clearGlossSearch = function() { sfx.click(); state.glossSearch = ''; render(); };
+    window.speakGloss = function(catId, idx) {
+      const cat = GLOSSARY.find(g => g.id === catId);
+      if (cat && cat.items[idx]) speakText(cat.items[idx].en.replace(/\s*\([^)]*\)/g, ''), 0.92);
+    };
+    window.toggleMasteredTerm = function(catId, idx) {
+      const cat = GLOSSARY.find(g => g.id === catId);
+      if (!cat || !cat.items[idx]) return;
+      const en = cat.items[idx].en;
+      if (state.progress.masteredTerms.includes(en)) {
+        state.progress.masteredTerms = state.progress.masteredTerms.filter(x => x !== en);
+        sfx.chipUndo();
+      } else {
+        state.progress.masteredTerms.push(en);
+        state.progress.xp += 5;
+        sfx.correct(1);
+        spawnFloatXp('+5 XP');
+      }
+      saveProgress(); render();
+    };
+
+    window.speakCurrentPhrase = function() {
+      const q = state.session && state.session.questions[state.session.idx];
+      if (q && q.speakPhrase) speakText(q.speakPhrase, 0.92);
+    };
+    window.speakCurrentEn = function() {
+      const q = state.session && state.session.questions[state.session.idx];
+      if (q && q.en) speakText(q.en, 0.94);
+    };
+    window.speakPassage = function() {
+      const q = state.session && state.session.questions[state.session.idx];
+      if (q && q.passage) speakText(q.passage, 0.94);
+    };
+    window.speakShortRef = function() {
+      const q = state.session && state.session.questions[state.session.idx];
+      if (q && q.shortRef) speakText(q.shortRef, 0.94);
+    };
+    window.speakTemplate = function(idx) {
+      if (TEMPLATES[idx]) speakText(TEMPLATES[idx].example, 0.94);
+    };
+
+    window.startLevel = startLevel;
+    window.startDailyBlitz = startDailyBlitz;
+    window.startMistakeArena = startMistakeArena;
+    window.selectMcq = selectMcq;
+    window.toggleChip = toggleChip;
+    window.removeSelectedChip = removeSelectedChip;
+    window.checkClauseBuild = checkClauseBuild;
+    window.updateExamInput = updateExamInput;
+    window.revealExamBoss = revealExamBoss;
+    window.toggleCheckItem = toggleCheckItem;
+    window.submitExamBoss = submitExamBoss;
+    window.nextQuestion = nextQuestion;
+    window.quitToHome = quitToHome;
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.dictPopup) { closeDict(); return; }
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea') return;
+      if (state.view !== 'play' || !state.session) return;
+      const s = state.session;
+      const q = s.questions[s.idx];
+      if (!q) return;
+      const key = e.key.toLowerCase();
+
+      if (key === 'enter') {
+        if (s.answered) { e.preventDefault(); nextQuestion(); }
+        else if (q.type === 'clause_build' && q.selected.length > 0) { e.preventDefault(); checkClauseBuild(); }
+      } else if (!s.answered && (q.type === 'term' || q.type === 'trans_bug')) {
+        const idxMap = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+        if (key in idxMap && q.shuffledOptions[idxMap[key]]) {
+          e.preventDefault();
+          selectMcq(idxMap[key]);
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
