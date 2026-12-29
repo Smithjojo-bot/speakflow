@@ -487,6 +487,60 @@
     .link-btn { font-size: 12px; color: var(--muted); text-decoration: underline; cursor: pointer; }
     .link-btn:hover { color: var(--error); }
     .link-btn.danger { color: var(--error); font-weight: 700; }
+
+    /* New: Quick Mode Hub, Platform Map, Flashcard & Literature Studio */
+    .hub-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .hub-grid { grid-template-columns: repeat(3, 1fr); } }
+    .hub-card {
+      padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: border-color 0.16s ease, transform 0.14s ease;
+    }
+    .hub-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .platform-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .platform-grid { grid-template-columns: 1fr 1fr; } }
+    .platform-item {
+      padding: 12px 14px; border-radius: 14px; background: var(--content);
+      border: 1.5px solid var(--border); display: flex; flex-direction: column; gap: 6px;
+    }
+
+    .seg-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .flashcard-stage {
+      min-height: 250px; padding: 26px 22px; border-radius: 20px;
+      background: var(--content); border: 2px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 14px; cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.14s ease, background 0.18s ease;
+      position: relative;
+    }
+    .flashcard-stage:hover { border-color: var(--accent); }
+    .flashcard-stage.flipped { border-color: var(--primary); background: var(--success-bg); }
+    .flashcard-word { font-size: 26px; font-weight: 900; color: var(--accent); letter-spacing: -0.01em; word-break: break-word; }
+    .flashcard-zh { font-size: 20px; font-weight: 800; color: var(--fg); }
+    .flashcard-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .flashcard-actions { grid-template-columns: 1fr; } }
+
+    .lit-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .lit-grid { grid-template-columns: 1fr 1fr; } }
+    .lit-card {
+      padding: 15px 16px; border-radius: 16px; background: var(--content);
+      border: 2px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: border-color 0.15s ease, transform 0.14s ease;
+    }
+    .lit-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .lit-card.done { border-color: var(--primary); }
+
+    .breakdown-box {
+      padding: 12px 14px; border-radius: 12px; background: var(--secondary);
+      border: 1.5px solid var(--border); display: flex; flex-direction: column; gap: 6px;
+    }
+    .warn-box {
+      padding: 11px 13px; border-radius: 12px; background: rgba(255, 200, 0, 0.1);
+      border: 1.5px solid var(--warning); font-size: 12.5px; line-height: 1.6;
+    }
+    .pill-warn { background: rgba(255, 200, 0, 0.18); color: var(--warning); }
+    .pill-purple { background: rgba(206, 130, 255, 0.18); color: var(--purple); }
   </style>
 </head>
 <body>
@@ -1364,7 +1418,417 @@
       'wireless': ['adj. 无线的', 'wireless networks / noisy wireless channels'],
       'without': ['prep. 而不，无需', 'without distorting / without a central coordinator'],
       'worst-case': ['adj. 最坏情况的', 'worst-case stability（最坏情况稳定性）'],
-      'yield': ['v. 产生，得出（高频学术动词）', 'yields an overly optimistic estimate']
+      'yield': ['v. 产生，得出（高频学术动词）', 'yields an overly optimistic estimate'],
+      // --- Extended Dictionary for BUAA H3I 085400 Platforms & Broad EE ---
+      'acquisition': ['n. 捕获，采集（信号/数据）', 'GNSS signal acquisition and tracking（导航信号捕获与跟踪）'],
+      'adversarial': ['adj. 对抗性的', 'adversarial attack / perturbation（对抗攻击/扰动）'],
+      'aerospace': ['n./adj. 航空航天（的）', 'aerospace propulsion and avionics'],
+      'airspace': ['n. 空域', 'low-altitude airspace management（低空空域管理）'],
+      'alignment': ['n. 对齐，校准', 'cross-modal alignment（跨模态对齐）'],
+      'altitude': ['n. 高度，海拔', 'low-altitude UAV operations（低空无人机运行）'],
+      'anomaly': ['n. 异常', 'anomaly detection（异常检测）'],
+      'architecture': ['n. 体系结构，架构', 'von Neumann / in-memory computing architecture'],
+      'asic': ['n. 专用集成电路', 'Application-Specific Integrated Circuit'],
+      'avionics': ['n. 航空电子设备/航电系统', 'modern aircraft avionics（现代飞机航电系统）'],
+      'backbone': ['n. 主干（网络/模型）', 'feature extraction backbone（特征提取主干网络）'],
+      'battery-management': ['n. 电池管理', 'battery management system / BMS'],
+      'bio-inspired': ['adj. 仿生的，受生物启发的', 'bio-inspired swarm optimization（仿生群体优化）'],
+      'biomedical': ['adj. 生物医学的', 'biomedical signal processing（生物医学信号处理）'],
+      'bms': ['n. 电池管理系统', 'Battery Management System'],
+      'calibration': ['n. 校准，标定', 'sensor calibration（传感器标定）'],
+      'carrier': ['n. 载波；载流子', 'carrier frequency（载波频率）；charge carrier（载流子）'],
+      'charge': ['n./v. 电荷；充电', 'charge-based CMOS vs spin-based MRAM'],
+      'clinical': ['adj. 临床的', 'clinical diagnosis / decision support（临床诊断）'],
+      'cmos': ['n. 互补金属氧化物半导体', 'CMOS-compatible integration（与 CMOS 工艺兼容的集成）'],
+      'co-locate': ['v. 共置，集成在同一位置', 'co-locate memory and computation（存算共置）'],
+      'coherence': ['n. 相干性', 'phase coherence（相位相干性）'],
+      'compact': ['adj. 紧凑的，小尺寸的', 'compact photonic waveguide（紧凑型光子波导）'],
+      'compatible': ['adj. 兼容的', 'CMOS-compatible fabrication（CMOS 兼容工艺）'],
+      'component': ['n. 部件，元件，分量', 'critical aircraft components（关键航空部件）'],
+      'compression': ['n. 压缩', 'model compression / compressed sensing（模型压缩/压缩感知）'],
+      'conductive': ['adj. 导电的', 'conductive interconnect（导电互连）'],
+      'constellation': ['n. 星座（卫星）；星座图（调制）', 'satellite constellation（卫星星座）'],
+      'contactless': ['adj. 非接触式的', 'contactless sensing / imaging（非接触传感）'],
+      'control-loop': ['n. 控制回路', 'high-frequency control loop'],
+      'conventional': ['adj. 传统的，常规的', 'conventional von Neumann architectures（传统冯·诺依曼架构）'],
+      'copper': ['n. 铜（电互连常用金属）', 'copper interconnects suffer from resistive loss'],
+      'coupled': ['adj. 耦合的', 'coupled dynamics / coupled payoffs'],
+      'cross-modal': ['adj. 跨模态的', 'cross-modal representation fusion（跨模态表征融合）'],
+      'cryptographic': ['adj. 密码学的，加密的', 'lightweight cryptographic protocols（轻量级加密协议）'],
+      'cybersecurity': ['n. 网络安全', 'cybersecurity threats in smart grids'],
+      'degradation': ['n. 退化，性能衰退', 'component degradation / performance degradation'],
+      'demodulation': ['n. 解调', 'signal demodulation and decoding'],
+      'density': ['n. 密度', 'high storage density / power density（高存储/功率密度）'],
+      'diagnosis': ['n. 诊断', 'fault diagnosis（故障诊断）'],
+      'diagnostic': ['adj. 诊断的', 'diagnostic imaging（医学诊断成像）'],
+      'differential': ['adj. 差分的，微分的', 'differential privacy（差分隐私）；differential equation'],
+      'diffraction': ['n. 衍射', 'optical diffraction limit（光学衍射极限）'],
+      'dispersion': ['n. 色散，弥散', 'chromatic dispersion in optical fibers（光纤色散）'],
+      'distribution': ['n. 分布；配电', 'power distribution grid（配电网）；probability distribution'],
+      'doppler': ['n. 多普勒（频移）', 'Doppler shift in satellite/radar signals'],
+      'drift': ['n./v. 漂移', 'inertial sensor drift（惯性传感器漂移）'],
+      'ecg': ['n. 心电图', 'electrocardiogram（心电信号）'],
+      'eeg': ['n. 脑电图', 'electroencephalogram（脑电信号）'],
+      'electromagnetic': ['adj. 电磁的', 'electromagnetic interference / spectrum（电磁干扰/频谱）'],
+      'electron': ['n. 电子', 'electron spin（电子自旋）'],
+      'emerge': ['v. 涌现，出现', 'emergent collective behavior（涌现群体行为）'],
+      'emergent': ['adj. 涌现的', 'emergent phenomena in complex networks'],
+      'emission': ['n. 发射，排放', 'carbon emissions（碳排放）；terahertz emission（太赫兹发射）'],
+      'encryption': ['n. 加密', 'end-to-end encryption（端到端加密）'],
+      'endurance': ['n. 耐久性，擦写寿命；续航', 'write endurance of MRAM（MRAM 写耐久性）'],
+      'engine': ['n. 发动机，引擎', 'aero-engine health monitoring（航空发动机健康监测）'],
+      'equilibrium': ['n. 均衡，平衡点', 'Nash equilibrium / dynamic equilibrium'],
+      'extract': ['v. 提取', 'extract discriminative features（提取判别特征）'],
+      'fabrication': ['n. 制造，工艺加工', 'nanoscale fabrication / wafer fabrication（纳米加工/晶圆制造）'],
+      'fault': ['n. 故障，缺陷', 'fault diagnosis and isolation（故障诊断与隔离）'],
+      'feature': ['n. 特征', 'feature extraction（特征提取）'],
+      'ferromagnetic': ['adj. 铁磁的', 'ferromagnetic layers in an MTJ（磁隧道结中的铁磁层）'],
+      'fiber': ['n. 光纤，纤维', 'optical fiber communication（光纤通信）'],
+      'fidelity': ['n. 保真度，逼真度', 'high-fidelity digital twin（高保真数字孪生）'],
+      'fine-tuning': ['n. 微调', 'domain-specific fine-tuning（领域微调）'],
+      'flight': ['n. 飞行', 'flight control system（飞行控制系统）'],
+      'fluctuation': ['n. 波动，起伏', 'renewable power fluctuations（可再生能源功率波动）'],
+      'forecasting': ['n. 预测', 'load and generation forecasting（负荷与发电预测）'],
+      'foundation': ['n. 基础', 'foundation models（基础模型/大模型）'],
+      'fourier': ['n. 傅里叶', 'Fast Fourier Transform / FFT（快速傅里叶变换）'],
+      'fpga': ['n. 现场可编程门阵列', 'Field-Programmable Gate Array'],
+      'fusion-based': ['adj. 基于融合的', 'fusion-based localization'],
+      'gnss': ['n. 全球导航卫星系统', 'Global Navigation Satellite System（如北斗/GPS）'],
+      'graph': ['n. 图，图谱', 'graph neural network / knowledge graph'],
+      'grid': ['n. 电网，网格', 'smart grid / microgrid（智能电网/微电网）'],
+      'gyroscope': ['n. 陀螺仪', 'IMU gyroscope and accelerometer'],
+      'hardware-level': ['adj. 硬件级的', 'hardware-level acceleration'],
+      'health': ['n. 健康（状态）', 'prognostics and health management / PHM（故障预测与健康管理）'],
+      'high-dimensional': ['adj. 高维的', 'high-dimensional sensory data'],
+      'high-speed': ['adj. 高速的', 'high-speed optical interconnects'],
+      'humanoid': ['adj./n. 人形的；人形机器人', 'humanoid robots（人形机器人）'],
+      'hybrid': ['adj. 混合的', 'hybrid electro-optical architecture（混合光电架构）'],
+      'hyperspectral': ['adj. 高光谱的', 'hyperspectral remote sensing（高光谱遥感）'],
+      'imaging': ['n. 成像', 'medical imaging / terahertz imaging（医学/太赫兹成像）'],
+      'imu': ['n. 惯性测量单元', 'Inertial Measurement Unit（无人机/机器人核心传感器）'],
+      'in-memory': ['adj. 存内的，存算一体的', 'in-memory computing（存内计算，突破冯·诺依曼瓶颈）'],
+      'inertial': ['adj. 惯性的', 'inertial navigation system / INS（惯性导航系统）'],
+      'infrastructure': ['n. 基础设施', 'critical energy infrastructure（关键能源基础设施）'],
+      'inspection': ['n. 检测，巡检', 'non-destructive inspection（无损检测）'],
+      'instrumentation': ['n. 仪器仪表，测试测量技术', 'precision sensing and instrumentation'],
+      'integration': ['n. 集成，融合', 'monolithic silicon integration（单片硅基集成）'],
+      'interconnect': ['n. 互连（芯片/数据中心连线）', 'optical interconnects（光互连，替代铜互连降低损耗）'],
+      'intermittent': ['adj. 间歇性的', 'intermittent renewable energy（间歇性可再生能源）'],
+      'interpretability': ['n. 可解释性', 'model interpretability in clinical AI（临床 AI 可解释性）'],
+      'intrusive': ['adj. 侵入式的', 'non-intrusive sensing（非侵入式传感）'],
+      'iot': ['n. 物联网', 'Internet of Things'],
+      'isolation': ['n. 隔离', 'fault isolation（故障隔离）'],
+      'jamming': ['n. 恶意干扰，压制干扰', 'GNSS jamming and spoofing（导航干扰与欺骗）'],
+      'kalman': ['n. 卡尔曼', 'Kalman filter（卡尔曼滤波器，状态估计核心）'],
+      'kinematic': ['adj. 运动学的', 'kinematic and dynamic constraints（运动学与动力学约束）'],
+      'laser': ['n. 激光，激光器', 'on-chip laser source（片上激光源）'],
+      'lidar': ['n. 激光雷达', 'Light Detection and Ranging'],
+      'lithography': ['n. 光刻（芯片制造核心工艺）', 'extreme ultraviolet (EUV) lithography'],
+      'load': ['n. 负荷，负载', 'electrical load balancing（电力负荷均衡）'],
+      'localization': ['n. 定位', 'precise localization in GPS-denied areas'],
+      'locomotion': ['n. 移动，步态运动', 'bipedal locomotion of humanoid robots（人形机器人双足运动）'],
+      'logic': ['n. 逻辑（电路）', 'logic-in-memory（存内逻辑）'],
+      'magnetic': ['adj. 磁性的，磁的', 'magnetic tunnel junction / MTJ（磁隧道结）'],
+      'magnetization': ['n. 磁化，磁化方向', 'magnetization switching（磁化翻转）'],
+      'maintenance': ['n. 维护，维修', 'predictive maintenance（预测性维护）'],
+      'manipulation': ['n. 操作，抓持控制', 'dexterous robotic manipulation（灵巧操作）'],
+      'manufacturing': ['n. 制造', 'smart / cloud manufacturing（智能/云制造）'],
+      'material': ['n. 材料', 'photonic / spintronic materials'],
+      'matrix': ['n. 矩阵', 'matrix-vector multiplication / MVM（矩阵向量乘法）'],
+      'medical': ['adj. 医疗的，医学的', 'medical imaging and diagnostics'],
+      'metasurface': ['n. 超表面', 'programmable metasurface（可编程超表面，调控电磁波）'],
+      'microgrid': ['n. 微电网', 'distributed microgrid control（分布式微电网控制）'],
+      'millimeter-wave': ['adj. 毫米波的', 'millimeter-wave and terahertz bands'],
+      'mimo': ['n. 多输入多输出（多天线技术）', 'massive MIMO（大规模多天线阵列）'],
+      'mitigate': ['v. 缓解，减轻', 'mitigate the memory wall bottleneck（缓解内存墙瓶颈）'],
+      'modality': ['n. 模态（图像/文本/语音/信号）', 'heterogeneous data modalities（异构数据模态）'],
+      'modeling': ['n. 建模', 'modeling and simulation（建模与仿真）'],
+      'monitoring': ['n. 监测，监控', 'condition monitoring（状态监测）'],
+      'mram': ['n. 磁阻随机存取存储器', 'Magnetoresistive RAM（非易失、高速低功耗自旋存储）'],
+      'mtj': ['n. 磁隧道结', 'Magnetic Tunnel Junction（自旋芯片核心存储单元）'],
+      'multimodal': ['adj. 多模态的', 'multimodal sensor/foundation fusion（多模态融合）'],
+      'multipath': ['n./adj. 多径（效应）', 'multipath interference in urban GNSS（城市导航多径干扰）'],
+      'nanofabrication': ['n. 纳米加工，微纳制造', 'advanced nanofabrication techniques'],
+      'nanoscale': ['adj. 纳米尺度的', 'nanoscale spintronic devices（纳米级自旋器件）'],
+      'navigation': ['n. 导航', 'integrated navigation system（组合导航系统）'],
+      'neuromorphic': ['adj. 神经形态的，类脑的', 'neuromorphic computing（类脑/神经形态计算）'],
+      'non-destructive': ['adj. 无损的', 'non-destructive testing / tomography（无损检测/层析成像）'],
+      'non-invasive': ['adj. 非侵入性的，无创的', 'non-invasive physiological monitoring（无创生理监测）'],
+      'non-volatile': ['adj. 非易失性的（断电数据不丢失）', 'non-volatile memory（非易失存储器，如 MRAM）'],
+      'obstacle': ['n. 障碍物', 'real-time obstacle avoidance（实时避障）'],
+      'ofdm': ['n. 正交频分复用', 'Orthogonal Frequency-Division Multiplexing（4G/5G 核心调制）'],
+      'on-chip': ['adj. 片上的，芯片内置的', 'on-chip optical waveguide（片上光波导）'],
+      'optical': ['adj. 光学的，光的', 'optical interconnect / fiber（光互连/光纤）'],
+      'orbit': ['n. 轨道', 'low-Earth orbit (LEO) satellites（低轨卫星）'],
+      'outage': ['n. 中断，停电', 'communication outage / power outage（通信中断/停电）'],
+      'parallel': ['adj. 并行的', 'massively parallel computation（大规模并行计算）'],
+      'penetration': ['n. 穿透力，渗透率', 'terahertz penetration through non-metallic materials'],
+      'perception': ['n. 感知', 'environmental perception（环境感知）'],
+      'perturbation': ['n. 扰动，微扰', 'adversarial perturbation（对抗扰动）'],
+      'phase': ['n. 相位；相（态）', 'phase transition（相变）；carrier phase（载波相位）'],
+      'phm': ['n. 故障预测与健康管理', 'Prognostics and Health Management'],
+      'photodetector': ['n. 光电探测器', 'high-speed silicon photodetector'],
+      'photonic': ['adj. 光子的，光电子的', 'silicon photonic integrated circuits（硅基光子集成电路）'],
+      'photonics': ['n. 光子学', 'green photonics（绿色光子学）'],
+      'physiological': ['adj. 生理的', 'physiological signals such as ECG and EEG（生理信号）'],
+      'pipeline': ['n. 流水线，处理流程', 'signal processing pipeline / CPU pipeline'],
+      'positioning': ['n. 定位', 'centimeter-level positioning（厘米级定位）'],
+      'predictive': ['adj. 预测性的', 'predictive maintenance（预测性维护）'],
+      'pretraining': ['n. 预训练', 'large-scale multimodal pretraining'],
+      'prognostics': ['n. 故障预测，寿命预测', 'prognostics and health management（PHM）'],
+      'propagation': ['n. 传播（电磁波/光波/误差）', 'propagation delay / loss（传播时延/损耗，区别于 transmission）'],
+      'propulsion': ['n. 推进，动力系统', 'electric aircraft propulsion'],
+      'protocol': ['n. 协议', 'communication / security protocol'],
+      'quadrotor': ['n. 四旋翼无人机', 'quadrotor trajectory tracking（四旋翼轨迹跟踪）'],
+      'quantum': ['adj./n. 量子的', 'quantum tunneling / quantum sensing'],
+      'reconstruction': ['n. 重建，重构', 'tomographic image reconstruction（层析图像重建）'],
+      'redundancy': ['n. 冗余（备份容错）', 'hardware redundancy for aviation safety（航空安全硬件冗余）'],
+      'reflection': ['n. 反射', 'GNSS reflectometry（导航卫星反射测量）'],
+      'remote': ['adj. 远程的，遥感的', 'remote sensing imagery（遥感影像）'],
+      'renewable': ['adj. 可再生的', 'renewable energy integration（可再生能源并网）'],
+      'resilience': ['n. 韧性，抗毁恢复能力', 'grid resilience against cyberattacks（电网抗攻击韧性）'],
+      'resistive': ['adj. 电阻性的', 'resistive heating loss（电阻发热损耗）'],
+      'resolution': ['n. 分辨率', 'spatial and spectral resolution（空间与光谱分辨率）'],
+      'retention': ['n. 保持力（数据留存）', 'long data retention（长数据保持时间）'],
+      'rul': ['n. 剩余使用寿命', 'Remaining Useful Life（PHM 预测核心指标）'],
+      'satellite': ['n. 卫星', 'satellite remote sensing and navigation'],
+      'scale': ['n./v. 规模；扩展', 'scale efficiently to thousands of nodes'],
+      'scheduling': ['n. 调度', 'real-time task scheduling（实时任务调度）'],
+      'security': ['n. 安全，安全性', 'information security / cybersecurity'],
+      'sensing': ['n. 传感，感知', 'integrated sensing and communication / ISAC（通感一体化）'],
+      'silicon': ['n. 硅，硅基', 'silicon photonics（硅基光子学）'],
+      'slicing': ['n. 切片（网络资源隔离）', 'network slicing in 5G/6G（网络切片）'],
+      'smart': ['adj. 智能的', 'smart grid / smart manufacturing（智能电网/智能制造）'],
+      'sot': ['n. 自旋轨道矩', 'Spin-Orbit Torque（新一代高速自旋芯片写入机制）'],
+      'spatial': ['adj. 空间的', 'spatial resolution / spatial-temporal features（空间/时空特征）'],
+      'spectral': ['adj. 光谱的，频谱的', 'spectral efficiency（频谱效率）；spectral signature（光谱特征）'],
+      'spectroscopy': ['n. 光谱学，光谱分析', 'terahertz time-domain spectroscopy（太赫兹时域光谱）'],
+      'spin': ['n. 自旋（电子固有磁矩）', 'electron spin（电子自旋，spintronics 的词根）'],
+      'spintronic': ['adj. 自旋电子学的', 'spintronic devices / chips（自旋电子器件/芯片）'],
+      'spintronics': ['n. 自旋电子学', '利用电子自旋与电荷实现超低功耗存储与计算'],
+      'spoofing': ['n. 欺骗（伪造信号攻击）', 'GNSS spoofing attack（导航信号欺骗攻击）'],
+      'sram': ['n. 静态随机存取存储器', 'Static RAM（传统片上缓存，易失且静态漏电高）'],
+      'standby': ['n./adj. 待机（的）', 'zero standby leakage power（零待机漏电功耗）'],
+      'static': ['adj. 静态的', 'static leakage power（静态漏电功耗）'],
+      'storage': ['n. 存储，储能', 'energy storage / non-volatile storage'],
+      'switching': ['n. 开关，翻转，切换', 'fast magnetization switching（快速磁化翻转）'],
+      'synchronization': ['n. 同步', 'time synchronization across nodes（节点间时间同步）'],
+      'tactile': ['adj. 触觉的', 'tactile feedback for robotic manipulation（机器人触觉反馈）'],
+      'telemetry': ['n. 遥测（远程采集回传数据）', 'satellite / flight telemetry data（卫星/飞行遥测数据）'],
+      'temporal': ['adj. 时间的，时序的', 'spatiotemporal modeling（时空建模）'],
+      'terahertz': ['n./adj. 太赫兹（0.1–10 THz 频段）', 'terahertz wireless communication and imaging'],
+      'thermal': ['adj. 热的，热管理的', 'thermal dissipation / thermal runaway（散热/热失控）'],
+      'thz': ['n. 太赫兹', 'Terahertz（介于微波与红外之间的超高频段）'],
+      'tomography': ['n. 层析成像，断层扫描', 'electrical/optical tomography（电学/光学层析成像）'],
+      'torque': ['n. 力矩，转矩', 'spin-orbit torque（自旋轨道矩）；joint torque（关节力矩）'],
+      'tracking': ['n. 跟踪', 'trajectory tracking / signal tracking（轨迹/信号跟踪）'],
+      'transfer': ['n./v. 迁移，转移', 'transfer learning（迁移学习）；data transfer（数据搬运）'],
+      'tunnel': ['n. 隧道（量子隧穿）', 'magnetic tunnel junction（磁隧道结）'],
+      'twin': ['n. 孪生体', 'digital twin（数字孪生：物理实体的实时虚拟映射）'],
+      'ultrafast': ['adj. 超快的', 'ultrafast optical switching（超快光开关）'],
+      'unstructured': ['adj. 非结构化的', 'unstructured real-world environments（非结构化真实环境）'],
+      'volatile': ['adj. 易失性的（断电数据丢失）', 'volatile SRAM vs non-volatile MRAM'],
+      'von': ['n. 冯（·诺依曼）', 'von Neumann bottleneck（冯·诺依曼存算分离瓶颈）'],
+      'wafer': ['n. 晶圆（半导体制造硅片）', 'wafer-scale integration（晶圆级集成）'],
+      'waveguide': ['n. 波导（引导光波/电磁波的通道）', 'silicon optical waveguide（硅光波导）'],
+      'wavelength': ['n. 波长', 'wavelength-division multiplexing / WDM（波分复用）'],
+      'wearable': ['adj. 可穿戴的', 'wearable biomedical sensors（可穿戴生物医学传感器）'],
+      'whole-body': ['adj. 全身的', 'whole-body motion control（人形机器人全身运动控制）'],
+      'bandwidth-hungry': ['adj. 高带宽需求的', 'bandwidth-hungry data centers（高带宽需求的数据中心）'],
+      'memory-wall': ['n. 内存墙（访存速度跟不上算力）', 'overcome the memory-wall bottleneck（突破内存墙瓶颈）'],
+      'accelerate': ['v. 加速', 'accelerates policy training（加速策略训练）'],
+      'accurately': ['adv. 准确地', 'accurately predicting RUL（准确预测剩余寿命）'],
+      'acoustic': ['adj. 声学的，音频的', 'visual, acoustic, and textual representations'],
+      'ad-hoc': ['adj. 自组织的，临时的', 'wireless ad-hoc networks（无线自组网）'],
+      'aero-engine': ['n. 航空发动机', 'aero-engine health management'],
+      'algorithm-hardware': ['adj. 算法与硬件的', 'algorithm-hardware co-design（算法-硬件协同设计）'],
+      'alleviate': ['v. 缓解，减轻', 'alleviate computational overhead（缓解计算开销）'],
+      'amplify': ['v. 放大，加剧', 'amplifies leakage current（加剧漏电流）'],
+      'artifact': ['n. 伪影，人为干扰（医学/信号处理）', 'motion artifacts in ECG/EEG（运动伪影）'],
+      'artificial': ['adj. 人工的', 'artificial intelligence（人工智能）'],
+      'asset': ['n. 资产，设备实体', 'physical asset（物理设备实体）'],
+      'atmospheric': ['adj. 大气的', 'atmospheric attenuation（大气衰减）'],
+      'attack': ['n./v. 攻击', 'cyber-physical / spoofing attacks（信息物理/欺骗攻击）'],
+      'aviation': ['n. 航空', 'modern aviation safety（现代航空安全）'],
+      'backhaul': ['n. 回传（通信基站到核心网链路）', '6G wireless backhaul（6G 无线回传）'],
+      'bedside': ['n./adj. 床旁的，临床端侧的', 'bedside deployment（床旁/临床现场部署）'],
+      'benchmark': ['n./v. 基准，标准测试集', 'benchmark clinical datasets（基准临床数据集）'],
+      'bias': ['n./v. 偏差，零偏；使产生偏差', 'uncompensated bias / bias predictions（未补偿零偏/使预测产生偏差）'],
+      'bidirectional': ['adj. 双向的', 'bidirectional wireless links（双向无线链路）'],
+      'bipedal': ['adj. 双足的', 'bipedal locomotion（双足步态运动）'],
+      'black-box': ['adj. 黑盒的（不可解释的）', 'black-box nature of deep models（黑盒特性）'],
+      'blockage': ['n. 遮挡，阻塞', 'building blockage（建筑物遮挡）'],
+      'boundary': ['n. 边界', 'boundary measurements（边界测量值）'],
+      'bridge': ['v./n. 弥合，架桥', 'bridging the sim-to-real gap（弥合仿真到现实的鸿沟）'],
+      'calibrate': ['v. 校准，标定', 'periodically calibrated by observations（由外部观测定期校准）'],
+      'catastrophic': ['adj. 灾难性的', 'catastrophic failures（灾难性故障）'],
+      'charge-based': ['adj. 基于电荷的', 'charge-based volatile SRAM'],
+      'classification': ['n. 分类', 'classification accuracy（分类准确率）'],
+      'cluster': ['n. 集群', 'AI / edge clusters（人工智能/边缘计算集群）'],
+      'cmos-compatible': ['adj. 与 CMOS 工艺兼容的', 'CMOS-compatible integration'],
+      'combine': ['v. 结合，融合', 'combining spatial context with spectra'],
+      'compatibility': ['n. 兼容性', 'CMOS compatibility（CMOS 兼容性）'],
+      'congestion': ['n. 拥塞', 'emergent network congestion（涌现网络拥塞）'],
+      'constant': ['adj. 持续不断的，恒定的', 'constant data transfer（持续数据搬运）'],
+      'consume': ['v. 消耗', 'consumes substantial energy（消耗大量能量）'],
+      'contaminate': ['v. 污染，混入干扰', 'contaminated by motion artifacts（受运动伪影污染干扰）'],
+      'context': ['n. 上下文，背景', 'spatial context（空间上下文）'],
+      'conversion': ['n. 转换', 'ADC conversion（模数转换）'],
+      'coordinate': ['v. 协调，协同', 'coordinates heterogeneous devices'],
+      'dataset': ['n. 数据集', 'benchmark datasets（基准数据集）'],
+      'demand': ['n./v. 需求', 'bandwidth demands / demand distribution'],
+      'dense': ['adj. 密集的', 'dense urban canyons（密集城市峡谷）'],
+      'deviate': ['v. 偏离', 'deviate from idealized assumptions（偏离理想假设）'],
+      'dexterous': ['adj. 灵巧的', 'dexterous manipulation（灵巧操作）'],
+      'diagnose': ['v. 诊断', 'diagnose early faults（早期故障诊断）'],
+      'distinguish': ['v. 区分，辨别', 'distinguish small targets（区分微小目标）'],
+      'dramatically': ['adv. 显著地，大幅地', 'dramatically reduce propagation loss'],
+      'electrical': ['adj. 电学的，电气的', 'electrical tomography（电学层析成像）'],
+      'electro-optical': ['adj. 光电的', 'hybrid electro-optical architectures（混合光电架构）'],
+      'electronic': ['adj. 电子的', 'electronic information systems（电子信息系统）'],
+      'energy-efficient': ['adj. 高能效的，节能的', 'energy-efficient neuromorphic computing'],
+      'ensure': ['v. 确保，保证', 'ensuring model interpretability'],
+      'equilibria': ['n. 均衡（equilibrium 的复数）', 'inefficient equilibria（低效均衡）'],
+      'equipment': ['n. 设备，装备', 'equipment degradation（装备退化）'],
+      'escalate': ['v. 不断攀升，升级', 'escalating bandwidth demands（不断攀升的带宽需求）'],
+      'exhibit': ['v. 展现出，表现出', 'exhibit strong generalization'],
+      'expose': ['v. 暴露于', 'exposes them to adversarial risks（使其暴露于对抗风险）'],
+      'extended': ['adj. 扩展的', 'extended Kalman filter / EKF（扩展卡尔曼滤波器）'],
+      'extraction': ['n. 提取', 'feature extraction（特征提取）'],
+      'factor': ['n. 因素，因子', 'two factors limit deployment'],
+      'fluctuate': ['v. 波动，起伏', 'power generation fluctuates intermittently（发电间歇波动）'],
+      'framework': ['n. 框架', 'digital twin / PHM framework'],
+      'frequent': ['adj. 频繁的', 'frequent data transfer（频繁数据搬运）'],
+      'friction': ['n. 摩擦，摩擦力', 'real-world friction（真实摩擦）'],
+      'fundamental': ['adj. 根本的，基础的', 'fundamental physical limits'],
+      'fuse': ['v. 融合', 'fuses GNSS with IMU measurements（融合导航与惯性测量）'],
+      'game-theoretic': ['adj. 博弈论的', 'game-theoretic learning mechanisms'],
+      'gap': ['n. 鸿沟，差距', 'sim-to-real gap（仿真到现实鸿沟）'],
+      'generate': ['v. 产生，生成', 'generate coupled payoffs'],
+      'generation': ['n. 发电；生成', 'renewable power generation（可再生能源发电）'],
+      'global': ['adj. 全球的，全局的', 'Global Navigation Satellite System'],
+      'gps': ['n. 全球定位系统', 'GPS-denied environments（无 GPS 环境）'],
+      'high-fidelity': ['adj. 高保真的', 'high-fidelity digital twin（高保真数字孪生）'],
+      'high-rate': ['adj. 高速率的，高采样率的', 'high-rate IMU telemetry'],
+      'high-resolution': ['adj. 高分辨率的', 'high-resolution internal states'],
+      'human-centered': ['adj. 以人为中心的', 'human-centered environments'],
+      'hyperscale': ['adj. 超大规模的', 'hyperscale data centers（超大规模数据中心）'],
+      'idealized': ['adj. 理想化的', 'idealized modeling assumptions（理想化建模假设）'],
+      'ill-posed': ['adj. 病态的，不适定的（反问题）', 'an ill-posed inverse problem（不适定反问题）'],
+      'imagery': ['n. 影像，图像', 'satellite imagery（卫星影像）'],
+      'immune': ['adj. 免疫的，不受……影响的', 'immune to external radio interference'],
+      'indispensable': ['adj. 不可或缺的', 'rigorous quantification is indispensable'],
+      'inefficient': ['adj. 低效的', 'inefficient equilibria（低效均衡）'],
+      'infrared': ['n./adj. 红外（的）', 'between microwave and infrared bands'],
+      'instability': ['n. 不稳定性，失稳', 'prevent frequency instability（防止频率失稳）'],
+      'intermittently': ['adv. 间歇性地', 'fluctuates intermittently（间歇波动）'],
+      'internal': ['adj. 内部的', 'reconstruct internal states（重建内部状态）'],
+      'inverse': ['adj. 逆的，反的', 'ill-posed inverse problem（不适定反问题）'],
+      'irregular': ['adj. 不规则的', 'handle irregular tools（操作不规则工具）'],
+      'junction': ['n. 结（半导体/磁器件）', 'magnetic tunnel junction / MTJ（磁隧道结）'],
+      'likewise': ['adv. 同样地', '连接并列对比句'],
+      'low-resolution': ['adj. 低分辨率的', 'low-resolution satellite imagery'],
+      'management': ['n. 管理', 'health / battery management'],
+      'massive': ['adj. 庞大的，大规模的', 'massive memory footprint / massive MIMO'],
+      'matrix-vector': ['adj. 矩阵向量的', 'matrix-vector multiplications（矩阵向量乘法）'],
+      'meanwhile': ['adv. 与此同时', '并列过渡连接词'],
+      'microwave': ['n./adj. 微波（的）', 'between microwave and infrared bands'],
+      'mirror': ['v. 镜像映射，实时反映', 'mirror the degradation process（实时映射退化过程）'],
+      'modulator': ['n. 调制器', 'optical modulators（光调制器）'],
+      'motion': ['n. 运动', 'motion artifacts（运动伪影）'],
+      'multi-sensor': ['adj. 多传感器的', 'multi-sensor measurements'],
+      'multiplication': ['n. 乘法', 'matrix-vector multiplication（矩阵向量乘法）'],
+      'nature': ['n. 本质，特性', 'black-box nature（黑盒特性）'],
+      'near-zero': ['adj. 近零的', 'near-zero standby leakage power'],
+      'neighboring': ['adj. 相邻的，邻近的', 'neighboring nodes / transceivers'],
+      'neumann': ['n. （冯·）诺依曼', 'von Neumann architecture / bottleneck（冯·诺依曼架构/瓶颈）'],
+      'nevertheless': ['adv. 然而，不过', '强转折连词，等同于 however'],
+      'observation': ['n. 观测，观测值', 'external observations（外部观测）'],
+      'occur': ['v. 发生', 'before catastrophic failures occur'],
+      'on-device': ['adj. 端侧的，设备本地的', 'on-device inference（端侧推理）'],
+      'optimize': ['v. 优化', 'optimize control / resource allocation'],
+      'overcome': ['v. 克服，突破', 'overcome resistive loss（克服电阻损耗）'],
+      'particularly': ['adv. 尤其是，特别是', 'particularly magnetic tunnel junctions'],
+      'perform': ['v. 执行，实施', 'performing matrix-vector multiplications'],
+      'periodic': ['adj. 定期的，周期性的', 'periodic calibration（定期校准）'],
+      'periodically': ['adv. 定期地，周期性地', 'periodically calibrated'],
+      'physics-based': ['adj. 基于物理机理的', 'physics-based models（物理机理模型）'],
+      'platform': ['n. 平台', 'edge / remote sensing platforms'],
+      'position': ['n. 位置', 'noisy GPS positions'],
+      'power-line': ['n./adj. 电力线的，工频的', 'power-line interference（工频干扰）'],
+      'predict': ['v. 预测', 'predict remaining useful life'],
+      'prediction': ['n. 预测，预测值', 'bias predictions（使预测产生偏差）'],
+      'primary': ['adj. 主要的，首要的', 'primary localization source'],
+      'processor': ['n. 处理器', 'memory and processors（存储器与处理器）'],
+      'programmable': ['adj. 可编程的', 'programmable metasurface（可编程超表面）'],
+      'protection': ['n. 保护', 'privacy protection（隐私保护）'],
+      'pruning': ['n. 剪枝（模型压缩技术）', 'quantization and pruning（量化与剪枝）'],
+      'quantification': ['n. 量化（评估不确定度大小）', 'uncertainty quantification（不确定性量化）'],
+      'reading': ['n. 读数', 'sensor readings（传感器读数）'],
+      'real-world': ['adj. 真实世界的，实际场景的', 'real-world fault samples（真实故障样本）'],
+      'reconstruct': ['v. 重建，重构', 'reconstructing internal states'],
+      'reinforcement': ['n. 强化', 'reinforcement learning（强化学习）'],
+      'remain': ['v. 保持，仍然是', 'remains an open challenge'],
+      'remaining': ['adj. 剩余的', 'remaining useful life / RUL（剩余使用寿命）'],
+      'replace': ['v. 替代，取代', 'replace copper interconnects'],
+      'require': ['v. 需要，要求', 'requires adaptive filtering'],
+      'resilient': ['adj. 高韧性的，抗毁恢复能力强的', 'resilient distributed coordination'],
+      'rigorous': ['adj. 严谨的，严格的', 'rigorous uncertainty quantification'],
+      'risk': ['n. 风险', 'data leakage risks（数据泄漏风险）'],
+      'robot': ['n. 机器人', 'humanoid robots（人形机器人）'],
+      'robust': ['adj. 鲁棒的，稳健的', 'robust bipedal locomotion'],
+      'sacrifice': ['v. 牺牲', 'without sacrificing accuracy（在不牺牲精度的前提下）'],
+      'safety-critical': ['adj. 安全关键型的', 'safety-critical deployment（安全关键部署）'],
+      'scarce': ['adj. 稀缺的，稀少的', 'fault samples are scarce（故障样本稀缺）'],
+      'scenario': ['n. 场景，情景', 'adversarial scenarios（对抗场景）'],
+      'selfish': ['adj. 自私的（博弈论个体最优）', 'selfish optimization（自私优化）'],
+      'sensitivity': ['n. 敏感性，灵敏度', 'thermal sensitivity（热敏感性）'],
+      'signature': ['n. 特征，指纹（光谱/雷达）', 'hyperspectral signatures（高光谱特征）'],
+      'sim-to-real': ['adj. 仿真到现实的', 'sim-to-real gap（仿真到现实鸿沟）'],
+      'simulate': ['v. 仿真，模拟', 'simulate future states'],
+      'solely': ['adv. 仅仅，单独地', 'rely solely on GNSS（仅依赖 GNSS）'],
+      'sot-mram': ['n. 自旋轨道矩磁阻存储器', 'Spin-Orbit Torque MRAM（超快低功耗非易失存储）'],
+      'source': ['n. 来源，源', 'renewable energy sources（可再生能源）'],
+      'sparse': ['adj. 稀疏的', 'sparse fault samples（稀疏故障样本）'],
+      'spatiotemporal': ['adj. 时空的', 'spatiotemporal features（时空特征）'],
+      'spin-orbit': ['adj. 自旋轨道的', 'spin-orbit torque / SOT（自旋轨道矩）'],
+      'stable': ['adj. 稳定的', 'stable bipedal locomotion'],
+      'stream': ['n. 数据流', 'real-time telemetry streams（实时遥测数据流）'],
+      'substantial': ['adj. 大量的，可观的', 'consumes substantial energy'],
+      'substation': ['n. 变电站', 'coupled substations（耦合变电站）'],
+      'support': ['v. 支持', 'support early fault diagnosis'],
+      'synchronize': ['v. 同步', 'synchronizes with a physical asset'],
+      'textual': ['adj. 文本的', 'visual, acoustic, and textual representations'],
+      'threat': ['n. 威胁', 'cybersecurity threats'],
+      'tolerance': ['n. 容差，容忍度', 'alignment tolerance（对准容差）'],
+      'track': ['v. 追踪，跟踪', 'track equipment degradation'],
+      'transceiver': ['n. 收发信机（发射+接收一体）', 'wireless transceivers（无线收发机）'],
+      'transform': ['v. 变革，转换', 'have transformed health monitoring'],
+      'traverse': ['v. 穿越，跨越', 'traverse stairs（跨越楼梯）'],
+      'trustworthy': ['adj. 可信的，可靠的', 'trustworthy medical AI / digital twin'],
+      'ultra-wide': ['adj. 超宽的', 'ultra-wide frequency spectrum（超宽频谱）'],
+      'unbounded': ['adj. 无界的', 'unbounded drift over time（无界漂移）'],
+      'uncompensated': ['adj. 未补偿的', 'uncompensated bias（未补偿零偏）'],
+      'underscore': ['v. 凸显，强调', 'underscoring the need for...（凸显了……的必要性）'],
+      'unify': ['v. 统一，整合', 'unify multimodal representations'],
+      'unit': ['n. 单元，单位', 'computing units / per unit chip area'],
+      'unless': ['conj. 除非，如果不', 'unless periodically calibrated'],
+      'unplanned': ['adj. 计划外的，突发的', 'unplanned component failures（突发部件故障）'],
+      'urban': ['adj. 城市的', 'dense urban environments（密集城市环境）'],
+      'useful': ['adj. 有效的，可用的', 'remaining useful life / RUL（剩余使用寿命）'],
+      'variability': ['n. 波动性，工艺偏差', 'nanoscale device variability（纳米器件波动性）'],
+      'via': ['prep. 通过，经由', 'via an extended Kalman filter'],
+      'vision': ['n. 视觉', 'vision and language tasks（视觉与语言任务）'],
+      'visual': ['adj. 视觉的', 'visual perception（视觉感知）'],
+      'visual-lidar': ['adj. 视觉-激光雷达融合的', 'visual-LiDAR perception'],
+      'wafer-scale': ['adj. 晶圆级的', 'wafer-scale integration（晶圆级集成）'],
+      'waveform': ['n. 波形', 'raw biomedical waveforms（原始生物医学波形）'],
+      'weak': ['adj. 微弱的', 'weak physiological signals'],
+      'wheeled': ['adj. 轮式的', 'wheeled platforms（轮式平台，对比人形双足）'],
+      'wire': ['n. 导线，金属连线', 'copper wires（铜线）'],
+      'workload': ['n. 工作负载，计算任务', 'AI workloads（人工智能计算负载）'],
+      'write': ['v./n. 写入', 'write endurance（写耐久性）'],
+      'zero': ['num. 零', 'zero standby leakage power（零待机漏电功耗）']
     };
 
     function lookupDict(rawWord) {
@@ -2001,6 +2465,458 @@
             ]
           }
         ]
+      },
+      {
+        id: 'ee7',
+        num: 7,
+        title: '第七关 · 自旋芯片、存内计算与微纳器件',
+        subtitle: '对应北航国新院博导规模最大平台：自旋芯片全重 / 微纳中心',
+        tag: '平台精训：spintronics / MRAM / non-volatile / in-memory computing / chip area / leakage',
+        terms: ['spintronics', 'MRAM', 'non-volatile', 'MTJ', 'in-memory computing', 'lithography', 'chip area', 'leakage'],
+        questions: [
+          {
+            id: 'e7_q1',
+            type: 'term',
+            domain: '自旋芯片全重 · 构词拆解',
+            sentenceBefore: 'Unlike charge-based volatile SRAM, ',
+            highlight: 'spintronic',
+            sentenceAfter: ' memory (such as MRAM) exploits electron spin to achieve non-volatile storage with nearly zero standby leakage power.',
+            speakPhrase: 'spintronic memory and non-volatile storage',
+            prompt: '结合前文 charge-based volatile SRAM（基于电荷的易失性静态存储器），spintronic 与 non-volatile 分别指：',
+            options: [
+              { text: '自旋电子学的；非易失性的（断电后数据不丢失）', correct: true },
+              { text: '高速旋转机械的；不可压缩的', correct: false },
+              { text: '超导量子比特的；高挥发性的（断电立刻清零）', correct: false },
+              { text: '光学微腔的；无延迟传输的', correct: false }
+            ],
+            explain: '北航杭州国新院 085400 电子信息博导人数最多的平台就是“自旋芯片与技术全国重点实验室”！记牢词根：spin（电子自旋）+ electronics → spintronics（自旋电子学）；non-volatile = 非易失性（断电保数据，区别于 volatile SRAM）；standby leakage power = 待机漏电功耗。'
+          },
+          {
+            id: 'e7_q2',
+            type: 'term',
+            domain: '存算一体架构 · 突破内存墙',
+            sentenceBefore: 'By co-locating logic and storage inside magnetic tunnel junctions, ',
+            highlight: 'in-memory computing',
+            sentenceAfter: ' mitigates the von Neumann bottleneck caused by frequent data transfer between memory and processors.',
+            speakPhrase: 'in-memory computing and von Neumann bottleneck',
+            prompt: '高亮词 in-memory computing 与句中 magnetic tunnel junctions (MTJ) 指的是：',
+            options: [
+              { text: '存内计算（存算一体）；磁隧道结', correct: true },
+              { text: '内存垃圾回收；电磁屏蔽腔体', correct: false },
+              { text: '云端分布式存储；光纤耦合器', correct: false },
+              { text: '离线参数缓存；微带传输线', correct: false }
+            ],
+            explain: '芯片架构超级高频：von Neumann bottleneck（冯·诺依曼瓶颈，也称 memory wall 内存墙）、in-memory computing（存内计算）、MTJ（magnetic tunnel junction，磁隧道结，MRAM 的核心单元）。'
+          },
+          {
+            id: 'e7_q3',
+            type: 'trans_bug',
+            domain: '日志弱点复测 · chip area / co-design / dissipation',
+            en: 'While shrinking transistor dimensions increases integration density, it also amplifies leakage current and heat dissipation per unit chip area, making hardware-software co-design indispensable.',
+            prompt: '选出精准处理 While、chip area 与 hardware-software co-design 的满分译文：',
+            options: [
+              { text: '尽管缩小晶体管尺寸能够提高集成密度，但它也会加剧单位芯片面积上的漏电流与散热问题，使软硬件协同设计不可或缺。', correct: true },
+              { text: '相比缩小晶体管尺寸提高集成密度，它会减少芯片区域的漏水和热量，使硬件-软件共设计变得多余。', correct: false },
+              { text: '当晶体管尺寸缩小时，集成密度降低，但芯片区域上的漏电流与耗散被彻底消除。', correct: false },
+              { text: '尽管缩小晶体管尺寸会增加芯片面积，但它保证了所有硬件不需要软件协同设计。', correct: false }
+            ],
+            explain: '针对你日志里的三个精准纠偏：① 句首 While 表让步“尽管/虽然”（勿译“相比”）；② chip area 规范译“芯片面积”（勿译“芯片区域”）；③ hardware-software co-design 译“软硬件协同设计”（勿硬译“共设计”）。'
+          },
+          {
+            id: 'e7_q4',
+            type: 'clause_build',
+            domain: '意群拼装翻译 · CMOS 兼容与类脑芯片',
+            en: 'CMOS-compatible nanofabrication enables wafer-scale integration of spintronic devices for energy-efficient neuromorphic computing.',
+            answer: ['与 CMOS 兼容的微纳加工技术', '能够实现自旋器件的', '晶圆级集成，', '用于高能效的', '类脑神经形态计算。'],
+            distractors: ['会破坏硅基芯片的散热结构，', '仅适用于传统离线训练。'],
+            fullZh: '与 CMOS 兼容的微纳加工技术能够实现自旋器件的晶圆级集成，用于高能效的类脑神经形态计算。',
+            explain: '微纳中心核心词汇链：CMOS-compatible（与 CMOS 工艺兼容的）、nanofabrication（微纳加工）、wafer-scale integration（晶圆级集成）、neuromorphic computing（类脑/神经形态计算）。'
+          },
+          {
+            id: 'e7_q5',
+            type: 'term',
+            timed: true,
+            domain: '限时速辨 · 自旋写机制与芯片指标',
+            sentenceBefore: 'Spin-orbit torque (SOT) devices achieve ultrafast magnetization ',
+            highlight: 'switching',
+            sentenceAfter: ' and high write endurance at low energy consumption.',
+            speakPhrase: 'magnetization switching and write endurance',
+            prompt: '在存储芯片文献中，magnetization switching 与 write endurance 分别指：',
+            options: [
+              { text: '磁化翻转（写入比特的物理切换）；写耐久性（可承受的反复擦写寿命）', correct: true },
+              { text: '网络交换机路由；无线通信带宽', correct: false },
+              { text: '电磁波吸收；代码编写速度', correct: false },
+              { text: '电压整流；电池待机时长', correct: false }
+            ],
+            explain: '存储与微纳器件常考指标：switching（翻转/开关切换）、write endurance（写耐久性/擦写寿命）、data retention（数据保持时间）。'
+          },
+          {
+            id: 'e7_q6',
+            type: 'exam_boss',
+            domain: '✍️ 笔试实战 · 自旋存内计算芯片（翻译 + 简答）',
+            passage: 'Conventional von Neumann architectures separate memory from computing units, causing severe energy overhead during frequent data transfer for deep neural networks. Non-volatile spintronic memories, particularly magnetic tunnel junctions (MTJs), offer high integration density, zero standby leakage power, and CMOS compatibility. By performing matrix-vector multiplications directly inside memory arrays, spintronic in-memory computing reduces both latency and chip area overhead, although device variability still requires algorithm-hardware co-design.',
+            translateTarget: 'By performing matrix-vector multiplications directly inside memory arrays, spintronic in-memory computing reduces both latency and chip area overhead, although device variability still requires algorithm-hardware co-design.',
+            translateRef: '通过在存储阵列内部直接执行矩阵向量乘法，自旋存内计算同时降低了时延和芯片面积开销，尽管器件波动性仍需要算法与硬件协同设计。',
+            shortQ: 'Q (English Short Answer): Why do conventional von Neumann architectures suffer from high energy overhead when running deep neural networks?',
+            shortRef: 'Conventional von Neumann architectures suffer from high energy overhead because memory and computing units are physically separated. As a result, frequent data transfer between them consumes substantial energy.',
+            checklist: [
+              '准确译出 matrix-vector multiplications（矩阵向量乘法）、in-memory computing（存内计算）、chip area overhead（芯片面积开销）',
+              '准确译出 although 引导的让步从句及 algorithm-hardware co-design（算法-硬件协同设计）',
+              '英文简答以完整主谓句开头（不直接用 "Because..." 写残句！）',
+              '英文简答点出“存算分离（separate memory from computing units）”与“频繁数据搬运（frequent data transfer）”'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ee8',
+        num: 8,
+        title: '第八关 · 光子、太赫兹、遥感与空天导航',
+        subtitle: '对应绿色光子、国际太赫兹、天目山遥感与联合国空间中心',
+        tag: '平台精训：silicon photonics / terahertz / waveguide / GNSS / remote sensing / propagation',
+        terms: ['photonics', 'terahertz', 'waveguide', 'GNSS', 'remote sensing', 'Kalman filter', 'propagation', 'telemetry'],
+        questions: [
+          {
+            id: 'e8_q1',
+            type: 'term',
+            domain: '绿色光子中心 · 硅光互连',
+            sentenceBefore: 'In bandwidth-hungry data centers, silicon ',
+            highlight: 'optical interconnects',
+            sentenceAfter: ' replace copper wires to overcome resistive loss and heat dissipation limits.',
+            speakPhrase: 'silicon optical interconnects',
+            prompt: '句中 silicon optical interconnects 与 copper wires 的对比指的是：',
+            options: [
+              { text: '硅基光互连（用光波导替代铜线进行高速低损数据传输）', correct: true },
+              { text: '光学显微镜镜头（用于观测铜线表面裂纹）', correct: false },
+              { text: '太阳能电池板阵列（把光能转化为市电）', correct: false },
+              { text: '无线蓝牙中继器（免去有线连接）', correct: false }
+            ],
+            explain: '绿色光子国际研究中心高频主题：silicon photonics（硅基光子学）、optical interconnect（光互连）、waveguide（波导）、wavelength-division multiplexing / WDM（波分复用）。'
+          },
+          {
+            id: 'e8_q2',
+            type: 'term',
+            domain: '国际太赫兹中心 · 频段特性',
+            sentenceBefore: 'Operating between microwave and infrared bands, ',
+            highlight: 'terahertz (THz)',
+            sentenceAfter: ' waves offer ultra-wide bandwidth for 6G communication and non-destructive spectroscopy, but suffer from severe atmospheric propagation attenuation.',
+            speakPhrase: 'terahertz waves and propagation attenuation',
+            prompt: '句中 non-destructive spectroscopy 与 propagation attenuation 分别指：',
+            options: [
+              { text: '无损光谱分析；传播衰减（电磁波在大气中传播时的能量衰减）', correct: true },
+              { text: '破坏性化学检测；传输带宽扩容', correct: false },
+              { text: '语音频谱压缩；硬件电路老化', correct: false },
+              { text: '核磁共振成像；模型梯度消失', correct: false }
+            ],
+            explain: '国际太赫兹科创中心核心词群：terahertz（太赫兹）、non-destructive inspection/spectroscopy（无损检测/光谱分析）、propagation attenuation（传播衰减，区别于 transmission latency 传输时延）。'
+          },
+          {
+            id: 'e8_q3',
+            type: 'trans_bug',
+            domain: '空天导航与遥感 · 排雷（含 corrupted by noise 复测）',
+            en: 'In dense urban canyons, GNSS signals are easily corrupted by multipath interference and building blockage, which degrades positioning accuracy unless fused with inertial measurements.',
+            prompt: '选出准确译出 GNSS、corrupted by 与 inertial measurements 的译文：',
+            options: [
+              { text: '在密集的城市峡谷环境中，全球导航卫星系统信号容易受到多径干扰和建筑物遮挡的破坏，若不与惯性测量值融合，定位精度将会下降。', correct: true },
+              { text: '在城市环境中，卫星信号会被多路径推理截断，从而彻底消除惯性传感器的定位误差。', correct: false },
+              { text: '在农村峡谷中，导航信号容易被噪声压缩损失，除非采用集中式云端训练才能保持速度。', correct: false },
+              { text: '全球导航系统在密集楼宇中不受干扰，仅靠单一惯性测量即可实现永久无漂移定位。', correct: false }
+            ],
+            explain: '对应联合国空间中心（GNSS）与天目山遥感/导航方向！顺带纠偏你日志里的旧坑：corrupted by = 受……干扰/破坏（不要译成“被截断”！“截断”是 truncated）；multipath interference = 多径干扰；inertial measurements = 惯性测量（IMU）。'
+          },
+          {
+            id: 'e8_q4',
+            type: 'clause_build',
+            domain: '意群拼装翻译 · 高光谱遥感与目标检测',
+            en: 'By combining spatial context with hyperspectral signatures, deep models can distinguish small targets even under low-resolution satellite imagery.',
+            answer: ['通过将空间上下文', '与高光谱特征相结合，', '深度模型即使在', '低分辨率卫星影像下', '也能区分微小目标。'],
+            distractors: ['通过丢弃全部光谱信息，', '仅在高空晴朗天气下有效。'],
+            fullZh: '通过将空间上下文与高光谱特征相结合，深度模型即使在低分辨率卫星影像下也能区分微小目标。',
+            explain: '天目山实验室（遥感图像理解）核心词：spatial context（空间上下文）、hyperspectral signatures（高光谱特征）、satellite imagery（卫星影像）、resolution（分辨率）。'
+          },
+          {
+            id: 'e8_q5',
+            type: 'term',
+            timed: true,
+            domain: '限时速辨 · 状态估计与滤波',
+            sentenceBefore: 'An extended ',
+            highlight: 'Kalman filter',
+            sentenceAfter: ' fuses noisy GPS positions with high-rate IMU telemetry to suppress inertial drift during autonomous flight.',
+            speakPhrase: 'extended Kalman filter and inertial drift',
+            prompt: '句中 Kalman filter、telemetry 与 inertial drift 分别指：',
+            options: [
+              { text: '卡尔曼滤波器；遥测数据；惯性漂移（误差随时间累积）', correct: true },
+              { text: '高通滤波器；光学相机像素；电磁波衍射', correct: false },
+              { text: '加密协议；远程固件升级；电池电压骤降', correct: false },
+              { text: '强化学习策略；基线模型；网络拥塞控制', correct: false }
+            ],
+            explain: '跨控制、导航与信号处理的万能高频词：Kalman filter（卡尔曼滤波器）、IMU（惯性测量单元）、telemetry（遥测）、drift（漂移，惯性传感器随时间累积的偏移误差）。'
+          },
+          {
+            id: 'e8_q6',
+            type: 'exam_boss',
+            domain: '✍️ 笔试实战 · 硅基光子学与光互连（翻译 + 简答）',
+            passage: 'As data rates in artificial intelligence clusters continue to climb, conventional copper interconnects face fundamental limits in bandwidth density, signal attenuation, and resistive heating. Silicon photonics addresses this bottleneck by integrating compact optical waveguides, modulators, and photodetectors on a single silicon chip using standard CMOS fabrication. While optical interconnects dramatically reduce propagation loss and energy per bit over long distances, thermal sensitivity and alignment tolerance remain key engineering challenges.',
+            translateTarget: 'While optical interconnects dramatically reduce propagation loss and energy per bit over long distances, thermal sensitivity and alignment tolerance remain key engineering challenges.',
+            translateRef: '尽管光互连大幅降低了长距离下的传播损耗和每比特能耗，但热敏感性和对准容差仍然是关键的工程挑战。',
+            shortQ: 'Q (English Short Answer): What advantages does silicon photonics offer over conventional copper interconnects in AI clusters?',
+            shortRef: 'Silicon photonics overcomes the bandwidth, attenuation, and resistive heating limits of copper interconnects. It enables high-speed optical links with lower propagation loss and lower energy per bit on standard CMOS chips.',
+            checklist: [
+              '句首 While 准确译为让步“尽管/虽然”，且准确译出 optical interconnects（光互连）',
+              '准确译出 propagation loss（传播损耗）、thermal sensitivity（热敏感性）、alignment tolerance（对准容差）',
+              '英文简答点出至少两个优势（如更高带宽/更低衰减损耗/更低每比特能耗/避免铜线电阻发热）',
+              '英文简答无逗号拼接（两个完整句之间用句号/分号/连接词，不用单个逗号硬连）'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ee9',
+        num: 9,
+        title: '第九关 · 数字孪生、机器人、PHM 与交叉传感',
+        subtitle: '对应国际仿真、复杂科学、人形机器人、智慧民航、健康管理、医工与碳中和',
+        tag: '平台精训：digital twin / PHM / RUL / locomotion / emergent / tomography / smart grid',
+        terms: ['digital twin', 'PHM', 'fault diagnosis', 'RUL', 'humanoid', 'emergent', 'tomography', 'smart grid'],
+        questions: [
+          {
+            id: 'e9_q1',
+            type: 'term',
+            domain: '国际仿真科创中心 · 核心架构',
+            sentenceBefore: 'A high-fidelity ',
+            highlight: 'digital twin',
+            sentenceAfter: ' continuously synchronizes with a physical asset via real-time sensor streams to simulate future states and optimize control.',
+            speakPhrase: 'high-fidelity digital twin',
+            prompt: '在工业互联网、智慧民航与仿真文献中，high-fidelity digital twin 指：',
+            options: [
+              { text: '高保真数字孪生（与物理实体实时同步映射的虚拟模型）', correct: true },
+              { text: '双核冗余处理器（两块完全相同的物理芯片）', correct: false },
+              { text: '双频无线路由器（同时支持 2.4G 与 5G 频段）', correct: false },
+              { text: '对称加密密钥对（公钥与私钥）', correct: false }
+            ],
+            explain: '国际仿真技术科创中心（建模仿真/云制造/工业互联网）头号高频词：digital twin（数字孪生）、high-fidelity（高保真的）、modeling and simulation / M&S（建模与仿真）。'
+          },
+          {
+            id: 'e9_q2',
+            type: 'term',
+            domain: '智能测试与健康管理 / 智慧民航 · PHM',
+            sentenceBefore: 'In aero-engine ',
+            highlight: 'prognostics and health management (PHM)',
+            sentenceAfter: ', accurately predicting the remaining useful life (RUL) enables predictive maintenance before catastrophic failures occur.',
+            speakPhrase: 'prognostics and health management and remaining useful life',
+            prompt: '句中 PHM、RUL 与 predictive maintenance 分别对应：',
+            options: [
+              { text: '故障预测与健康管理；剩余使用寿命；预测性维护', correct: true },
+              { text: '光子硬件制造；辐射上限；事后抢修', correct: false },
+              { text: '无线协议管理；链路利用率；定期强制报废', correct: false },
+              { text: '心理健康评估；响应延迟；离线校准', correct: false }
+            ],
+            explain: '北航传统王牌 + 杭州国新院智慧民航/健康管理平台核心词群：PHM（Prognostics and Health Management）、fault diagnosis（故障诊断）、RUL（Remaining Useful Life，剩余使用寿命）、predictive maintenance（预测性维护）。'
+          },
+          {
+            id: 'e9_q3',
+            type: 'trans_bug',
+            domain: '人形机器人与复杂系统 · 长句排雷',
+            en: 'Achieving stable bipedal locomotion and dexterous manipulation in unstructured environments requires fusing visual perception, tactile feedback, and whole-body dynamic control.',
+            prompt: '选出术语准确、中文流畅的译文：',
+            options: [
+              { text: '在非结构化环境中实现稳定的双足运动与灵巧操作，需要融合视觉感知、触觉反馈和全身动力学控制。', correct: true },
+              { text: '在结构化实验室里实现双足跳跃，只需要视觉摄像头而不需要触觉反馈和动力学控制。', correct: false },
+              { text: '在无序环境中实现双向通信与数据操纵，需要分离视觉与触觉传感器。', correct: false },
+              { text: '为了消除双足步态的稳定状态，机器人必须依靠单一离线轨迹规划。', correct: false }
+            ],
+            explain: '智能系统与人形机器人中心高频词：bipedal locomotion（双足运动/步态）、dexterous manipulation（灵巧操作）、unstructured environments（非结构化环境）、tactile feedback（触觉反馈）。'
+          },
+          {
+            id: 'e9_q4',
+            type: 'clause_build',
+            domain: '意群拼装翻译 · 复杂科学 + 智能电网与传感',
+            en: 'In complex power grids with intermittent renewable generation, local voltage disturbances may trigger emergent cascading outages across coupled substations.',
+            answer: ['在含间歇性可再生能源发电的', '复杂电网中，', '局部电压扰动可能会', '在耦合变电站之间', '引发涌现式级联停电。'],
+            distractors: ['在完全孤立的离线电路中，', '自动消除所有稳态误差。'],
+            fullZh: '在含间歇性可再生能源发电的复杂电网中，局部电压扰动可能会在耦合变电站之间引发涌现式级联停电。',
+            explain: '一次打通复杂科学国际研究中心（complex networks / emergent / coupled）与碳中和研究中心（smart grid / intermittent renewable generation / outage）两类核心表达！'
+          },
+          {
+            id: 'e9_q5',
+            type: 'term',
+            timed: true,
+            domain: '限时速辨 · 医工交叉与工业层析成像',
+            sentenceBefore: 'Electrical ',
+            highlight: 'tomography',
+            sentenceAfter: ' and wearable ECG/EEG sensors enable non-invasive monitoring, but reconstructing high-resolution internal states from boundary measurements is an ill-posed inverse problem.',
+            speakPhrase: 'electrical tomography and non-invasive monitoring',
+            prompt: '句中 tomography 与 non-invasive monitoring 的准确含义是：',
+            options: [
+              { text: '层析成像（断层扫描成像）；无创/非侵入式监测', correct: true },
+              { text: '拓扑路由协议；高侵入式手术植入', correct: false },
+              { text: '电磁波调制；高速无线充电', correct: false },
+              { text: '热力学仿生；离线数据标注', correct: false }
+            ],
+            explain: '碳中和传感测试（徐立军/闫勇团队方向）与医工交叉（宫赫团队方向）核心术语：tomography（层析成像/断层成像）、non-invasive（无创/非侵入式的）、ECG/EEG（心电/脑电信号）、reconstruction（图像重建）。'
+          },
+          {
+            id: 'e9_q6',
+            type: 'exam_boss',
+            domain: '✍️ 笔试实战 · 数字孪生与航空装备 PHM（翻译 + 简答）',
+            passage: 'Digital twin frameworks integrate physics-based models with real-time telemetry to mirror the degradation process of critical aerospace components. By combining sensor measurements with machine learning, these systems support early fault diagnosis and remaining useful life (RUL) estimation under varying operating conditions. However, building a trustworthy digital twin is challenging because sparse fault samples and sensor noise can bias predictions, requiring rigorous uncertainty quantification before safety-critical deployment.',
+            translateTarget: 'However, building a trustworthy digital twin is challenging because sparse fault samples and sensor noise can bias predictions, requiring rigorous uncertainty quantification before safety-critical deployment.',
+            translateRef: '然而，构建可信的数字孪生面临挑战，因为稀疏的故障样本和传感器噪声会使预测产生偏差，因此在安全关键型部署之前需要进行严谨的不确定性量化。',
+            shortQ: 'Q (English Short Answer): How do digital twin frameworks support fault diagnosis and RUL estimation for aerospace components?',
+            shortRef: 'Digital twin frameworks support fault diagnosis and RUL estimation by integrating physics-based models with real-time telemetry and combining sensor measurements with machine learning under varying operating conditions.',
+            checklist: [
+              '准确译出 digital twin（数字孪生）、sparse fault samples（稀疏故障样本）、bias predictions（使预测产生偏差）',
+              '准确译出 rigorous uncertainty quantification（严谨的不确定性量化）与 safety-critical deployment（安全关键型部署）',
+              '英文简答使用了 by + V-ing 结构完整回答“How”问题，主谓完整',
+              '英文简答无拼写错误或逗号拼接，准确抽取了物理模型 + 实时遥测 + 机器学习融合要点'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ee10',
+        num: 10,
+        title: '第十关 · 👑 日志弱点狙击 & 多平台全真模考',
+        subtitle: '专为你的复盘日志定制：高频错点扫雷 + AI多模态/空天地综合卷',
+        tag: '精准纠偏：inference vs interference / packet loss / federated / heterogeneous / 简答句法',
+        terms: ['inference vs interference', 'packet loss', 'transient', 'federated learning', 'heterogeneous', 'foundation model', 'cybersecurity'],
+        questions: [
+          {
+            id: 'e10_q1',
+            type: 'term',
+            timed: true,
+            domain: '🩹 错题复活专训 · inference vs interference 终极辨析',
+            sentenceBefore: 'During on-device ',
+            highlight: 'inference',
+            sentenceAfter: ', electromagnetic interference from neighboring wireless transceivers can corrupt analog sensor readings before ADC conversion.',
+            speakPhrase: 'on-device inference and electromagnetic interference',
+            prompt: '本句同时出现了 inference 与 interference！请选出完全正确的一一对应：',
+            options: [
+              { text: 'inference = 端侧推理（模型前向计算）；electromagnetic interference = 电磁干扰', correct: true },
+              { text: 'inference = 电磁干扰；electromagnetic interference = 神经网络推理', correct: false },
+              { text: 'inference = 信号编码；electromagnetic interference = 模数转换', correct: false },
+              { text: 'inference = 参数微调；electromagnetic interference = 散热损耗', correct: false }
+            ],
+            explain: '彻底终结 e4_q5 误选！看中间多出来的 ter：in-ter-ference（有 ter → 互相打断/串扰 = 干扰）；in-ference（无 ter → infer 推断 = 推理）。以后在考卷上看到它俩同框，一眼秒杀！'
+          },
+          {
+            id: 'e10_q2',
+            type: 'trans_bug',
+            domain: '🩹 日志译文纠偏 · 一次性扫清 5 大直译失分点',
+            en: 'While federated learning coordinates heterogeneous devices across noisy wireless channels, severe packet losses can degrade transient performance and corrupt uploaded gradients.',
+            prompt: '下面哪一个译文彻底修正了你上次日志中出现过的全部 5 处直译隐患？',
+            options: [
+              { text: '尽管联邦学习可在有噪无线信道上协调异构设备，但严重的丢包可能会降低暂态性能并使上传的梯度失真受损。', correct: true },
+              { text: '相比联合学习在无线频道上协调异质的设备，压缩损失会降低瞬时表现并把上传梯度截断。', correct: false },
+              { text: '当联邦学习消除无线信道噪声时，数据包压缩可以提升稳态性能并保护梯度。', correct: false },
+              { text: '尽管分布式学习在无噪声通道上运行，但同构设备的算力差异会消除丢包影响。', correct: false }
+            ],
+            explain: '五连精准纠偏对照：① While（句首）→ 尽管（非“相比”）；② federated learning → 联邦学习（非“联合学习”）；③ heterogeneous devices → 异构设备；④ wireless channels → 无线信道（非“频道”）；⑤ packet losses / transient / corrupt → 丢包 / 暂态性能 / 破坏失真（非“压缩损失/瞬时表现/截断”）。'
+          },
+          {
+            id: 'e10_q3',
+            type: 'trans_bug',
+            domain: '🩹 英文简答排雷 · 拒绝 Because 残句 & 逗号拼接',
+            en: 'Question: What are two benefits of edge intelligence, and why is it challenging on embedded hardware?',
+            prompt: '考场写英文简答时，哪一项完全没有语法硬伤（无残句、无逗号拼接、主谓一致）？',
+            options: [
+              { text: 'Edge intelligence reduces transmission latency and protects user privacy. However, it is challenging because embedded hardware faces strict constraints on battery life and chip area.', correct: true },
+              { text: 'One benefit is that it reduces latency, another benefit is that it protects privacy. Because embedded hardware has limited battery life and chip area.', correct: false },
+              { text: 'Reduce transmission latency and protect privacy, so need lightweight models to solve embedded hardware constraints.', correct: false },
+              { text: 'Because edge intelligence run locally, it have no communication overhead, another benefit is zero power consumption.', correct: false }
+            ],
+            explain: '对照你上次日志中的两处英文简答微瑕：① 不要写 "Because..." 单独成句（缺主句）；② 不要写 "One benefit is..., another benefit is..."（两个独立主句之间不能只放逗号！应改为句号、分号，或用 ", and another..." / 合并成 "A reduces X and protects Y."）。'
+          },
+          {
+            id: 'e10_q4',
+            type: 'clause_build',
+            domain: '意群拼装翻译 · 人工智能科创中心 · 多模态大模型部署',
+            en: 'Although multimodal foundation models exhibit strong generalization across vision and language tasks, their massive memory footprint hinders real-time deployment on edge platforms.',
+            answer: ['尽管多模态基础模型', '在视觉与语言任务中', '展现出强大的泛化能力，', '但其庞大的内存占用', '阻碍了在边缘平台上的实时部署。'],
+            distractors: ['尽管单模态小模型', '彻底消除了推理时延。'],
+            fullZh: '尽管多模态基础模型在视觉与语言任务中展现出强大的泛化能力，但其庞大的内存占用阻碍了在边缘平台上的实时部署。',
+            explain: '人工智能科创中心 & 数据科学中心高频句：multimodal foundation models（多模态基础模型/大模型）、generalization（泛化能力）、memory footprint（内存占用）、real-time deployment（实时部署）。'
+          },
+          {
+            id: 'e10_q5',
+            type: 'exam_boss',
+            domain: '👑 全真模拟卷 C · 人工智能多模态融合与信息安全（宽口径电子信息）',
+            passage: 'Multimodal foundation models increasingly unify visual, acoustic, and textual representations to support complex perception and decision-making tasks. However, deploying such models in open electronic information systems exposes them to adversarial perturbations and data leakage risks. While lightweight quantization and pruning alleviate computational overhead on heterogeneous edge devices, ensuring both model interpretability and cybersecurity resilience without sacrificing accuracy remains an open challenge.',
+            translateTarget: 'While lightweight quantization and pruning alleviate computational overhead on heterogeneous edge devices, ensuring both model interpretability and cybersecurity resilience without sacrificing accuracy remains an open challenge.',
+            translateRef: '尽管轻量化量化与剪枝缓解了异构边缘设备上的计算开销，但在不牺牲精度的前提下同时确保模型可解释性与网络安全韧性仍然是一个开放性挑战。',
+            shortQ: 'Q (English Short Answer): What two security or privacy risks do multimodal foundation models face in open systems, and how do quantization and pruning help?',
+            shortRef: 'In open systems, multimodal foundation models face adversarial perturbations and data leakage risks. Quantization and pruning help by alleviating computational overhead on heterogeneous edge devices.',
+            checklist: [
+              '句首 While 准确译成让步“尽管”，且准确译出 heterogeneous edge devices（异构边缘设备）和 computational overhead（计算开销）',
+              '准确译出 interpretability（可解释性）、cybersecurity resilience（网络安全韧性）、without sacrificing accuracy（不牺牲精度）',
+              '英文简答同时回答两问（两个风险 + 量化与剪枝的作用）',
+              '英文简答无 Because 残句、无逗号拼接，主谓完整'
+            ]
+          },
+          {
+            id: 'e10_q6',
+            type: 'exam_boss',
+            domain: '👑 全真模拟卷 D · 工业智能电网、通信与控制协同（通用电英大综合）',
+            passage: 'Modern smart grids integrate distributed renewable energy sources, battery management systems (BMS), and bidirectional wireless communication links. Because power generation fluctuates intermittently, real-time state estimation and closed-loop load scheduling are essential to prevent frequency instability. Nevertheless, communication delays, packet losses, and cyber-physical attacks on telemetry channels can corrupt control commands and trigger cascading outages, underscoring the need for resilient distributed coordination.',
+            translateTarget: 'Nevertheless, communication delays, packet losses, and cyber-physical attacks on telemetry channels can corrupt control commands and trigger cascading outages, underscoring the need for resilient distributed coordination.',
+            translateRef: '然而，通信时延、丢包以及针对遥测信道的信息物理攻击可能会破坏控制指令并引发级联停电，这凸显了构建高韧性分布式协同机制的必要性。',
+            shortQ: 'Q (English Short Answer): Why are real-time state estimation and closed-loop load scheduling essential in modern smart grids?',
+            shortRef: 'Real-time state estimation and closed-loop load scheduling are essential because distributed renewable power generation fluctuates intermittently. They help maintain grid balance and prevent frequency instability.',
+            checklist: [
+              '准确译出 packet losses（丢包）、telemetry channels（遥测信道）、cyber-physical attacks（信息物理攻击）',
+              '准确译出 corrupt control commands（破坏控制指令，非“截断”）、cascading outages（级联停电）、resilient（高韧性的）',
+              '英文简答准确点出可再生能源发电间歇波动（fluctuates intermittently）及防止频率失稳（prevent frequency instability）',
+              '英文简答主谓完整、衔接自然，无残句或逗号拼接'
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4B. BUAA H3I 085400 PLATFORM LEARNING MAP (Based on 2027 PhD Advisor List)
+    // =========================================================================
+    const PLATFORM_GUIDE = [
+      {
+        id: 'p1',
+        name: '自旋芯片全国重点实验室 / 微纳中心',
+        weight: '高权重 · 博导人数最多（8+ 位）',
+        topics: '自旋电子学 (spintronics)、MRAM/MTJ 非易失存储、存内计算 (in-memory computing)、CMOS 兼容微纳加工、类脑计算与低功耗芯片设计',
+        action: { type: 'level', id: 'ee7', label: '去练 第7关 →' }
+      },
+      {
+        id: 'p2',
+        name: '人工智能科创中心 / 数据科学与智能计算中心',
+        weight: '高权重 · 8+ 位博导',
+        topics: '多模态基础模型、计算机视觉与目标检测、联邦学习、分布式与群体智能优化、模型轻量化量化与可解释性',
+        action: { type: 'level', id: 'ee4', label: '去练 第4/10关 →' }
+      },
+      {
+        id: 'p3',
+        name: '天目山实验室 / 智慧民航 / 人形机器人 / 健康管理',
+        weight: '航空航天特色 · 7+ 位博导',
+        topics: '无人机集群与飞控 (UAV/quadrotor)、遥感影像理解、人形机器人运动与灵巧操作、故障预测与健康管理 (PHM/RUL)',
+        action: { type: 'level', id: 'ee9', label: '去练 第9关 →' }
+      },
+      {
+        id: 'p4',
+        name: '绿色光子 / 国际太赫兹 / 联合国空间科技中心',
+        weight: '光电与空天特色 · 4+ 位博导',
+        topics: '硅基光子学与光互连 (silicon photonics/waveguide)、太赫兹通信与无损光谱、GNSS 卫星导航抗干扰与遥测',
+        action: { type: 'level', id: 'ee8', label: '去练 第8关 →' }
+      },
+      {
+        id: 'p5',
+        name: '复杂科学 / 国际仿真 / 数学交叉中心',
+        weight: '高度贴合你的数学与博弈背景 · 5+ 位博导',
+        topics: '复杂网络与涌现行为 (emergent)、数字孪生 (digital twin)、建模仿真、多智能体收益耦合与动态均衡',
+        action: { type: 'lit', id: 'lit_dt_phm', label: '去练文献工坊 →' }
+      },
+      {
+        id: 'p6',
+        name: '碳中和 / 医工交叉 + 电子信息宽口径兜底',
+        weight: '跨学科 + 应对非统一命题随机出题',
+        topics: '智能电网/微电网与层析成像传感、无创生理信号 (ECG/EEG)、5G/6G 通信 (MIMO/OFDM)、网络化控制与信息安全',
+        action: { type: 'level', id: 'ee10', label: '去练 第10关 →' }
       }
     ];
 
@@ -2184,15 +3100,443 @@
           { en: 'stationary distribution', zh: '稳态分布', tip: 'long-run stationary distribution' },
           { en: 'sensitivity analysis', zh: '敏感性分析', tip: 'test parameter robustness' }
         ]
+      },
+      {
+        id: 'gG',
+        title: 'G · 自旋芯片、存算与微纳 (24)',
+        desc: '对应北航国新院博导人数最多的自旋芯片全国重点实验室 / 微纳中心',
+        items: [
+          { en: 'spintronics', zh: '自旋电子学', tip: 'spin（电子自旋）+ electronics，低功耗核心方向' },
+          { en: 'MRAM', zh: '磁阻随机存取存储器', tip: 'Magnetoresistive RAM，非易失高速存储' },
+          { en: 'non-volatile memory', zh: '非易失性存储器', tip: '断电数据不丢失；区别于 volatile SRAM' },
+          { en: 'magnetic tunnel junction (MTJ)', zh: '磁隧道结', tip: '自旋芯片最核心的纳米存储单元' },
+          { en: 'spin-orbit torque (SOT)', zh: '自旋轨道矩', tip: '新一代超快自旋写入机制' },
+          { en: 'in-memory computing', zh: '存内计算 / 存算一体', tip: '在存储阵列内部直接计算，缓解数据搬运开销' },
+          { en: 'von Neumann bottleneck', zh: '冯·诺依曼瓶颈', tip: '存算分离导致的访存墙（memory wall）' },
+          { en: 'CMOS-compatible', zh: '与 CMOS 工艺兼容的', tip: '可与主流硅基集成电路单片集成' },
+          { en: 'nanofabrication', zh: '微纳加工 / 纳米制造', tip: 'nano + fabrication（工艺制造）' },
+          { en: 'lithography', zh: '光刻（工艺）', tip: 'EUV lithography，芯片制造核心步骤' },
+          { en: 'wafer', zh: '晶圆', tip: 'wafer-scale integration（晶圆级集成）' },
+          { en: 'neuromorphic computing', zh: '神经形态计算 / 类脑计算', tip: '模仿生物神经元突触的低功耗计算' },
+          { en: 'standby leakage power', zh: '待机漏电功耗', tip: '非易失自旋芯片可实现近零待机漏电' },
+          { en: 'magnetization switching', zh: '磁化翻转', tip: '通过改变磁化方向写入 0/1 比特' },
+          { en: 'write endurance', zh: '写耐久性（擦写寿命）', tip: '衡量非易失存储可反复写入次数的核心指标' },
+          { en: 'data retention', zh: '数据保持时间 / 留存能力', tip: '断电后存储信息能保持的时长' },
+          { en: 'integration density', zh: '集成密度', tip: '单位面积内可集成的器件数量' },
+          { en: 'chip area', zh: '芯片面积', tip: '⚠️ 日志纠偏：勿直译“芯片区域”！' },
+          { en: 'FPGA / ASIC', zh: '现场可编程门阵列 / 专用集成电路', tip: '可编程性与极致能效之间的经典硬件权衡' },
+          { en: 'matrix-vector multiplication', zh: '矩阵向量乘法', tip: '神经网络推理核心运算，适合存内并行加速' },
+          { en: 'device variability', zh: '器件波动性 / 工艺偏差', tip: '纳米尺度下器件参数不一致带来的可靠性挑战' },
+          { en: 'static / dynamic power', zh: '静态功耗 / 动态功耗', tip: '漏电流对应静态功耗，翻转充放电对应动态功耗' },
+          { en: 'ferromagnetic layer', zh: '铁磁层', tip: '构成磁隧道结的基本磁性薄膜层' },
+          { en: 'resistive heating', zh: '电阻发热（焦耳热）', tip: '铜互连在高带宽下的关键物理瓶颈' }
+        ]
+      },
+      {
+        id: 'gH',
+        title: 'H · 光子、太赫兹与空天导航 (24)',
+        desc: '对应绿色光子中心、国际太赫兹中心、天目山遥感与联合国空间科技中心',
+        items: [
+          { en: 'silicon photonics', zh: '硅基光子学', tip: '用硅基 CMOS 工艺制造光电子器件' },
+          { en: 'optical interconnect', zh: '光互连', tip: '用光信号替代铜线互连，降低损耗与发热' },
+          { en: 'waveguide', zh: '波导', tip: '引导光波或高频电磁波定向传输的微型通道' },
+          { en: 'photodetector', zh: '光电探测器', tip: '将光信号转化为电信号的接收器件' },
+          { en: 'wavelength-division multiplexing', zh: '波分复用 (WDM)', tip: '单根光纤同时传输多波长光信号以扩容' },
+          { en: 'terahertz (THz)', zh: '太赫兹（频段）', tip: '0.1–10 THz，用于 6G 超宽带通信与无损成像' },
+          { en: 'spectroscopy', zh: '光谱学 / 光谱分析', tip: 'terahertz time-domain spectroscopy' },
+          { en: 'non-destructive inspection', zh: '无损检测', tip: '不破坏被测物体的透视成像与缺陷检测' },
+          { en: 'metasurface', zh: '超表面', tip: '人工微纳结构平面，灵活调控电磁波相位幅值' },
+          { en: 'propagation attenuation', zh: '传播衰减', tip: '区别于 transmission（发送），指电磁波沿路径衰减' },
+          { en: 'dispersion', zh: '色散', tip: '不同频率光波传播速度不同导致脉冲展宽' },
+          { en: 'GNSS', zh: '全球导航卫星系统', tip: '如北斗/GPS；Global Navigation Satellite System' },
+          { en: 'GPS-denied environment', zh: 'GPS 拒止 / 无卫星信号环境', tip: '室内/隧道/干扰场景，北航无人机极高频' },
+          { en: 'inertial navigation (IMU)', zh: '惯性导航 / 惯性测量单元', tip: '陀螺仪+加速度计，短时精准但存在漂移' },
+          { en: 'inertial drift', zh: '惯性漂移', tip: '随时间累积的位姿估计误差' },
+          { en: 'Kalman filter', zh: '卡尔曼滤波器', tip: '融合多传感器噪声观测的最优状态估计算法' },
+          { en: 'multipath interference', zh: '多径干扰', tip: '信号经建筑反射沿多条路径到达引起的干扰' },
+          { en: 'jamming / spoofing', zh: '压制干扰 / 欺骗攻击', tip: '导航与无线通信安全高频双词' },
+          { en: 'remote sensing', zh: '遥感', tip: 'satellite / hyperspectral remote sensing' },
+          { en: 'hyperspectral imagery', zh: '高光谱影像', tip: '同时包含空间信息与精细光谱特征的遥感图' },
+          { en: 'telemetry', zh: '遥测（数据）', tip: '远程采集并回传飞行器/卫星状态数据' },
+          { en: 'satellite constellation', zh: '卫星星座', tip: '多颗协同运行的低轨/导航卫星群' },
+          { en: 'signal acquisition and tracking', zh: '信号捕获与跟踪', tip: '导航接收机锁定卫星信号的两大基本步骤' },
+          { en: 'MIMO / OFDM', zh: '多输入多输出 / 正交频分复用', tip: '5G/6G 无线通信最基础的两大物理层技术' }
+        ]
+      },
+      {
+        id: 'gI',
+        title: 'I · 仿真、机器人、PHM 与交叉 (24)',
+        desc: '对应国际仿真、复杂科学、人形机器人、智慧民航、健康管理、碳中和与医工交叉',
+        items: [
+          { en: 'digital twin', zh: '数字孪生', tip: '物理实体的实时虚拟镜像，用于仿真与预测' },
+          { en: 'high-fidelity', zh: '高保真的', tip: 'high-fidelity modeling and simulation' },
+          { en: 'PHM', zh: '故障预测与健康管理', tip: 'Prognostics and Health Management，航空高频' },
+          { en: 'fault diagnosis', zh: '故障诊断', tip: 'fault detection, isolation, and diagnosis' },
+          { en: 'remaining useful life (RUL)', zh: '剩余使用寿命', tip: '预测装备距离失效还剩多久的核心指标' },
+          { en: 'predictive maintenance', zh: '预测性维护', tip: '在严重故障发生前基于预测主动检修' },
+          { en: 'avionics', zh: '航空电子系统 / 航电', tip: 'aircraft avionics and air traffic management' },
+          { en: 'humanoid robot', zh: '人形机器人', tip: 'bipedal locomotion（双足运动）+ manipulation（操作）' },
+          { en: 'locomotion / manipulation', zh: '移动步态 / 灵巧操作', tip: '机器人两大核心运动控制任务' },
+          { en: 'tactile feedback', zh: '触觉反馈', tip: '灵巧手抓取不可或缺的力/触觉传感反馈' },
+          { en: 'unstructured environment', zh: '非结构化环境', tip: '未知、动态变化的真实物理场景' },
+          { en: 'emergent behavior', zh: '涌现行为', tip: '复杂系统局部交互产生的宏观整体特性' },
+          { en: 'phase transition', zh: '相变', tip: '复杂网络/统计物理中状态突变临界现象' },
+          { en: 'smart grid / microgrid', zh: '智能电网 / 微电网', tip: '双向通信+分布式新能源协同控制电网' },
+          { en: 'intermittent renewable', zh: '间歇性可再生能源', tip: '风电/光伏发电波动带来电网调频挑战' },
+          { en: 'battery management system (BMS)', zh: '电池管理系统', tip: '监测充放电状态、防热失控的核心电控单元' },
+          { en: 'tomography', zh: '层析成像 / 断层扫描', tip: '从边界传感信号重建内部截面分布' },
+          { en: 'non-invasive monitoring', zh: '无创 / 非侵入式监测', tip: '医工交叉与工业无损检测高频词' },
+          { en: 'biomedical signal (ECG/EEG)', zh: '生物医学信号（心电/脑电）', tip: '噪声大、微弱、需滤波与特征提取' },
+          { en: 'foundation model', zh: '基础模型 / 大模型', tip: 'multimodal foundation model（多模态基础模型）' },
+          { en: 'interpretability', zh: '可解释性', tip: '医疗与航空等安全关键 AI 必考词' },
+          { en: 'adversarial perturbation', zh: '对抗扰动', tip: '微小恶意扰动即可误导深度学习模型' },
+          { en: 'differential privacy', zh: '差分隐私', tip: '加噪保护个体数据隐私的严格数学机制' },
+          { en: 'cybersecurity resilience', zh: '网络安全韧性', tip: '遭攻击后仍能维持核心功能并快速恢复的能力' }
+        ]
+      },
+      {
+        id: 'gJ',
+        title: 'J · 🩹 你的日志纠偏与点查专包 (22)',
+        desc: '汇总你 2026-12-29 日志中的 17 个点查生词 + 真实错题与直译失分项，考前务必全斩！',
+        items: [
+          { en: 'inference vs interference', zh: '推理 vs 干扰', tip: '🩹 错题 e4_q5：多 ter 是干扰(interference)，无 ter 是推理(inference)' },
+          { en: 'packet loss', zh: '丢包（数据包丢失）', tip: '🩹 错题 e3_q6：勿译“压缩损失”！packet = 数据包' },
+          { en: 'transient performance', zh: '暂态性能 / 瞬态性能', tip: '🩹 错题 e3_q6：控制规范术语，勿译“瞬时表现”' },
+          { en: 'While (句首)', zh: '尽管 / 虽然（表让步）', tip: '🩹 错题 e3_q6：放句首引出对比转折时译“尽管”，勿译“相比/当…时”' },
+          { en: 'chip area', zh: '芯片面积', tip: '🩹 e5_q6 纠偏：规范译“芯片面积”，勿直译“芯片区域”' },
+          { en: 'hardware-software co-design', zh: '软硬件协同设计', tip: '🩹 e5_q6 纠偏：规范译“软硬件协同设计”，勿硬译“共设计”' },
+          { en: 'federated learning', zh: '联邦学习', tip: '🩹 e6_q3 纠偏：规范译“联邦学习”，勿译“联合学习”' },
+          { en: 'heterogeneous devices', zh: '异构设备', tip: '🩹 e6_q3 纠偏：工科规范译“异构设备”（算力规格不同）' },
+          { en: 'wireless channel', zh: '无线信道', tip: '🩹 e6_q3 纠偏：通信中译“信道”，勿译“无线频道”' },
+          { en: 'corrupted by noise', zh: '受噪声干扰 / 破坏失真', tip: '🩹 e6_q4 纠偏：corrupt = 破坏/使失真，勿译“被截断”(truncated)' },
+          { en: 'rigorously', zh: '严谨地 / 严格地', tip: '🩹 e6_q4 纠偏：evaluate rigorously = 严谨地评估（非泛泛“准确”）' },
+          { en: 'eliminate', zh: '消除 / 去除', tip: '📖 日志点查词：eliminate steady-state error（消除稳态误差）' },
+          { en: 'coordinator', zh: '协调器', tip: '📖 日志点查词：without a central coordinator（无需中央协调器）' },
+          { en: 'timely', zh: '及时的', tip: '📖 日志点查词：timely adaptation（及时适应）' },
+          { en: 'analog-to-digital converter', zh: '模数转换器 (ADC)', tip: '📖 日志点查词：将连续模拟电压转为离散数字比特' },
+          { en: 'continuous', zh: '连续的', tip: '📖 日志点查词：continuous physical signal（连续物理信号）' },
+          { en: 'battery-powered', zh: '电池供电的', tip: '📖 日志点查词：battery-powered embedded devices' },
+          { en: 'albeit', zh: '尽管 / 虽然', tip: '📖 日志点查词：高频学术让步连词，等价于 although' },
+          { en: 'heat dissipation', zh: '散热 / 热量耗散', tip: '📖 日志点查词：manage heat dissipation（散热管理）' },
+          { en: 'leakage', zh: '泄漏 / 漏电', tip: '📖 日志点查词：data leakage（数据泄漏）/ leakage current（漏电流）' },
+          { en: 'overhead', zh: '开销（计算/通信代价）', tip: '📖 日志点查词：communication overhead（通信开销，非“头顶”）' },
+          { en: 'cyber-physical system', zh: '信息物理系统 (CPS)', tip: '📖 日志点查词：计算、通信与物理控制深度融合系统' }
+        ]
       }
     ];
 
     // =========================================================================
-    // 5. STATE, PERSISTENCE & SAVE CODE (EEQ1-...)
+    // 4C. INDEPENDENT LITERATURE TRANSLATION & SHORT-ANSWER STUDIO (12 Passages)
+    // =========================================================================
+    const LITERATURE_LAB = [
+      {
+        id: 'lit_spintronics',
+        platform: '自旋芯片全国重点实验室 / 微纳中心',
+        cat: 'hardware',
+        difficulty: 2,
+        estMin: 10,
+        title: '① 自旋电子学与存内计算突破内存墙',
+        passage: 'Modern artificial intelligence workloads rely heavily on large-scale matrix-vector multiplications, yet conventional von Neumann architectures suffer from severe energy and latency overhead due to constant data transfer between separated memory and processing units. Spintronic non-volatile memories, such as spin-orbit torque MRAM (SOT-MRAM), offer ultrafast magnetization switching, high write endurance, and near-zero standby leakage power. By performing parallel computations directly inside CMOS-compatible magnetic tunnel junction arrays, spintronic in-memory computing reduces both chip area and energy consumption, although nanoscale device variability still necessitates hardware-software co-design.',
+        translateTarget: 'By performing parallel computations directly inside CMOS-compatible magnetic tunnel junction arrays, spintronic in-memory computing reduces both chip area and energy consumption, although nanoscale device variability still necessitates hardware-software co-design.',
+        translateRef: '通过直接在与 CMOS 兼容的磁隧道结阵列内部执行并行计算，自旋存内计算同时降低了芯片面积和能耗，尽管纳米级器件波动性仍使得软硬件协同设计成为必要。',
+        breakdown: [
+          '【方式状语】By performing parallel computations directly inside ... arrays → 通过直接在……阵列内部执行并行计算',
+          '【主句主干】spintronic in-memory computing reduces both chip area and energy consumption → 自旋存内计算同时降低芯片面积与能耗（注意 chip area = 芯片面积）',
+          '【让步从句】although nanoscale device variability still necessitates hardware-software co-design → 尽管纳米级器件波动性仍需要软硬件协同设计（necessitate = 使成为必要）'
+        ],
+        shortQ: 'Q (English Short Answer): Why do conventional von Neumann architectures suffer from severe energy and latency overhead in AI workloads, and what are two advantages of SOT-MRAM?',
+        shortRef: 'Conventional von Neumann architectures suffer from severe overhead because memory and processing units are separated, requiring constant data transfer. SOT-MRAM offers ultrafast magnetization switching, high write endurance, and near-zero standby leakage power.',
+        shortTips: '两问分别用两个完整句回答！第一句用 "A suffers from X because..."（避免直接用 Because 开头），第二句用主谓完整句列出 2–3 个优势。',
+        checklist: [
+          '准确译出 CMOS-compatible（与 CMOS 兼容的）、magnetic tunnel junction（磁隧道结）、in-memory computing（存内计算）',
+          '准确译出 chip area（芯片面积，非“芯片区域”）和 hardware-software co-design（软硬件协同设计）',
+          '英文简答同时回答了两问（冯·诺依曼瓶颈原因 + SOT-MRAM 至少两个优势）',
+          '英文简答无残句、无逗号拼接，主谓一致'
+        ]
+      },
+      {
+        id: 'lit_photonics_thz',
+        platform: '绿色光子中心 / 国际太赫兹科创中心',
+        cat: 'comm',
+        difficulty: 2,
+        estMin: 10,
+        title: '② 硅光互连与太赫兹 6G 无线通信权衡',
+        passage: 'To satisfy the escalating bandwidth demands of hyperscale data centers and 6G wireless backhaul, researchers are exploring both silicon photonics and terahertz (THz) communication. On-chip optical waveguides and high-speed photodetectors replace resistive copper interconnects to lower propagation loss and thermal dissipation. Meanwhile, THz waves provide ultra-wide frequency spectrum and support non-destructive spectroscopy, but their high carrier frequencies experience severe atmospheric attenuation and blockage. Consequently, hybrid electro-optical architectures and programmable metasurfaces are being developed to steer beams dynamically and maintain link reliability.',
+        translateTarget: 'Meanwhile, THz waves provide ultra-wide frequency spectrum and support non-destructive spectroscopy, but their high carrier frequencies experience severe atmospheric attenuation and blockage.',
+        translateRef: '与此同时，太赫兹波提供了超宽频谱并支持无损光谱分析，但其高载波频率会面临严重的大气衰减和遮挡。',
+        breakdown: [
+          '【过渡副词】Meanwhile → 与此同时',
+          '【并列谓语】provide ultra-wide frequency spectrum and support non-destructive spectroscopy → 提供超宽频谱并支持无损光谱分析',
+          '【转折分句】but their high carrier frequencies experience severe atmospheric attenuation and blockage → 但高载波频率面临严重的大气衰减与遮挡（carrier frequency = 载波频率）'
+        ],
+        shortQ: 'Q (English Short Answer): Why are silicon optical waveguides replacing copper interconnects, and how do researchers mitigate THz attenuation and blockage?',
+        shortRef: 'Silicon optical waveguides replace copper interconnects to reduce propagation loss and thermal dissipation while supporting higher bandwidth. Researchers mitigate THz attenuation and blockage by developing hybrid electro-optical architectures and programmable metasurfaces that steer beams dynamically.',
+        shortTips: '回答“How”问题时善用 by + V-ing 结构（by developing ...），并注意不要漏答第一问。',
+        checklist: [
+          '准确译出 ultra-wide frequency spectrum（超宽频谱）、non-destructive spectroscopy（无损光谱分析）',
+          '准确译出 carrier frequencies（载波频率）、atmospheric attenuation（大气衰减）、blockage（遮挡）',
+          '英文简答同时回应了“为何替代铜互连”和“如何缓解太赫兹衰减遮挡”',
+          '英文简答句法完整，无中式硬译或逗号拼接'
+        ]
+      },
+      {
+        id: 'lit_gnss_uav',
+        platform: '联合国空间科技中心 / 天目山实验室',
+        cat: 'control',
+        difficulty: 3,
+        estMin: 12,
+        title: '③ 复杂城市与 GPS 拒止环境下的无人机组合导航',
+        passage: 'Global Navigation Satellite Systems (GNSS) serve as the primary localization source for unmanned aerial vehicles (UAVs) and remote sensing platforms. However, in dense urban environments or adversarial scenarios, GNSS signals are frequently corrupted by multipath interference, jamming, and spoofing attacks. To preserve flight safety, onboard navigation systems fuse GNSS measurements with high-rate inertial measurement units (IMUs) and visual-LiDAR perception via an extended Kalman filter. While inertial sensors remain immune to external radio interference, their uncompensated bias causes unbounded drift over time unless periodically calibrated by external observations.',
+        translateTarget: 'While inertial sensors remain immune to external radio interference, their uncompensated bias causes unbounded drift over time unless periodically calibrated by external observations.',
+        translateRef: '尽管惯性传感器不受外部射频干扰的影响，但若不通过外部观测定期校准，其未补偿的零偏会随时间推移导致无界漂移。',
+        breakdown: [
+          '【句首让步】While inertial sensors remain immune to external radio interference → 尽管惯性传感器不受外部无线电/射频干扰影响（While 译“尽管”！）',
+          '【主句因果】their uncompensated bias causes unbounded drift over time → 其未补偿偏差/零偏会随时间导致无界漂移',
+          '【条件状语】unless periodically calibrated by external observations → 除非由外部观测定期校准（省略了 they are）'
+        ],
+        shortQ: 'Q (English Short Answer): Why cannot UAVs rely solely on GNSS or solely on inertial sensors in complex urban environments?',
+        shortRef: 'UAVs cannot rely solely on GNSS because satellite signals are easily corrupted by multipath interference, jamming, and spoofing. Likewise, they cannot rely solely on inertial sensors because uncompensated bias causes unbounded drift over time without periodic calibration.',
+        shortTips: '对比两者的局限时，用 "cannot rely solely on A because ... Likewise, they cannot rely solely on B because ..." 结构极其清晰！',
+        checklist: [
+          '句首 While 准确译成让步“尽管/虽然”，且准确译出 immune to（不受……影响）和 radio interference（射频/无线电干扰）',
+          '准确译出 uncompensated bias（未补偿偏差/零偏）、unbounded drift（无界漂移）、calibrated（校准）',
+          '英文简答清晰分述 GNSS 的脆弱性（干扰/欺骗）与惯性传感器的缺陷（漂移）',
+          '英文简答使用完整句，无 Because 残句或逗号拼接'
+        ]
+      },
+      {
+        id: 'lit_dt_phm',
+        platform: '国际仿真中心 / 智慧民航 / 健康管理中心',
+        cat: 'control',
+        difficulty: 2,
+        estMin: 10,
+        title: '④ 数字孪生驱动的航空装备故障预测与健康管理',
+        passage: 'In modern aviation and industrial manufacturing, unplanned component failures incur massive economic losses and severe safety hazards. Digital twin technology addresses this issue by coupling high-fidelity physical models with continuous telemetry streams to track equipment degradation in real time. Within a prognostics and health management (PHM) framework, deep neural networks extract spatiotemporal features from multi-sensor measurements to diagnose early faults and predict remaining useful life (RUL). Nevertheless, because real-world fault samples are scarce and sensor readings are often corrupted by noise, rigorous uncertainty quantification is indispensable before scheduling predictive maintenance.',
+        translateTarget: 'Nevertheless, because real-world fault samples are scarce and sensor readings are often corrupted by noise, rigorous uncertainty quantification is indispensable before scheduling predictive maintenance.',
+        translateRef: '然而，由于真实场景中的故障样本稀缺且传感器读数常受噪声干扰，在安排预测性维护之前，严谨的不确定性量化不可或缺。',
+        breakdown: [
+          '【转折+原因】Nevertheless, because real-world fault samples are scarce and sensor readings are often corrupted by noise → 然而，由于真实故障样本稀缺且传感器读数常受噪声干扰（corrupted by noise 勿译“截断”）',
+          '【主句】rigorous uncertainty quantification is indispensable → 严谨的不确定性量化是不可或缺的（rigorous = 严谨的）',
+          '【时间状语】before scheduling predictive maintenance → 在安排预测性维护之前'
+        ],
+        shortQ: 'Q (English Short Answer): How does a digital twin help track equipment degradation, and why is uncertainty quantification necessary in PHM?',
+        shortRef: 'A digital twin tracks equipment degradation by coupling high-fidelity physical models with continuous real-time telemetry streams. Uncertainty quantification is necessary because fault samples are scarce and sensor readings are often corrupted by noise.',
+        shortTips: '注意两句衔接自然：第一句用 by + V-ing 回答 How，第二句用 "X is necessary because..." 回答 Why。',
+        checklist: [
+          '准确译出 scarce（稀缺的）、corrupted by noise（受噪声干扰/破坏）、rigorous（严谨的）',
+          '准确译出 uncertainty quantification（不确定性量化）与 predictive maintenance（预测性维护）',
+          '英文简答同时准确回应“如何追踪退化”和“为何需要不确定性量化”',
+          '英文简答语法完整、用词规范'
+        ]
+      },
+      {
+        id: 'lit_complex_mas',
+        platform: '复杂科学国际研究中心 / 数学交叉中心（贴合你的方向）',
+        cat: 'ai',
+        difficulty: 2,
+        estMin: 10,
+        title: '⑤ 复杂网络多智能体演化博弈与动态资源分配',
+        passage: 'Large-scale electronic information systems, ranging from wireless ad-hoc networks to distributed edge clusters, can be modeled as complex networks of autonomous agents competing for shared resources. Because local decisions generate coupled payoffs across neighboring nodes, selfish optimization often leads to inefficient equilibria or emergent congestion. Game-theoretic and online learning mechanisms enable agents to update their policies using local payoff feedback without a central coordinator. However, when the underlying network topology or demand distribution becomes non-stationary, agents must rigorously balance exploration and exploitation to maintain collective adaptation and convergence stability.',
+        translateTarget: 'However, when the underlying network topology or demand distribution becomes non-stationary, agents must rigorously balance exploration and exploitation to maintain collective adaptation and convergence stability.',
+        translateRef: '然而，当底层网络拓扑或需求分布变为非平稳时，智能体必须严谨地权衡探索与利用，以维持群体适应性与收敛稳定性。',
+        breakdown: [
+          '【时间条件从句】when the underlying network topology or demand distribution becomes non-stationary → 当底层网络拓扑或需求分布变为非平稳时（underlying = 底层的，非“划线的”）',
+          '【主句】agents must rigorously balance exploration and exploitation → 智能体必须严谨地权衡探索与利用（exploitation = 利用，非“剥削”）',
+          '【目的状语】to maintain collective adaptation and convergence stability → 以维持群体适应与收敛稳定性'
+        ],
+        shortQ: 'Q (English Short Answer): Why can selfish optimization lead to poor system performance in complex multi-agent networks, and how do game-theoretic learning mechanisms help?',
+        shortRef: 'Selfish optimization can lead to inefficient equilibria or emergent congestion because local decisions create coupled payoffs across neighboring nodes. Game-theoretic learning mechanisms help by enabling agents to update their policies using local payoff feedback without requiring a central coordinator.',
+        shortTips: '这一题直接对接你的演化博弈与博士计划！英文简答尽量把 coupled payoffs、local feedback、without a central coordinator 这些亮眼关键词用准。',
+        checklist: [
+          '准确译出 underlying network topology（底层网络拓扑）、non-stationary（非平稳的）、rigorously（严谨地）',
+          '准确译出 exploration and exploitation（探索与利用）、collective adaptation（群体适应）',
+          '英文简答点出 coupled payoffs（耦合收益）导致低效均衡/拥塞，以及局部反馈去中心化更新机制',
+          '英文简答语法完整、无残句或逗号拼接'
+        ]
+      },
+      {
+        id: 'lit_biomed_ai',
+        platform: '医工交叉科创中心 / 人工智能科创中心',
+        cat: 'ai',
+        difficulty: 2,
+        estMin: 10,
+        title: '⑥ 可穿戴生物医学传感与可解释临床边缘 AI',
+        passage: 'Wearable sensors that continuously record physiological signals, such as ECG and EEG, have transformed non-invasive health monitoring and early anomaly detection. However, raw biomedical waveforms are typically weak and heavily contaminated by motion artifacts and power-line interference, requiring adaptive filtering prior to feature extraction. While deep neural networks achieve high classification accuracy on benchmark clinical datasets, their black-box nature and high computational cost limit bedside deployment. Therefore, lightweight models with strong interpretability and strict privacy protection are essential for trustworthy medical AI.',
+        translateTarget: 'While deep neural networks achieve high classification accuracy on benchmark clinical datasets, their black-box nature and high computational cost limit bedside deployment.',
+        translateRef: '尽管深度神经网络在基准临床数据集上取得了很高的分类准确率，但其黑盒特性和高计算成本限制了床旁（临床端侧）部署。',
+        breakdown: [
+          '【句首让步】While deep neural networks achieve high classification accuracy on benchmark clinical datasets → 尽管深度神经网络在基准临床数据集上达到了高分类准确率',
+          '【主句主语】their black-box nature and high computational cost → 其黑盒特性与高计算成本',
+          '【谓语宾语】limit bedside deployment → 限制了床旁/临床现场部署'
+        ],
+        shortQ: 'Q (English Short Answer): Why do raw biomedical signals require adaptive filtering before feature extraction, and what two factors limit the bedside deployment of deep neural networks?',
+        shortRef: 'Raw biomedical signals require adaptive filtering because they are weak and heavily contaminated by motion artifacts and power-line interference. Meanwhile, the bedside deployment of deep neural networks is limited by their black-box nature and high computational cost.',
+        shortTips: '注意第二问可以用被动语态 "bedside deployment is limited by A and B"，简洁不易错！',
+        checklist: [
+          '句首 While 准确译为让步“尽管/虽然”',
+          '准确译出 classification accuracy（分类准确率）、benchmark clinical datasets（基准临床数据集）、black-box nature（黑盒特性）',
+          '英文简答同时回应了“为何需自适应滤波”和“哪两大因素限制临床部署”',
+          '英文简答句子结构完整、主谓一致'
+        ]
+      },
+      {
+        id: 'lit_fl_wireless',
+        platform: '日志复盘强化 · 联邦学习与无线异构网络',
+        cat: 'review',
+        difficulty: 2,
+        estMin: 9,
+        title: '⑦ [日志复盘] 无线边缘联邦学习的隐私、异构与噪声瓶颈',
+        passage: 'Federated learning enables distributed edge devices to collaboratively train a shared model without uploading raw local data to a central server, thereby preserving user privacy and reducing uplink bandwidth usage. However, deploying federated learning over wireless networks faces two major bottlenecks: heterogeneous devices vary significantly in computing power, and noisy wireless channels can distort uploaded model gradients. Consequently, joint communication and computation design is critical for fast convergence.',
+        translateTarget: 'However, deploying federated learning over wireless networks faces two major bottlenecks: heterogeneous devices vary significantly in computing power, and noisy wireless channels can distort uploaded model gradients.',
+        translateRef: '然而，在无线网络上部署联邦学习面临两大主要瓶颈：异构设备在算力上差异显著，且有噪无线信道可能会使上传的模型梯度发生失真。',
+        breakdown: [
+          '【日志纠偏 ①】federated learning → 联邦学习（勿译“联合学习”）',
+          '【日志纠偏 ②】heterogeneous devices → 异构设备（工科规范译名）',
+          '【日志纠偏 ③】noisy wireless channels → 有噪无线信道（勿译“无线频道”）；distort gradients → 使梯度失真'
+        ],
+        shortQ: 'Q (English Short Answer): What are two benefits of federated learning compared with uploading raw data to a central server?',
+        shortRef: 'Federated learning preserves user privacy because raw local data stays on each device. In addition, it reduces uplink bandwidth usage during training.',
+        shortTips: '⚠️ 特别注意修正上次日志中的逗号拼接（不要写 "One benefit is..., another benefit is..."），用句号拆成两句，或用 ", and" / "both A and B" 连接！',
+        checklist: [
+          '准确译出 federated learning（联邦学习）、heterogeneous devices（异构设备）、wireless channels（无线信道）',
+          '准确译出 vary significantly（差异显著）与 distort uploaded model gradients（使上传的模型梯度失真）',
+          '英文简答清晰写出两点好处（preserves user privacy + reduces uplink bandwidth usage）',
+          '英文简答彻底杜绝逗号拼接，句法规范完整'
+        ]
+      },
+      {
+        id: 'lit_ncs_control',
+        platform: '日志复盘强化 · 网络化控制系统',
+        cat: 'review',
+        difficulty: 2,
+        estMin: 9,
+        title: '⑧ [日志复盘] 网络化控制系统的时延、丢包与暂态稳定性',
+        passage: 'In networked control systems, sensors, controllers, and actuators exchange information over a shared communication network. While feedback helps maintain system stability under disturbances, communication delays and packet losses can degrade transient performance or even destabilize the closed-loop system. Therefore, control design must account for both dynamic stability and network constraints.',
+        translateTarget: 'While feedback helps maintain system stability under disturbances, communication delays and packet losses can degrade transient performance or even destabilize the closed-loop system.',
+        translateRef: '尽管反馈有助于在扰动下维持系统稳定性，但通信时延和丢包可能会降低暂态性能，甚至使闭环系统失稳。',
+        breakdown: [
+          '【日志纠偏 ①】句首 While → 尽管/虽然（让步关系，勿译“相比”或“当…时”）',
+          '【日志纠偏 ②】packet losses → 丢包（勿译“压缩损失”！packet = 数据包）',
+          '【日志纠偏 ③】transient performance → 暂态性能（勿译“瞬时表现”）；destabilize → 使失稳'
+        ],
+        shortQ: 'Q (English Short Answer): Why can a shared communication network threaten a networked control system?',
+        shortRef: 'A shared communication network threatens a networked control system because it introduces communication delays and packet losses. These network imperfections can degrade transient performance or even destabilize the closed-loop system.',
+        shortTips: '⚠️ 特别注意修正上次日志中以 "because in a shared communication network..." 开头的残句！一定要把题干主语 "A shared communication network..." 抄下来作主句主语，再接 because。',
+        checklist: [
+          '句首 While 准确译为让步“尽管/虽然”',
+          '准确译出 packet losses（丢包）、transient performance（暂态性能）、destabilize（使失稳）',
+          '英文简答以完整主句开头（严禁直接用 Because 开头写残句）',
+          '英文简答主谓一致，准确点出 delays、packet losses 及其对稳定性的危害'
+        ]
+      },
+      {
+        id: 'lit_edge_hw',
+        platform: '日志复盘强化 · 嵌入式边缘 AI 硬件',
+        cat: 'review',
+        difficulty: 2,
+        estMin: 9,
+        title: '⑨ [日志复盘] 嵌入式边缘智能的算力、面积与软硬件协同约束',
+        passage: 'Edge intelligence aims to run signal processing and machine learning algorithms directly on resource-constrained embedded devices rather than offloading all data to the cloud. Local processing reduces transmission latency and protects user privacy. However, embedded hardware faces strict constraints on battery life, chip area, and computing power, which necessitates lightweight models and hardware-software co-design.',
+        translateTarget: 'However, embedded hardware faces strict constraints on battery life, chip area, and computing power, which necessitates lightweight models and hardware-software co-design.',
+        translateRef: '然而，嵌入式硬件在电池续航、芯片面积和算力方面面临严格约束，这使得轻量化模型与软硬件协同设计成为必要。',
+        breakdown: [
+          '【日志纠偏 ①】battery life → 电池续航；chip area → 芯片面积（勿译“芯片区域”）',
+          '【日志纠偏 ②】lightweight models → 轻量化模型；hardware-software co-design → 软硬件协同设计（勿硬译“共设计”）',
+          '【非限制性定语从句】which necessitates ... → 这使得……成为必要（which 指代前文整句困境）'
+        ],
+        shortQ: 'Q (English Short Answer): What are two advantages of local edge processing over cloud offloading?',
+        shortRef: 'Local edge processing reduces transmission latency and helps protect user privacy because raw data does not need to be offloaded to the cloud.',
+        shortTips: '使用 "A reduces X and protects Y because ..." 一句即可干净利落地拿满分，避免逗号拼接。',
+        checklist: [
+          '准确译出 chip area（芯片面积）、computing power（算力）、lightweight models（轻量化模型）',
+          '准确译出 hardware-software co-design（软硬件协同设计）和 which necessitates（使得……成为必要）',
+          '英文简答准确写出两项优势（降低传输时延 + 保护用户隐私）',
+          '英文简答主谓完整、无拼写或标点硬伤'
+        ]
+      },
+      {
+        id: 'lit_humanoid_robot',
+        platform: '智能系统与人形机器人国际研究中心',
+        cat: 'control',
+        difficulty: 3,
+        estMin: 12,
+        title: '⑩ 人形机器人双足运动与多模态灵巧操作',
+        passage: 'Humanoid robots are designed to operate in human-centered, unstructured environments where wheeled platforms fail to traverse stairs or handle irregular tools. Achieving robust bipedal locomotion and dexterous manipulation requires tightly integrating visual perception, tactile feedback, and whole-body dynamic control under strict kinematic and torque constraints. Although reinforcement learning in simulation accelerates policy training, bridging the sim-to-real gap remains difficult when real-world friction, actuator delays, and sensor noise deviate from idealized modeling assumptions.',
+        translateTarget: 'Although reinforcement learning in simulation accelerates policy training, bridging the sim-to-real gap remains difficult when real-world friction, actuator delays, and sensor noise deviate from idealized modeling assumptions.',
+        translateRef: '尽管在仿真中进行强化学习能够加速策略训练，但当真实世界中的摩擦、执行器延迟和传感器噪声偏离理想化建模假设时，弥合仿真到现实的鸿沟仍然十分困难。',
+        breakdown: [
+          '【让步从句】Although reinforcement learning in simulation accelerates policy training → 尽管仿真中的强化学习加速了策略训练（policy = 策略）',
+          '【主句】bridging the sim-to-real gap remains difficult → 弥合仿真到现实的差距/鸿沟依然困难',
+          '【时间条件从句】when real-world friction, actuator delays, and sensor noise deviate from idealized modeling assumptions → 当真实摩擦、执行器延迟与传感器噪声偏离理想建模假设时'
+        ],
+        shortQ: 'Q (English Short Answer): Why are humanoid robots preferred over wheeled platforms in some settings, and what causes the sim-to-real gap?',
+        shortRef: 'Humanoid robots are preferred in human-centered, unstructured environments because wheeled platforms cannot easily traverse stairs or handle irregular tools. The sim-to-real gap arises when real-world friction, actuator delays, and sensor noise deviate from idealized simulation assumptions.',
+        shortTips: '回答两问时各写 1 句，明确主语（Humanoid robots ... / The sim-to-real gap ...），避免口语化省略。',
+        checklist: [
+          '准确译出 policy training（策略训练）、sim-to-real gap（仿真到现实的鸿沟/差距）',
+          '准确译出 actuator delays（执行器延迟）、deviate from（偏离）、idealized modeling assumptions（理想化建模假设）',
+          '英文简答同时回应了人形机器人的场景优势和 sim-to-real 鸿沟成因',
+          '英文简答无残句、无逗号拼接，术语准确'
+        ]
+      },
+      {
+        id: 'lit_smart_grid',
+        platform: '碳中和国际研究中心 / 通用电英（电网与安全）',
+        cat: 'comm',
+        difficulty: 3,
+        estMin: 11,
+        title: '⑪ 智能电网微网、储能调度与信息物理安全韧性',
+        passage: 'Modern smart grids integrate distributed renewable energy sources, battery management systems (BMS), and bidirectional wireless communication links. Because power generation fluctuates intermittently, real-time state estimation and closed-loop load scheduling are essential to prevent frequency instability. Nevertheless, communication delays, packet losses, and cyber-physical attacks on telemetry channels can corrupt control commands and trigger cascading outages, underscoring the need for resilient distributed coordination.',
+        translateTarget: 'Nevertheless, communication delays, packet losses, and cyber-physical attacks on telemetry channels can corrupt control commands and trigger cascading outages, underscoring the need for resilient distributed coordination.',
+        translateRef: '然而，通信时延、丢包以及针对遥测信道的信息物理攻击可能会破坏控制指令并引发级联停电，这凸显了构建高韧性分布式协同机制的必要性。',
+        breakdown: [
+          '【并列主语】communication delays, packet losses, and cyber-physical attacks on telemetry channels → 通信时延、丢包以及针对遥测信道的信息物理攻击',
+          '【并列谓语】can corrupt control commands and trigger cascading outages → 可能会破坏控制指令并引发级联停电（corrupt = 破坏/篡改）',
+          '【结果分词】underscoring the need for resilient distributed coordination → 这凸显了高韧性分布式协同的必要性'
+        ],
+        shortQ: 'Q (English Short Answer): Why are real-time state estimation and closed-loop load scheduling essential in modern smart grids, and what threats can trigger cascading outages?',
+        shortRef: 'Real-time state estimation and closed-loop load scheduling are essential because renewable power generation fluctuates intermittently and may cause frequency instability. Cascading outages can be triggered by communication delays, packet losses, and cyber-physical attacks that corrupt control commands.',
+        shortTips: '善用被动语态 "Cascading outages can be triggered by ..." 直接复用原文并列名词短语，既准确又不易犯主谓一致错误。',
+        checklist: [
+          '准确译出 packet losses（丢包）、telemetry channels（遥测信道）、cyber-physical attacks（信息物理攻击）',
+          '准确译出 corrupt control commands（破坏控制指令）与 cascading outages（级联停电）',
+          '英文简答同时回应了“为何需状态估计与负荷调度”和“哪些威胁会引发级联停电”',
+          '英文简答主谓完整、逻辑连贯'
+        ]
+      },
+      {
+        id: 'lit_multimodal_sec',
+        platform: '人工智能与数据科学中心 / 通用电英（大模型与安全）',
+        cat: 'ai',
+        difficulty: 3,
+        estMin: 11,
+        title: '⑫ 多模态基础模型的边缘压缩、可解释性与安全防御',
+        passage: 'Multimodal foundation models increasingly unify visual, acoustic, and textual representations to support complex perception and decision-making tasks. However, deploying such models in open electronic information systems exposes them to adversarial perturbations and data leakage risks. While lightweight quantization and pruning alleviate computational overhead on heterogeneous edge devices, ensuring both model interpretability and cybersecurity resilience without sacrificing accuracy remains an open challenge.',
+        translateTarget: 'While lightweight quantization and pruning alleviate computational overhead on heterogeneous edge devices, ensuring both model interpretability and cybersecurity resilience without sacrificing accuracy remains an open challenge.',
+        translateRef: '尽管轻量化量化与剪枝缓解了异构边缘设备上的计算开销，但在不牺牲精度的前提下同时确保模型可解释性与网络安全韧性仍然是一个开放性挑战。',
+        breakdown: [
+          '【句首让步】While lightweight quantization and pruning alleviate computational overhead on heterogeneous edge devices → 尽管轻量化量化与剪枝缓解了异构边缘设备的计算开销',
+          '【动名词主语】ensuring both model interpretability and cybersecurity resilience without sacrificing accuracy → 在不牺牲精度的前提下同时确保模型可解释性与网络安全韧性',
+          '【系表结构】remains an open challenge → 仍然是一个开放性挑战（主语是动名词短语，谓语用单数 remains！）'
+        ],
+        shortQ: 'Q (English Short Answer): What two security or privacy risks do multimodal foundation models face in open systems, and how do quantization and pruning help edge deployment?',
+        shortRef: 'In open systems, multimodal foundation models face adversarial perturbations and data leakage risks. Quantization and pruning help edge deployment by alleviating computational overhead on heterogeneous devices.',
+        shortTips: '注意第二句用 "help ... by + V-ing"，并且明确写出 heterogeneous devices（异构设备）增强专业度。',
+        checklist: [
+          '句首 While 译作让步“尽管”，准确译出 quantization（量化）、computational overhead（计算开销）、heterogeneous edge devices（异构边缘设备）',
+          '准确译出 interpretability（可解释性）、cybersecurity resilience（网络安全韧性）、without sacrificing accuracy（不牺牲精度）',
+          '英文简答同时回应了安全/隐私风险以及量化剪枝的作用',
+          '英文简答无残句、无逗号拼接，主谓一致'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. STATE, PERSISTENCE & SAVE CODE (EEQ1-... backward compatible)
     // =========================================================================
     function loadProgress() {
       const defaults = {
-        xp: 0, completedLevels: {}, mistakes: [], masteredTerms: [], sessionsDone: 0,
+        xp: 0, completedLevels: {}, completedLit: {}, mistakes: [], masteredTerms: [], sessionsDone: 0,
         log: { sessions: [], wrongDetails: [], bossDrafts: [], dictCounts: {} }
       };
       try {
@@ -2200,6 +3544,8 @@
         if (!raw) return defaults;
         const parsed = JSON.parse(raw);
         const merged = { ...defaults, ...parsed };
+        merged.completedLevels = (parsed.completedLevels && typeof parsed.completedLevels === 'object') ? parsed.completedLevels : {};
+        merged.completedLit = (parsed.completedLit && typeof parsed.completedLit === 'object') ? parsed.completedLit : {};
         merged.log = {
           sessions: [], wrongDetails: [], bossDrafts: [], dictCounts: {},
           ...(parsed.log || {})
@@ -2214,18 +3560,23 @@
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
+    function getTotalGlossaryCount() {
+      return GLOSSARY.reduce((sum, g) => sum + g.items.length, 0);
+    }
+
     function buildMarkdownReport() {
       const p = state.progress;
       const log = p.log || { sessions: [], wrongDetails: [], bossDrafts: [], dictCounts: {} };
       const rank = getRank(p.xp);
       const cleared = Object.keys(p.completedLevels).length;
+      const litDone = Object.keys(p.completedLit || {}).length;
       const lines = [];
       lines.push(`# 电英笔试突围战 · 学习复盘日志（${nowStamp()}）`);
       lines.push('');
-      lines.push(`- **当前段位**：${rank.title}（${p.xp} XP｜已通关 ${cleared}/6 关｜累计练习 ${p.sessionsDone} 局｜已斩术语 ${p.masteredTerms.length} 词）`);
+      lines.push(`- **当前段位**：${rank.title}（${p.xp} XP｜主线已通关 ${cleared}/${LEVELS.length} 关｜文献工坊已完成 ${litDone}/${LITERATURE_LAB.length} 篇｜累计练习 ${p.sessionsDone} 局｜已斩术语 ${p.masteredTerms.length}/${getTotalGlossaryCount()} 词）`);
       lines.push(`- **当前错题池（${p.mistakes.length} 题）**：${p.mistakes.length ? p.mistakes.join(', ') : '无'}`);
 
-      const dictEntries = Object.entries(log.dictCounts || {}).sort((a, b) => b[1] - a[1]).slice(0, 18);
+      const dictEntries = Object.entries(log.dictCounts || {}).sort((a, b) => b[1] - a[1]).slice(0, 20);
       if (dictEntries.length) {
         lines.push('');
         lines.push('## 一、高频点查词典生词（按查询次数排序）');
@@ -2244,8 +3595,8 @@
 
       if (log.bossDrafts && log.bossDrafts.length) {
         lines.push('');
-        lines.push('## 三、笔试实战（翻译 + 英文简答）作答与自评记录');
-        log.bossDrafts.slice(-8).forEach((b, i) => {
+        lines.push('## 三、笔试实战与文献工坊（翻译 + 英文简答）作答记录');
+        log.bossDrafts.slice(-10).forEach((b, i) => {
           lines.push(`${i + 1}. **[${b.id}] ${b.domain}**（${b.time}｜自评 ${b.hit}/${b.total}）`);
           if (b.userTrans) lines.push(`   - 我的中文译文：${b.userTrans.replace(/\n+/g, ' ')}`);
           if (b.userShort) lines.push(`   - 我的英文简答：${b.userShort.replace(/\n+/g, ' ')}`);
@@ -2276,7 +3627,9 @@
       { minXp: 140, title: 'Lv.2 文献排雷手', next: 320 },
       { minXp: 320, title: 'Lv.3 长句拆解师', next: 540 },
       { minXp: 540, title: 'Lv.4 电英稳过线', next: 800 },
-      { minXp: 800, title: 'Lv.5 北航笔试 80+ 战神', next: 1200 }
+      { minXp: 800, title: 'Lv.5 北航笔试 80+ 战神', next: 1400 },
+      { minXp: 1400, title: 'Lv.6 跨平台文献通吃王', next: 2200 },
+      { minXp: 2200, title: 'Lv.7 北航国新院电英大满贯', next: 3200 }
     ];
 
     function getRank(xp) {
@@ -2290,16 +3643,33 @@
       view: 'home',
       progress: loadProgress(),
       session: null,
-      activeGloss: 'gA',
+      // Glossary / Rapid Term Studio state
+      termMode: 'flash', // 'flash' | 'quiz' | 'list'
+      activeGloss: 'gJ', // Default to user's log review pack or 'all'
+      glossScope: 'gJ', // 'all' | 'lookup' | 'gA'..'gJ'
+      glossOnlyUnmastered: true,
       glossHideMode: 'none',
       glossSearch: '',
+      flashDir: 'en2zh', // 'en2zh' | 'zh2en'
+      flashQueue: [],
+      flashIdx: 0,
+      flashFlipped: false,
+      flashDoneCount: 0,
+      flashAgainCount: 0,
+      termQuiz: null,
+      // Literature Studio state
+      litFilter: 'all', // 'all' | 'review' | 'hardware' | 'comm' | 'control' | 'ai'
+      activeLitId: null,
+      litWork: null, // { id, userTrans, userShort, revealed, checked, submitted, timerSec, timerRunning, showBreakdown }
+      // Home & Global UI state
+      showPlatformGuide: true,
       confirmReset: false,
       showSyncPanel: false,
       syncInput: '',
       syncMsg: null,
       petMood: 'idle',
       petLine: PET_LINES[currentPet].idle[0],
-      dictPopup: null // { raw, key, meaning, usage }
+      dictPopup: null
     };
 
     function setPetReaction(mood, customLine = null) {
@@ -2314,6 +3684,7 @@
         v: 1,
         x: state.progress.xp || 0,
         c: state.progress.completedLevels || {},
+        l: state.progress.completedLit || {},
         m: state.progress.mistakes || [],
         t: state.progress.masteredTerms || [],
         s: state.progress.sessionsDone || 0,
@@ -2339,7 +3710,9 @@
     }
 
     let timerHandle = null;
+    let litTimerHandle = null;
     function clearTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
+    function clearLitTimer() { if (litTimerHandle) { clearInterval(litTimerHandle); litTimerHandle = null; } }
 
     function shuffle(arr) {
       const a = [...arr];
@@ -2354,6 +3727,171 @@
       const map = {};
       LEVELS.forEach(lv => lv.questions.forEach(q => { map[q.id] = { ...q, levelTitle: lv.title }; }));
       return map;
+    }
+
+    // =========================================================================
+    // 5B. RAPID TERM STUDIO ENGINE (Flashcards & 10-Q Blitz Quiz)
+    // =========================================================================
+    function getAllGlossaryFlat() {
+      const out = [];
+      GLOSSARY.forEach(g => g.items.forEach((it, idx) => {
+        out.push({ ...it, catId: g.id, catTitle: g.title, idx });
+      }));
+      return out;
+    }
+
+    function getLookupTermPool() {
+      const dc = (state.progress.log && state.progress.log.dictCounts) || {};
+      const liveKeys = Object.keys(dc).sort((a, b) => dc[b] - dc[a]);
+      const items = [];
+      const seen = new Set();
+      // 1. Live dictionary lookups from browser state
+      liveKeys.forEach(k => {
+        const entry = MINI_DICT[k];
+        if (entry && !seen.has(k.toLowerCase())) {
+          seen.add(k.toLowerCase());
+          items.push({
+            en: k,
+            zh: entry[0],
+            tip: `实时点查 ${dc[k]} 次 · 搭配：${entry[1]}`,
+            catId: 'lookup',
+            catTitle: '🔥 实时点查生词'
+          });
+        }
+      });
+      // 2. Also include items from gJ (user's 2026-12-29 log pack)
+      const gJ = GLOSSARY.find(g => g.id === 'gJ');
+      if (gJ) {
+        gJ.items.forEach(it => {
+          const norm = it.en.toLowerCase();
+          if (!seen.has(norm)) {
+            seen.add(norm);
+            items.push({ ...it, catId: 'gJ', catTitle: gJ.title });
+          }
+        });
+      }
+      return items;
+    }
+
+    function getScopedTerms(scope = state.glossScope, onlyUnmastered = state.glossOnlyUnmastered) {
+      let pool = [];
+      if (scope === 'all') {
+        pool = getAllGlossaryFlat();
+      } else if (scope === 'lookup') {
+        pool = getLookupTermPool();
+      } else {
+        const cat = GLOSSARY.find(g => g.id === scope) || GLOSSARY[0];
+        pool = cat.items.map((it, idx) => ({ ...it, catId: cat.id, catTitle: cat.title, idx }));
+      }
+      if (onlyUnmastered) {
+        pool = pool.filter(it => !state.progress.masteredTerms.includes(it.en));
+      }
+      return pool;
+    }
+
+    function initFlashcards(doShuffle = true) {
+      const pool = getScopedTerms(state.glossScope, state.glossOnlyUnmastered);
+      state.flashQueue = doShuffle ? shuffle(pool) : [...pool];
+      state.flashIdx = 0;
+      state.flashFlipped = false;
+      state.flashDoneCount = 0;
+      state.flashAgainCount = 0;
+    }
+
+    function buildTermQuiz() {
+      const pool = getScopedTerms(state.glossScope, state.glossOnlyUnmastered);
+      const allFlat = getAllGlossaryFlat();
+      const source = pool.length ? shuffle(pool).slice(0, 10) : [];
+      const questions = source.map((it, i) => {
+        const dir = (i % 3 === 2) ? 'zh2en' : 'en2zh';
+        const others = shuffle(allFlat.filter(x => x.en !== it.en && x.zh !== it.zh)).slice(0, 3);
+        const options = shuffle([
+          { text: dir === 'en2zh' ? it.zh : it.en, correct: true },
+          ...others.map(o => ({ text: dir === 'en2zh' ? o.zh : o.en, correct: false }))
+        ]);
+        return { item: it, dir, options };
+      });
+      state.termQuiz = {
+        questions,
+        idx: 0,
+        answered: false,
+        pickedIdx: null,
+        correctCount: 0,
+        wrongItems: [],
+        finished: false
+      };
+    }
+
+    // =========================================================================
+    // 5C. INDEPENDENT LITERATURE STUDIO ENGINE
+    // =========================================================================
+    function openLitPassage(litId) {
+      const item = LITERATURE_LAB.find(x => x.id === litId);
+      if (!item) return;
+      clearLitTimer();
+      sfx.click();
+      state.dictPopup = null;
+      state.view = 'litlab';
+      state.activeLitId = litId;
+      state.litWork = {
+        id: item.id,
+        userTrans: '',
+        userShort: '',
+        revealed: false,
+        checked: item.checklist.map(() => false),
+        submitted: false,
+        timerSec: (item.estMin || 10) * 60,
+        timerRunning: false,
+        showBreakdown: true
+      };
+      render();
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function toggleLitTimer() {
+      const w = state.litWork;
+      if (!w) return;
+      sfx.click();
+      if (w.timerRunning) {
+        clearLitTimer();
+        w.timerRunning = false;
+        render();
+      } else {
+        w.timerRunning = true;
+        render();
+        litTimerHandle = setInterval(() => {
+          if (!state.litWork || !state.litWork.timerRunning || state.view !== 'litlab') {
+            clearLitTimer(); return;
+          }
+          if (state.litWork.timerSec > 0) {
+            state.litWork.timerSec -= 1;
+            const el = document.getElementById('lit-clock');
+            if (el) el.textContent = formatClock(state.litWork.timerSec);
+          } else {
+            clearLitTimer();
+            state.litWork.timerRunning = false;
+            sfx.reveal();
+            render();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetLitTimer() {
+      const w = state.litWork;
+      const item = w && LITERATURE_LAB.find(x => x.id === w.id);
+      if (!w || !item) return;
+      clearLitTimer();
+      sfx.click();
+      w.timerSec = (item.estMin || 10) * 60;
+      w.timerRunning = false;
+      render();
     }
 
     // =========================================================================
@@ -2689,11 +4227,14 @@
 
     function quitToHome() {
       clearTimer();
+      clearLitTimer();
       state.dictPopup = null;
       if (ttsSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
       sfx.click();
       state.view = 'home';
       state.session = null;
+      state.activeLitId = null;
+      state.litWork = null;
       setPetReaction('idle');
       render();
     }
@@ -2754,6 +4295,7 @@
       const rank = getRank(state.progress.xp);
       const cleared = Object.keys(state.progress.completedLevels).length;
       const masteredCount = state.progress.masteredTerms.length;
+      const litDone = Object.keys(state.progress.completedLit || {}).length;
       return `
         <header class="card topbar">
           <div class="brand">
@@ -2765,15 +4307,16 @@
               </div>
               <div class="xp-row">
                 <div class="bar-track" style="width:130px"><div class="bar-fill" style="width:${rank.pct}%"></div></div>
-                <span class="text-xs muted mono">${state.progress.xp} XP · ${cleared}/6 关 · 已斩 ${masteredCount} 词</span>
+                <span class="text-xs muted mono">${state.progress.xp} XP · ${cleared}/${LEVELS.length} 关 · 文献 ${litDone}/${LITERATURE_LAB.length} · 已斩 ${masteredCount} 词</span>
               </div>
             </div>
           </div>
 
           <div class="nav-actions">
             <button onclick="switchTab('home')" class="btn ${state.view === 'home' ? 'btn-primary' : ''}">🗺️ 闯关</button>
-            <button onclick="switchTab('glossary')" class="btn ${state.view === 'glossary' ? 'btn-primary' : ''}">📚 100词</button>
-            <button onclick="switchTab('templates')" class="btn ${state.view === 'templates' ? 'btn-primary' : ''}">📝 简答模板</button>
+            <button onclick="switchTab('glossary')" class="btn ${state.view === 'glossary' ? 'btn-primary' : ''}">⚡ 术语速学</button>
+            <button onclick="switchTab('litlab')" class="btn ${state.view === 'litlab' ? 'btn-primary' : ''}">📖 文献工坊</button>
+            <button onclick="switchTab('templates')" class="btn ${state.view === 'templates' ? 'btn-primary' : ''}">📝 模板</button>
             <button onclick="cyclePace()" class="btn" title="切换速辨题计时节奏">${esc(getPaceObj().label)}</button>
             <button onclick="toggleSyncPanel()" class="btn ${state.showSyncPanel ? 'btn-accent' : ''}" title="跨设备存档码与复盘日志">💾 存档/日志</button>
             <button onclick="toggleTheme()" class="btn" title="切换浅色/深色">${currentTheme === 'dark' ? '☀️' : '🌙'}</button>
@@ -2786,6 +4329,10 @@
     function renderHome() {
       const mCount = state.progress.mistakes.length;
       const totalStars = Object.values(state.progress.completedLevels).reduce((acc, v) => acc + v.stars, 0);
+      const maxStars = LEVELS.length * 3;
+      const masteredCount = state.progress.masteredTerms.length;
+      const totalTerms = getTotalGlossaryCount();
+      const litDone = Object.keys(state.progress.completedLit || {}).length;
 
       const logSummary = state.progress.log || { sessions: [], wrongDetails: [], bossDrafts: [], dictCounts: {} };
       const dictCountTotal = Object.keys(logSummary.dictCounts || {}).length;
@@ -2796,7 +4343,7 @@
             <button onclick="toggleSyncPanel()" class="btn btn-secondary">收起</button>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px">
-            <span class="text-xs muted">① 导出学习复盘日志（含点查生词统计、误选明细、手写翻译/简答草稿，直接粘贴发给 AI 诊断调题或存入 Obsidian）</span>
+            <span class="text-xs muted">① 导出学习复盘日志（含点查生词统计、误选明细、闯关与文献工坊手写翻译/简答草稿，直接粘贴发给 AI 诊断调题或存入 Obsidian）</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
               <button onclick="copyLearningLog()" class="btn btn-primary">📊 一键复制复盘日志</button>
               <button onclick="clearLearningLog()" class="btn btn-secondary">🧹 清空历史日志</button>
@@ -2804,14 +4351,14 @@
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border-soft)">
-            <span class="text-xs muted">② 导出跨设备存档码（发微信/备忘录在电脑 ↔ iPad 间同步星级与 XP）</span>
+            <span class="text-xs muted">② 导出跨设备存档码（发微信/备忘录在电脑 ↔ iPad 间同步星级、XP、已斩术语与文献工坊进度）</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <input id="export-code-input" type="text" readonly value="${esc(encodeSaveCode())}" onclick="this.select()" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:2px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
               <button onclick="copySaveCode()" class="btn btn-accent">📋 复制存档码</button>
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border-soft)">
-            <span class="text-xs muted">③ 导入其他设备的存档码：粘贴后点击恢复</span>
+            <span class="text-xs muted">③ 导入其他设备的存档码（完全兼容旧版 EEQ1- 存档码）：粘贴后点击恢复</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <input id="import-code-input" type="text" value="${esc(state.syncInput)}" oninput="onSyncInput(this.value)" placeholder="粘贴以 EEQ1- 开头的存档码…" style="flex:1;min-width:200px;padding:8px 10px;border-radius:10px;border:2px solid var(--border);background:var(--content);color:var(--fg);font-family:ui-monospace,monospace;font-size:12px" />
               <button onclick="applySaveCode()" class="btn btn-primary">📥 导入恢复</button>
@@ -2821,15 +4368,35 @@
         </section>
       ` : '';
 
+      const platformCardsHtml = PLATFORM_GUIDE.map(p => `
+        <div class="platform-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="text-xs bold txt-accent">${esc(p.name)}</span>
+            <span class="pill" style="font-size:11px">${esc(p.weight)}</span>
+          </div>
+          <div class="text-xs muted" style="line-height:1.55">${esc(p.topics)}</div>
+          <div style="display:flex;justify-content:flex-end;margin-top:2px">
+            ${p.action.type === 'level'
+              ? `<button onclick="startLevel('${p.action.id}')" class="btn btn-secondary" style="padding:5px 10px;font-size:11.5px">${esc(p.action.label)}</button>`
+              : `<button onclick="openLitPassage('${p.action.id}')" class="btn btn-secondary" style="padding:5px 10px;font-size:11.5px">${esc(p.action.label)}</button>`
+            }
+          </div>
+        </div>
+      `).join('');
+
       const levelCards = LEVELS.map(lv => {
         const rec = state.progress.completedLevels[lv.id];
         const stars = rec ? rec.stars : 0;
         const starHtml = [1, 2, 3].map(n => `<span class="${n <= stars ? 'star-on' : 'star-off'}">★</span>`).join('');
+        const isNew = lv.num >= 7;
         return `
-          <div class="card level-card">
+          <div class="card level-card" ${isNew ? 'style="border-color:var(--accent)"' : ''}>
             <div style="display:flex;flex-direction:column;gap:8px">
               <div style="display:flex;justify-content:space-between;align-items:center">
-                <span class="pill mono">DOMAIN 0${lv.num}</span>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <span class="pill mono">DOMAIN ${String(lv.num).padStart(2, '0')}</span>
+                  ${isNew ? '<span class="pill pill-accent">NEW 拓展</span>' : ''}
+                </div>
                 <div style="font-size:17px;letter-spacing:2px">${starHtml}</div>
               </div>
               <div>
@@ -2860,7 +4427,7 @@
               <span class="text-xs bold txt-accent">⚡ 北航杭州 085400 电子信息 · 笔试过线 50 / 冲刺 80+</span>
               <div class="text-lg bold">每日 3 分钟术语 + 翻译盲盒</div>
               <div class="text-xs muted" style="line-height:1.6">
-                优先混抽你的历史错题 + 电子信息 6 大域高频术语、长句排雷、意群拼装，附带 1 篇「翻译 + 英文简答」真题感演练。
+                优先混抽你的历史错题 + 全 10 大域（含自旋芯片/光子太赫兹/空天导航/数字孪生/PHM）高频术语与排雷题，附带 1 篇「翻译 + 英文简答」。
               </div>
             </div>
             <button onclick="startDailyBlitz()" class="btn btn-primary btn-lg" style="flex-shrink:0">立即开局 ⚡</button>
@@ -2873,26 +4440,84 @@
                 <span class="pill mono ${mCount > 0 ? 'pill-error' : ''}">${mCount} 题</span>
               </div>
               <div class="text-xs muted">
-                ${mCount > 0 ? '术语选错、译文踩坑或简答要点没凑齐的题都在这，考前清零最稳。' : '目前零积压！去挑不熟的领域开刷吧。'}
+                ${mCount > 0 ? '术语选错、译文踩坑或简答要点没凑齐的题都在这，考前清零最稳。' : '目前零积压！去挑战新增的 7–10 关或独立板块吧。'}
               </div>
             </div>
             <div class="divider-top">
-              <span class="text-xs muted">总星级：${totalStars}/18 ★</span>
+              <span class="text-xs muted">总星级：${totalStars}/${maxStars} ★</span>
               <button onclick="startMistakeArena()" ${mCount === 0 ? 'disabled' : ''} class="btn">去清错题</button>
             </div>
           </div>
         </section>
 
+        <section class="hub-grid anim-pop">
+          <div class="card hub-card" onclick="openRapidTerms('flash', 'gJ')">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="pill pill-primary">独立板块 ①</span>
+                <span class="text-xs mono muted">已斩 ${masteredCount}/${totalTerms}</span>
+              </div>
+              <div class="text-base bold">⚡ 术语速学舱（闪卡 + 闪电测）</div>
+              <div class="text-xs muted">含你的 22 词日志点查/易错专包 + 194 全库术语，翻卡斩词、10 题速测一气呵成。</div>
+            </div>
+            <div class="divider-top">
+              <span class="text-xs txt-primary bold">已为你装好日志生词包</span>
+              <span class="text-xs bold txt-accent">进入速刷 →</span>
+            </div>
+          </div>
+
+          <div class="card hub-card" onclick="switchTab('litlab')">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="pill pill-accent">独立板块 ②</span>
+                <span class="text-xs mono muted">已完成 ${litDone}/${LITERATURE_LAB.length} 篇</span>
+              </div>
+              <div class="text-base bold">📖 文献翻译与简答工坊</div>
+              <div class="text-xs muted">脱离选择题直接练 12 篇真题级选段，内置考场倒计时、长难句逐条拆解与语法避坑。</div>
+            </div>
+            <div class="divider-top">
+              <span class="text-xs txt-accent bold">覆盖全部博导平台 + 日志复盘</span>
+              <span class="text-xs bold txt-accent">进入工坊 →</span>
+            </div>
+          </div>
+
+          <div class="card hub-card" onclick="startLevel('ee10')">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="pill pill-warn">日志定制</span>
+                <span class="text-xs mono muted">DOMAIN 10</span>
+              </div>
+              <div class="text-base bold">🩹 日志弱点狙击 & 综合模考</div>
+              <div class="text-xs muted">专治 inference/interference、packet loss、chip area、While 让步及简答残句/逗号拼接。</div>
+            </div>
+            <div class="divider-top">
+              <span class="text-xs txt-warning bold">强烈建议先刷此关！</span>
+              <span class="text-xs bold txt-accent">立即开战 →</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card anim-pop" style="padding:15px 18px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div>
+              <div class="text-sm bold">🧭 2027 北航杭州 085400 电子信息 · 博导所在平台英语方向图谱</div>
+              <div class="text-xs muted" style="margin-top:2px">基于附件招生博导所在平台梳理高概率主题（若非统一出题，也已通过宽口径电子信息与通用 IEEE 文献全覆盖兜底）。</div>
+            </div>
+            <button onclick="togglePlatformGuide()" class="btn btn-secondary">${state.showPlatformGuide ? '收起图谱 ▲' : '展开图谱 ▼'}</button>
+          </div>
+          ${state.showPlatformGuide ? `<div class="platform-grid">${platformCardsHtml}</div>` : ''}
+        </section>
+
         <section style="display:flex;flex-direction:column;gap:12px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-            <span class="text-xs bold muted" style="letter-spacing:0.05em">6 大主线域（覆盖电子信息全核心文献 + 翻译简答模拟舱）</span>
+            <span class="text-xs bold muted" style="letter-spacing:0.05em">10 大主线域（01–06 通用电英基础 · 07–10 北航博导平台拓展与日志狙击）</span>
             <span class="text-xs muted">答题中点击任意带虚线英文词可即时查词典 📖</span>
           </div>
           <div class="levels-grid">${levelCards}</div>
         </section>
 
         <footer class="footer-bar">
-          <span>💡 笔试诀窍：60 分钟满百过 50 即过关；长句先抓主干、遇到生词先拆词根，英文简答用 2 句主谓完整的短句稳拿高分。</span>
+          <span>💡 笔试诀窍：60 分钟满百过 50 即过关；长句先抓主干、遇到生词先拆词根，英文简答用 2 句主谓完整且无逗号拼接的短句稳拿高分。</span>
           <button onclick="resetAll()" class="link-btn ${state.confirmReset ? 'danger' : ''}">${state.confirmReset ? '再次点击确认重置' : '重置进度'}</button>
         </footer>
       `;
@@ -3164,66 +4789,401 @@
     }
 
     function renderGlossary() {
-      const qStr = state.glossSearch.trim().toLowerCase();
-      const curCat = GLOSSARY.find(g => g.id === state.activeGloss) || GLOSSARY[0];
+      const totalTerms = getTotalGlossaryCount();
+      const masteredCount = state.progress.masteredTerms.length;
+      const lookupPoolCount = getLookupTermPool().length;
 
-      const tabs = GLOSSARY.map(g => `
-        <button onclick="selectGloss('${g.id}')" class="btn ${!qStr && g.id === curCat.id ? 'btn-accent' : ''}">${esc(g.title)}</button>
-      `).join('');
+      const scopePills = [
+        { id: 'gJ', label: '🩹 日志纠偏/点查专包 (22)' },
+        { id: 'lookup', label: `🔥 实时+历史点查词 (${lookupPoolCount})` },
+        { id: 'all', label: `🌐 全部术语 (${totalTerms})` },
+        ...GLOSSARY.filter(g => g.id !== 'gJ').map(g => ({ id: g.id, label: g.title }))
+      ];
 
-      let list = [];
-      if (qStr) {
-        GLOSSARY.forEach(g => g.items.forEach((it, idx) => {
-          if (it.en.toLowerCase().includes(qStr) || it.zh.includes(qStr) || it.tip.toLowerCase().includes(qStr)) {
-            list.push({ ...it, catId: g.id, idx });
-          }
-        }));
-      } else {
-        list = curCat.items.map((it, idx) => ({ ...it, catId: curCat.id, idx }));
-      }
-
-      const cards = list.length ? list.map(it => {
-        const mastered = state.progress.masteredTerms.includes(it.en);
-        return `
-          <div class="gloss-item">
-            <div style="display:flex;flex-direction:column;gap:4px">
-              <div class="text-base bold mono txt-accent ${state.glossHideMode === 'en' ? 'blur-txt' : ''}">${esc(it.en)}</div>
-              <div class="text-sm bold ${state.glossHideMode === 'zh' ? 'blur-txt' : ''}">${esc(it.zh)}</div>
-              <div class="text-xs muted">💡 ${esc(it.tip)}</div>
-            </div>
-            <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:6px;border-top:1px solid var(--border-soft)">
-              ${ttsSupported ? `<button onclick="speakGloss('${it.catId}', ${it.idx})" class="btn btn-secondary">🔊 发音</button>` : ''}
-              <button onclick="toggleMasteredTerm('${it.catId}', ${it.idx})" class="btn ${mastered ? 'btn-primary' : ''}">
-                ${mastered ? '✓ 已斩' : '标为已斩'}
-              </button>
-            </div>
+      const scopeBar = `
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="tabs-scroll">
+            ${scopePills.map(p => `
+              <button onclick="setGlossScope('${p.id}')" class="btn ${state.glossScope === p.id ? 'btn-accent' : ''}">${esc(p.label)}</button>
+            `).join('')}
           </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px" class="muted">
+              <input type="checkbox" ${state.glossOnlyUnmastered ? 'checked' : ''} onchange="toggleOnlyUnmastered()" style="accent-color:var(--primary)" />
+              仅刷/仅看「未斩术语」（已斩 ${masteredCount}/${totalTerms} 词）
+            </label>
+            ${state.termMode === 'flash' ? `
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button onclick="toggleFlashDir()" class="btn btn-secondary">${state.flashDir === 'en2zh' ? '🔄 正面：英文 → 猜中文' : '🔄 正面：中文 → 拼英文'}</button>
+                <button onclick="restartFlashcards()" class="btn btn-secondary">🔀 洗牌重刷</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      let modeBody = '';
+
+      if (state.termMode === 'flash') {
+        const queue = state.flashQueue;
+        const cur = queue[state.flashIdx];
+        if (!queue.length) {
+          modeBody = `
+            <div class="flashcard-stage" style="cursor:default">
+              <div class="text-lg bold txt-success">🎉 当前范围的术语已经全部斩光啦！</div>
+              <div class="text-xs muted">你可以取消勾选“仅刷未斩术语”进行复习，或者切换到上面其他平台词包继续刷。</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+                <button onclick="toggleOnlyUnmastered()" class="btn btn-secondary">查看全部词（含已斩）</button>
+                <button onclick="setGlossScope('gG')" class="btn btn-primary">去刷 G · 自旋芯片与微纳 →</button>
+              </div>
+            </div>
+          `;
+        } else if (!cur) {
+          modeBody = `
+            <div class="flashcard-stage flipped" style="cursor:default">
+              <div class="text-lg bold txt-success">🏆 本轮闪卡速刷完成！</div>
+              <div class="text-sm">本轮斩词 <b class="txt-primary">${state.flashDoneCount}</b> 个 · 稍后巩固回流 <b>${state.flashAgainCount}</b> 次</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+                <button onclick="restartFlashcards()" class="btn btn-primary btn-lg">再来一轮洗牌速刷 🔀</button>
+                <button onclick="setTermMode('quiz')" class="btn btn-accent btn-lg">马上来 10 题闪电测验 ⚡</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const pct = Math.round(((state.flashIdx) / Math.max(1, queue.length)) * 100);
+          const isMastered = state.progress.masteredTerms.includes(cur.en);
+          const frontText = state.flashDir === 'en2zh' ? cur.en : cur.zh;
+          const backMain = state.flashDir === 'en2zh' ? cur.zh : cur.en;
+          modeBody = `
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="bar-track" style="flex:1"><div class="bar-fill" style="width:${pct}%"></div></div>
+              <span class="text-xs mono muted">第 ${state.flashIdx + 1} / ${queue.length} 张 · 本轮已斩 ${state.flashDoneCount}</span>
+            </div>
+
+            <div class="flashcard-stage ${state.flashFlipped ? 'flipped' : ''} anim-pop" onclick="flipFlashcard()">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center">
+                <span class="pill">${esc(cur.catTitle || '核心术语')}</span>
+                ${isMastered ? '<span class="pill pill-primary">✓ 已斩</span>' : ''}
+              </div>
+
+              <div class="${state.flashDir === 'en2zh' ? 'flashcard-word mono' : 'flashcard-zh'}">${esc(frontText)}</div>
+
+              ${ttsSupported && state.flashDir === 'en2zh' ? `
+                <button onclick="event.stopPropagation(); speakRawTerm(${JSON.stringify(cur.en).replace(/"/g, '&quot;')})" class="btn btn-secondary">🔊 听发音</button>
+              ` : ''}
+
+              ${!state.flashFlipped ? `
+                <div class="text-xs muted" style="margin-top:6px">👆 点击卡片空白处（或按空格 Space）翻面核对答案</div>
+              ` : `
+                <div style="width:100%;max-width:560px;padding-top:12px;border-top:2px dashed var(--border);display:flex;flex-direction:column;gap:8px;align-items:center">
+                  <div class="${state.flashDir === 'en2zh' ? 'flashcard-zh' : 'flashcard-word mono'}">${esc(backMain)}</div>
+                  ${ttsSupported && state.flashDir === 'zh2en' ? `
+                    <button onclick="event.stopPropagation(); speakRawTerm(${JSON.stringify(cur.en).replace(/"/g, '&quot;')})" class="btn btn-secondary">🔊 听英文发音</button>
+                  ` : ''}
+                  <div class="tag-box" style="color:var(--fg);text-align:left;width:100%">💡 ${esc(cur.tip)}</div>
+                </div>
+              `}
+            </div>
+
+            <div class="flashcard-actions">
+              <button onclick="gradeFlashcard(false)" class="btn btn-secondary btn-lg">😵 还不熟，稍后重出 (1 / ←)</button>
+              <button onclick="gradeFlashcard(true)" class="btn btn-primary btn-lg">✅ 斩掉此词 +5 XP (2 / →)</button>
+            </div>
+          `;
+        }
+      } else if (state.termMode === 'quiz') {
+        const tq = state.termQuiz;
+        if (!tq || !tq.questions.length) {
+          modeBody = `
+            <div class="flashcard-stage" style="cursor:default">
+              <div class="text-base bold">当前筛选范围没有可出题的未斩术语</div>
+              <div class="text-xs muted">请切换词包或取消“仅刷未斩术语”后再开测。</div>
+              <button onclick="toggleOnlyUnmastered()" class="btn btn-primary">纳入全部词开测</button>
+            </div>
+          `;
+        } else if (tq.finished) {
+          const acc = Math.round((tq.correctCount / tq.questions.length) * 100);
+          modeBody = `
+            <div class="card card-primary anim-pop" style="padding:20px;text-align:center;display:flex;flex-direction:column;gap:14px">
+              <div class="text-lg bold">⚡ 术语闪电测结算：${tq.correctCount} / ${tq.questions.length}（${acc}%）</div>
+              ${tq.wrongItems.length ? `
+                <div style="text-align:left;display:flex;flex-direction:column;gap:8px">
+                  <div class="text-xs bold txt-error">🩹 本轮卡壳术语（建议立刻斩熟）：</div>
+                  ${tq.wrongItems.map(it => `
+                    <div class="tag-box" style="color:var(--fg)"><b>${esc(it.en)}</b> → ${esc(it.zh)} <span class="muted">（${esc(it.tip)}）</span></div>
+                  `).join('')}
+                </div>
+              ` : `<div class="text-sm txt-success bold">🎉 全对通关！这批术语你已经完全拿捏！</div>`}
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                <button onclick="restartTermQuiz()" class="btn btn-primary btn-lg">再来 10 题闪电测 ⚡</button>
+                <button onclick="setTermMode('flash')" class="btn btn-secondary btn-lg">切回闪卡斩词 🃏</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const curQ = tq.questions[tq.idx];
+          const pct = Math.round(((tq.idx + (tq.answered ? 1 : 0)) / tq.questions.length) * 100);
+          const isMastered = state.progress.masteredTerms.includes(curQ.item.en);
+          const optsHtml = curQ.options.map((o, i) => {
+            let cls = '', keyCls = '', keyLabel = String.fromCharCode(65 + i);
+            if (tq.answered) {
+              if (o.correct) { cls = 'is-correct'; keyCls = 'ok'; keyLabel = '✓'; }
+              else if (i === tq.pickedIdx) { cls = 'is-wrong'; keyCls = 'bad'; keyLabel = '✕'; }
+              else { cls = 'is-dim'; }
+            }
+            return `
+              <button onclick="answerTermQuiz(${i})" ${tq.answered ? 'disabled' : ''} class="mcq-opt ${cls}">
+                <span class="opt-key mono ${keyCls}">${keyLabel}</span>
+                <span class="text-sm ${curQ.dir === 'zh2en' ? 'mono bold' : ''}">${esc(o.text)}</span>
+              </button>
+            `;
+          }).join('');
+
+          modeBody = `
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="bar-track" style="flex:1"><div class="bar-fill accent" style="width:${pct}%"></div></div>
+              <span class="text-xs mono muted">第 ${tq.idx + 1} / ${tq.questions.length} 题 · 已对 ${tq.correctCount}</span>
+            </div>
+            <div class="passage-box" style="text-align:center;padding:20px 16px">
+              <div class="text-xs muted" style="margin-bottom:6px">${curQ.dir === 'en2zh' ? '看英文选准确中文专业译名' : '看中文选对应英文术语'} · ${esc(curQ.item.catTitle || '')}</div>
+              <div class="${curQ.dir === 'en2zh' ? 'flashcard-word mono' : 'flashcard-zh'}">${esc(curQ.dir === 'en2zh' ? curQ.item.en : curQ.item.zh)}</div>
+              ${ttsSupported && curQ.dir === 'en2zh' ? `<div style="margin-top:8px"><button onclick="speakRawTerm(${JSON.stringify(curQ.item.en).replace(/"/g, '&quot;')})" class="btn btn-secondary">🔊 听发音</button></div>` : ''}
+            </div>
+            <div class="mcq-list">${optsHtml}</div>
+            ${tq.answered ? `
+              <div class="feedback ${curQ.options[tq.pickedIdx] && curQ.options[tq.pickedIdx].correct ? 'ok' : 'bad'} anim-pop">
+                <div class="text-sm bold">${esc(curQ.item.en)} = ${esc(curQ.item.zh)}</div>
+                <div class="text-xs muted">💡 ${esc(curQ.item.tip)}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px">
+                  <button onclick="toggleMasteredByEn(${JSON.stringify(curQ.item.en).replace(/"/g, '&quot;')})" class="btn ${isMastered ? 'btn-primary' : 'btn-secondary'}">${isMastered ? '✓ 已斩此词' : '顺手斩掉 (+5 XP)'}</button>
+                  <button onclick="nextTermQuiz()" class="btn btn-primary">${tq.idx < tq.questions.length - 1 ? '下一题 →' : '查看本轮成绩 🏆'}</button>
+                </div>
+              </div>
+            ` : ''}
+          `;
+        }
+      } else {
+        // List mode
+        const qStr = state.glossSearch.trim().toLowerCase();
+        let list = [];
+        if (qStr) {
+          getAllGlossaryFlat().forEach(it => {
+            if (it.en.toLowerCase().includes(qStr) || it.zh.includes(qStr) || it.tip.toLowerCase().includes(qStr)) {
+              list.push(it);
+            }
+          });
+          if (state.glossOnlyUnmastered) list = list.filter(it => !state.progress.masteredTerms.includes(it.en));
+        } else {
+          list = getScopedTerms(state.glossScope, state.glossOnlyUnmastered);
+        }
+
+        const cards = list.length ? list.map(it => {
+          const mastered = state.progress.masteredTerms.includes(it.en);
+          const safeEnAttr = JSON.stringify(it.en).replace(/"/g, '&quot;');
+          return `
+            <div class="gloss-item">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div class="text-base bold mono txt-accent ${state.glossHideMode === 'en' ? 'blur-txt' : ''}">${esc(it.en)}</div>
+                <div class="text-sm bold ${state.glossHideMode === 'zh' ? 'blur-txt' : ''}">${esc(it.zh)}</div>
+                <div class="text-xs muted">💡 ${esc(it.tip)}</div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:6px;border-top:1px solid var(--border-soft)">
+                ${ttsSupported ? `<button onclick="speakRawTerm(${safeEnAttr})" class="btn btn-secondary">🔊 发音</button>` : ''}
+                <button onclick="toggleMasteredByEn(${safeEnAttr})" class="btn ${mastered ? 'btn-primary' : ''}">
+                  ${mastered ? '✓ 已斩' : '标为已斩'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('') : `<div class="tag-box">当前过滤条件下没有匹配的术语（可取消“仅看未斩”或清空搜索词）。</div>`;
+
+        modeBody = `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="text" class="search-input" value="${esc(state.glossSearch)}" oninput="onGlossSearch(this.value)" placeholder="🔍 跨全部 ${totalTerms} 词搜索英文、中文或平台关键词（如 MRAM / 波导 / 丢包）…" />
+            ${state.glossSearch ? `<button onclick="clearGlossSearch()" class="btn btn-secondary">清空</button>` : ''}
+            <button onclick="setGlossHide('none')" class="btn ${state.glossHideMode === 'none' ? 'btn-accent' : ''}">全显</button>
+            <button onclick="setGlossHide('zh')" class="btn ${state.glossHideMode === 'zh' ? 'btn-accent' : ''}">🙈 遮中文</button>
+            <button onclick="setGlossHide('en')" class="btn ${state.glossHideMode === 'en' ? 'btn-accent' : ''}">🙈 遮英文</button>
+          </div>
+          <div class="tag-box">📌 当前显示 ${list.length} 条术语（悬停模糊项即可偷看答案）</div>
+          <div class="gloss-grid">${cards}</div>
         `;
-      }).join('') : `<div class="tag-box">没有搜到匹配“${esc(state.glossSearch)}”的术语。</div>`;
+      }
 
       return `
         ${renderTopBar()}
         <section class="card anim-pop" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border-soft)">
             <div>
-              <div class="text-base bold">📚 电子信息 6 大域核心术语库（共 100 词）</div>
-              <div class="text-xs muted" style="margin-top:2px">悬停模糊项即可偷看答案；考前把 6 组过一遍，看懂陌生电子信息摘要就不发怵。</div>
+              <div class="text-base bold">⚡ 电子信息术语速学舱（共 ${totalTerms} 词 · 覆盖 10 大平台/专题）</div>
+              <div class="text-xs muted" style="margin-top:2px">专门解决“已斩 0 词”痛点：用闪卡 3 分钟斩完日志生词，再用 10 题闪电测闭卷验收！</div>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button onclick="setGlossHide('none')" class="btn ${state.glossHideMode === 'none' ? 'btn-accent' : ''}">全显</button>
-              <button onclick="setGlossHide('zh')" class="btn ${state.glossHideMode === 'zh' ? 'btn-accent' : ''}">🙈 遮中文(测英译中)</button>
-              <button onclick="setGlossHide('en')" class="btn ${state.glossHideMode === 'en' ? 'btn-accent' : ''}">🙈 遮英文(测回忆)</button>
+            <div class="seg-bar">
+              <button onclick="setTermMode('flash')" class="btn ${state.termMode === 'flash' ? 'btn-primary' : ''}">🃏 闪卡斩词</button>
+              <button onclick="setTermMode('quiz')" class="btn ${state.termMode === 'quiz' ? 'btn-primary' : ''}">⚡ 10题闪电测</button>
+              <button onclick="setTermMode('list')" class="btn ${state.termMode === 'list' ? 'btn-primary' : ''}">📖 全量词表</button>
             </div>
           </div>
 
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <input type="text" class="search-input" value="${esc(state.glossSearch)}" oninput="onGlossSearch(this.value)" placeholder="🔍 跨全部 100 词快速搜索英文或中文（如 latency / 耦合 / 量化）…" />
-            ${state.glossSearch ? `<button onclick="clearGlossSearch()" class="btn btn-secondary">清空</button>` : ''}
+          ${scopeBar}
+          ${modeBody}
+        </section>
+      `;
+    }
+
+    function renderLitLab() {
+      const litDoneMap = state.progress.completedLit || {};
+      const litDoneCount = Object.keys(litDoneMap).length;
+
+      // Single-passage studio mode
+      if (state.activeLitId && state.litWork) {
+        const item = LITERATURE_LAB.find(x => x.id === state.activeLitId);
+        const w = state.litWork;
+        if (!item) { state.activeLitId = null; return renderLitLab(); }
+        const curIdx = LITERATURE_LAB.findIndex(x => x.id === item.id);
+        const nextItem = LITERATURE_LAB[(curIdx + 1) % LITERATURE_LAB.length];
+
+        const checksHtml = item.checklist.map((c, i) => `
+          <label class="check-item ${w.checked[i] ? 'checked' : ''}">
+            <input type="checkbox" ${w.checked[i] ? 'checked' : ''} ${w.submitted ? 'disabled' : ''} onchange="toggleLitCheck(${i})" />
+            <span>${esc(c)}</span>
+          </label>
+        `).join('');
+
+        return `
+          ${renderTopBar()}
+          <section class="card play-card anim-pop">
+            <div class="hud" style="flex-wrap:wrap">
+              <button onclick="closeLitPassage()" class="btn btn-secondary">← 返回文献篇目</button>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="pill pill-accent">${esc(item.platform)}</span>
+                <span class="pill mono">难度 ${'★'.repeat(item.difficulty)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <span id="lit-clock" class="pill mono ${w.timerSec <= 60 ? 'pill-error' : 'pill-warn'}">⏱️ ${formatClock(w.timerSec)}</span>
+                <button onclick="toggleLitTimer()" class="btn btn-secondary">${w.timerRunning ? '⏸ 暂停' : '▶ 开始计时'}</button>
+                <button onclick="resetLitTimer()" class="btn btn-secondary" title="重置计时器">↺</button>
+              </div>
+            </div>
+
+            <div class="text-base bold">${esc(item.title)}</div>
+
+            <div class="passage-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
+                <span class="text-xs bold txt-accent">📑 文献选段（点击任意带虚线英文词即可离线点查 📖）：</span>
+                ${ttsSupported ? `<button onclick="speakLitPassage()" class="btn btn-secondary">🔊 朗读全段</button>` : ''}
+              </div>
+              <div>${renderClickableEn(item.passage)}</div>
+            </div>
+
+            <div class="incoming-box">
+              <div class="text-xs bold txt-primary">任务 ① · 核心长难句英译汉（建议 5 分钟内完成）：</div>
+              <div class="text-sm bold" style="line-height:1.7">${renderClickableEn(item.translateTarget)}</div>
+              <textarea class="exam-textarea" ${w.revealed ? 'readonly' : ''} oninput="updateLitInput('userTrans', this.value)" placeholder="在此写下你的中文译文（或先口头/纸上翻译，完成后点下方揭晓）…">${esc(w.userTrans)}</textarea>
+            </div>
+
+            <div class="incoming-box">
+              <div class="text-xs bold txt-accent">任务 ② · 英文学术简答（用 1–2 句主谓完整英文作答）：</div>
+              <div class="text-sm bold" style="line-height:1.7">${renderClickableEn(item.shortQ)}</div>
+              <div class="warn-box">⚠️ <b>本篇简答防扣分提醒：</b>${esc(item.shortTips)}</div>
+              <textarea class="exam-textarea" ${w.revealed ? 'readonly' : ''} oninput="updateLitInput('userShort', this.value)" placeholder="Write 1–2 complete English sentences without sentence fragments or comma splices…">${esc(w.userShort)}</textarea>
+            </div>
+
+            ${!w.revealed ? `
+              <button onclick="revealLitAnswer()" class="btn btn-accent btn-lg" style="width:100%">写好了！揭晓参考译文、长难句拆解与得分点 🔍</button>
+            ` : `
+              <div class="card card-primary anim-pop" style="padding:16px 18px;display:flex;flex-direction:column;gap:14px">
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  <span class="text-xs bold txt-success">✅ 任务 ① 参考中文译文：</span>
+                  <div class="text-sm bold" style="line-height:1.7">${esc(item.translateRef)}</div>
+                </div>
+
+                <div class="breakdown-box">
+                  <div class="text-xs bold txt-accent">🔍 长难句结构 & 术语防错逐条拆解：</div>
+                  ${item.breakdown.map(line => `<div class="text-xs" style="line-height:1.65">${esc(line)}</div>`).join('')}
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:5px;padding-top:8px;border-top:1px solid var(--border-soft)">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <span class="text-xs bold txt-accent">✅ 任务 ② 英文简答满分范文（点词可查）：</span>
+                    ${ttsSupported ? `<button onclick="speakLitShortRef()" class="btn btn-secondary">🔊 听读范文</button>` : ''}
+                  </div>
+                  <div class="text-sm" style="font-weight:600;line-height:1.75">${renderClickableEn(item.shortRef)}</div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:7px;padding-top:8px;border-top:1px solid var(--border-soft)">
+                  <span class="text-xs bold muted">📋 勾选你实际命中的得分点（将自动记入「复盘日志」方便追踪进步）：</span>
+                  ${checksHtml}
+                </div>
+
+                ${!w.submitted ? `
+                  <button onclick="submitLitWork()" class="btn btn-primary btn-lg" style="width:100%">保存自评、领取 XP 并写入复盘日志 ✓</button>
+                ` : `
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:4px">
+                    <span class="text-xs bold txt-success">🎉 已保存至本地记录与复盘日志！</span>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                      <button onclick="openLitPassage('${item.id}')" class="btn btn-secondary">再练一次本篇</button>
+                      <button onclick="openLitPassage('${nextItem.id}')" class="btn btn-primary">练下一篇：${esc(nextItem.title.slice(0, 14))}… →</button>
+                    </div>
+                  </div>
+                `}
+              </div>
+            `}
+          </section>
+        `;
+      }
+
+      // Passage picker mode
+      const cats = [
+        { id: 'all', label: `全部 (${LITERATURE_LAB.length})` },
+        { id: 'review', label: '🩹 日志复盘强化 (3)' },
+        { id: 'hardware', label: '🔧 芯片与硬件 (1)' },
+        { id: 'comm', label: '📡 光电/通信/电网 (2)' },
+        { id: 'control', label: '🚁 导航/仿真/机器人/PHM (3)' },
+        { id: 'ai', label: '🤖 AI/博弈/医工 (3)' }
+      ];
+      const filtered = state.litFilter === 'all'
+        ? LITERATURE_LAB
+        : LITERATURE_LAB.filter(x => x.cat === state.litFilter);
+
+      const cardsHtml = filtered.map(it => {
+        const rec = litDoneMap[it.id];
+        return `
+          <div class="lit-card ${rec ? 'done' : ''}">
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                <span class="pill pill-accent" style="font-size:11px">${esc(it.platform)}</span>
+                <span class="text-xs mono ${rec ? 'txt-success bold' : 'muted'}">
+                  ${rec ? `✓ 最佳 ${rec.bestHit}/${rec.total}` : `⏱️ ${it.estMin} 分钟 · ${'★'.repeat(it.difficulty)}`}
+                </span>
+              </div>
+              <div class="text-sm bold">${esc(it.title)}</div>
+              <div class="text-xs muted" style="line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(it.passage)}</div>
+            </div>
+            <div class="divider-top">
+              <span class="text-xs muted">1 句精译 + 1 题英文简答 + 句法拆解</span>
+              <button onclick="openLitPassage('${it.id}')" class="btn ${rec ? 'btn-secondary' : 'btn-primary'}">${rec ? '复刷提分 →' : '开始实战 →'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        ${renderTopBar()}
+        <section class="card anim-pop" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border-soft)">
+            <div>
+              <div class="text-base bold">📖 独立文献翻译与英文简答工坊（共 ${LITERATURE_LAB.length} 篇真题级选段）</div>
+              <div class="text-xs muted" style="margin-top:2px">跳过选择题直接高强度练“英译汉 + 英文简答”，覆盖北航国新院各主要博导平台 + 你的日志薄弱点复刷。</div>
+            </div>
+            <span class="pill pill-primary mono">已完成 ${litDoneCount} / ${LITERATURE_LAB.length} 篇</span>
           </div>
 
-          ${!qStr ? `<div class="tabs-scroll">${tabs}</div><div class="tag-box">📌 ${esc(curCat.desc)}</div>` : `<div class="tag-box">🔎 全库搜索结果：共 ${list.length} 条</div>`}
+          <div class="tabs-scroll">
+            ${cats.map(c => `<button onclick="setLitFilter('${c.id}')" class="btn ${state.litFilter === c.id ? 'btn-accent' : ''}">${esc(c.label)}</button>`).join('')}
+          </div>
 
-          <div class="gloss-grid">${cards}</div>
+          <div class="lit-grid">${cardsHtml}</div>
         </section>
       `;
     }
@@ -3248,6 +5208,13 @@
             <div class="text-base bold">📝 笔试英文简答 · 5 大考场零失误改写模板</div>
             <div class="text-xs muted" style="margin-top:3px">博士英语笔试简答不考文采，只考“信息找对 + 句子主谓完整 + 不整段硬抄”。考场上直接选下面对应骨架，把原文关键词填进去就行。</div>
           </div>
+
+          <div class="warn-box">
+            <b>🩹 你的专属日志纠偏（2 条英文简答高频扣分雷区）：</b><br/>
+            1. <b>杜绝 Because 残句</b>（复盘 e3_q6）：不要直接写 <code>Because in a shared network, ...</code>，应先写完整主句 <code>A shared network threatens the system because ...</code>。<br/>
+            2. <b>杜绝逗号拼接 Comma Splice</b>（复盘 e6_q3）：不要把两个独立主句只用逗号隔开（<code>One benefit is..., another benefit is...</code>），应改成句号/分号，或合并为 <code>Federated learning preserves privacy and reduces uplink bandwidth usage.</code>。
+          </div>
+
           <div style="display:flex;flex-direction:column;gap:12px">${cards}</div>
         </section>
       `;
@@ -3260,6 +5227,7 @@
       else if (state.view === 'play') root.innerHTML = renderPlay();
       else if (state.view === 'result') root.innerHTML = renderResult();
       else if (state.view === 'glossary') root.innerHTML = renderGlossary();
+      else if (state.view === 'litlab') root.innerHTML = renderLitLab();
       else if (state.view === 'templates') root.innerHTML = renderTemplates();
       renderDictPopover();
     }
@@ -3309,8 +5277,29 @@
     };
 
     window.switchTab = function(tab) {
-      clearTimer(); state.dictPopup = null; sfx.click(); state.view = tab; state.session = null;
+      clearTimer(); clearLitTimer(); state.dictPopup = null; sfx.click();
+      state.view = tab; state.session = null;
+      if (tab !== 'litlab') { state.activeLitId = null; state.litWork = null; }
       if (tab === 'home') setPetReaction('idle');
+      if (tab === 'glossary') {
+        if (state.termMode === 'flash' && !state.flashQueue.length) initFlashcards(true);
+        if (state.termMode === 'quiz' && !state.termQuiz) buildTermQuiz();
+      }
+      render();
+    };
+    window.openRapidTerms = function(mode = 'flash', scope = 'gJ') {
+      clearTimer(); clearLitTimer(); state.dictPopup = null; sfx.click();
+      state.view = 'glossary';
+      state.session = null;
+      state.termMode = mode;
+      state.glossScope = scope;
+      if (mode === 'flash') initFlashcards(true);
+      if (mode === 'quiz') buildTermQuiz();
+      render();
+    };
+    window.togglePlatformGuide = function() {
+      sfx.click();
+      state.showPlatformGuide = !state.showPlatformGuide;
       render();
     };
     window.toggleSound = function() {
@@ -3332,7 +5321,7 @@
       sfx.click();
       state.dictPopup = null;
       if (state.view !== 'home') {
-        clearTimer(); state.view = 'home'; state.session = null; state.showSyncPanel = true;
+        clearTimer(); clearLitTimer(); state.view = 'home'; state.session = null; state.activeLitId = null; state.litWork = null; state.showSyncPanel = true;
       } else {
         state.showSyncPanel = !state.showSyncPanel;
       }
@@ -3396,6 +5385,7 @@
         state.progress = {
           xp: data.x || 0,
           completedLevels: (data.c && typeof data.c === 'object') ? data.c : {},
+          completedLit: (data.l && typeof data.l === 'object') ? data.l : (state.progress.completedLit || {}),
           mistakes: Array.isArray(data.m) ? data.m : [],
           masteredTerms: Array.isArray(data.t) ? data.t : [],
           sessionsDone: data.s || 0,
@@ -3431,18 +5421,130 @@
       sfx.click(); render();
     };
 
-    window.selectGloss = function(id) { sfx.click(); state.activeGloss = id; render(); };
+    // Rapid Term Studio Actions
+    window.setTermMode = function(mode) {
+      sfx.click();
+      state.termMode = mode;
+      if (mode === 'flash') initFlashcards(true);
+      else if (mode === 'quiz') buildTermQuiz();
+      render();
+    };
+    window.setGlossScope = function(scope) {
+      sfx.click();
+      state.glossScope = scope;
+      state.activeGloss = scope;
+      if (state.termMode === 'flash') initFlashcards(true);
+      else if (state.termMode === 'quiz') buildTermQuiz();
+      render();
+    };
+    window.toggleOnlyUnmastered = function() {
+      sfx.click();
+      state.glossOnlyUnmastered = !state.glossOnlyUnmastered;
+      if (state.termMode === 'flash') initFlashcards(true);
+      else if (state.termMode === 'quiz') buildTermQuiz();
+      render();
+    };
+    window.toggleFlashDir = function() {
+      sfx.click();
+      state.flashDir = state.flashDir === 'en2zh' ? 'zh2en' : 'en2zh';
+      state.flashFlipped = false;
+      render();
+    };
+    window.restartFlashcards = function() {
+      sfx.click();
+      initFlashcards(true);
+      render();
+    };
+    window.flipFlashcard = function() {
+      if (!state.flashQueue[state.flashIdx]) return;
+      state.flashFlipped = !state.flashFlipped;
+      sfx.reveal();
+      render();
+    };
+    window.gradeFlashcard = function(mastered) {
+      const cur = state.flashQueue[state.flashIdx];
+      if (!cur) return;
+      if (mastered) {
+        if (!state.progress.masteredTerms.includes(cur.en)) {
+          state.progress.masteredTerms.push(cur.en);
+          state.progress.xp += 5;
+          spawnFloatXp('+5 XP');
+        }
+        state.flashDoneCount += 1;
+        sfx.correct(Math.min(4, state.flashDoneCount));
+        saveProgress();
+      } else {
+        state.flashAgainCount += 1;
+        sfx.chipUndo();
+        // Re-insert 3 cards later so user immediately reinforces it
+        const insertAt = Math.min(state.flashQueue.length, state.flashIdx + 4);
+        state.flashQueue.splice(insertAt, 0, cur);
+      }
+      state.flashIdx += 1;
+      state.flashFlipped = false;
+      if (state.flashIdx >= state.flashQueue.length) {
+        sfx.win();
+        spawnConfetti(24);
+      }
+      render();
+    };
+    window.restartTermQuiz = function() {
+      sfx.click();
+      buildTermQuiz();
+      render();
+    };
+    window.answerTermQuiz = function(optIdx) {
+      const tq = state.termQuiz;
+      if (!tq || tq.answered || tq.finished) return;
+      const curQ = tq.questions[tq.idx];
+      const opt = curQ.options[optIdx];
+      if (!opt) return;
+      tq.answered = true;
+      tq.pickedIdx = optIdx;
+      if (opt.correct) {
+        tq.correctCount += 1;
+        state.progress.xp += 10;
+        sfx.correct(Math.min(5, tq.correctCount));
+        spawnFloatXp('+10 XP');
+      } else {
+        tq.wrongItems.push(curQ.item);
+        sfx.wrong();
+      }
+      saveProgress();
+      render();
+    };
+    window.nextTermQuiz = function() {
+      const tq = state.termQuiz;
+      if (!tq) return;
+      sfx.click();
+      if (tq.idx < tq.questions.length - 1) {
+        tq.idx += 1;
+        tq.answered = false;
+        tq.pickedIdx = null;
+      } else {
+        tq.finished = true;
+        state.progress.sessionsDone += 1;
+        state.progress.log.sessions.push({
+          time: nowStamp(),
+          title: '⚡ 术语速学舱 · 闪电测',
+          acc: Math.round((tq.correctCount / Math.max(1, tq.questions.length)) * 100),
+          maxCombo: tq.correctCount,
+          xp: tq.correctCount * 10
+        });
+        saveProgress();
+        sfx.win();
+        spawnConfetti(24);
+      }
+      render();
+    };
     window.setGlossHide = function(mode) { sfx.click(); state.glossHideMode = mode; render(); };
     window.onGlossSearch = function(val) { state.glossSearch = val; render(); const inp = document.querySelector('.search-input'); if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); } };
     window.clearGlossSearch = function() { sfx.click(); state.glossSearch = ''; render(); };
-    window.speakGloss = function(catId, idx) {
-      const cat = GLOSSARY.find(g => g.id === catId);
-      if (cat && cat.items[idx]) speakText(cat.items[idx].en.replace(/\s*\([^)]*\)/g, ''), 0.92);
+    window.speakRawTerm = function(en) {
+      if (en) speakText(String(en).replace(/\s*\([^)]*\)/g, '').replace(/\s*vs\s*/gi, ' versus '), 0.92);
     };
-    window.toggleMasteredTerm = function(catId, idx) {
-      const cat = GLOSSARY.find(g => g.id === catId);
-      if (!cat || !cat.items[idx]) return;
-      const en = cat.items[idx].en;
+    window.toggleMasteredByEn = function(en) {
+      if (!en) return;
       if (state.progress.masteredTerms.includes(en)) {
         state.progress.masteredTerms = state.progress.masteredTerms.filter(x => x !== en);
         sfx.chipUndo();
@@ -3452,7 +5554,88 @@
         sfx.correct(1);
         spawnFloatXp('+5 XP');
       }
-      saveProgress(); render();
+      saveProgress();
+      render();
+    };
+
+    // Literature Studio Actions
+    window.setLitFilter = function(cat) { sfx.click(); state.litFilter = cat; render(); };
+    window.openLitPassage = openLitPassage;
+    window.closeLitPassage = function() {
+      clearLitTimer();
+      sfx.click();
+      state.dictPopup = null;
+      state.activeLitId = null;
+      state.litWork = null;
+      render();
+    };
+    window.toggleLitTimer = toggleLitTimer;
+    window.resetLitTimer = resetLitTimer;
+    window.updateLitInput = function(field, val) { if (state.litWork) state.litWork[field] = val; };
+    window.revealLitAnswer = function() {
+      if (!state.litWork) return;
+      clearLitTimer();
+      state.litWork.timerRunning = false;
+      state.litWork.revealed = true;
+      sfx.reveal();
+      render();
+    };
+    window.toggleLitCheck = function(idx) {
+      const w = state.litWork;
+      if (!w || w.submitted) return;
+      w.checked[idx] = !w.checked[idx];
+      sfx.checkTick(w.checked.filter(Boolean).length);
+      render();
+    };
+    window.submitLitWork = function() {
+      const w = state.litWork;
+      const item = w && LITERATURE_LAB.find(x => x.id === w.id);
+      if (!w || !item || w.submitted) return;
+      w.submitted = true;
+      const hit = w.checked.filter(Boolean).length;
+      const total = item.checklist.length;
+      const missed = item.checklist.filter((_, idx) => !w.checked[idx]);
+      const gain = 25 + hit * 8;
+      state.progress.xp += gain;
+      state.progress.sessionsDone += 1;
+      const prev = state.progress.completedLit[item.id];
+      state.progress.completedLit[item.id] = {
+        bestHit: Math.max(prev ? prev.bestHit : 0, hit),
+        total,
+        lastTime: nowStamp()
+      };
+      state.progress.log.bossDrafts.push({
+        id: item.id,
+        domain: `[文献工坊] ${item.title}`,
+        time: nowStamp(),
+        hit,
+        total,
+        userTrans: (w.userTrans || '').trim(),
+        userShort: (w.userShort || '').trim(),
+        missed
+      });
+      if (state.progress.log.bossDrafts.length > 25) state.progress.log.bossDrafts.shift();
+      state.progress.log.sessions.push({
+        time: nowStamp(),
+        title: `📖 文献工坊 · ${item.title}`,
+        acc: Math.round((hit / Math.max(1, total)) * 100),
+        maxCombo: hit,
+        xp: gain
+      });
+      if (state.progress.log.sessions.length > 25) state.progress.log.sessions.shift();
+      saveProgress();
+      sfx.win();
+      spawnConfetti(28);
+      spawnFloatXp('+' + gain + ' XP');
+      render();
+    };
+    window.speakLitPassage = function() {
+      const item = state.activeLitId && LITERATURE_LAB.find(x => x.id === state.activeLitId);
+      if (item) speakText(item.passage, 0.94);
+    };
+    window.speakLitShortRef = function() {
+      const item = state.activeLitId && LITERATURE_LAB.find(x => x.id === state.activeLitId);
+      if (item) speakText(item.shortRef, 0.94);
     };
 
     window.speakCurrentPhrase = function() {
@@ -3493,6 +5676,14 @@
       if (e.key === 'Escape' && state.dictPopup) { closeDict(); return; }
       const tag = (e.target && e.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea') return;
+
+      // Flashcard shortcuts in Rapid Term Studio
+      if (state.view === 'glossary' && state.termMode === 'flash' && state.flashQueue[state.flashIdx]) {
+        if (e.code === 'Space') { e.preventDefault(); window.flipFlashcard(); return; }
+        if (e.key === '1' || e.key === 'ArrowLeft') { e.preventDefault(); window.gradeFlashcard(false); return; }
+        if (e.key === '2' || e.key === 'ArrowRight') { e.preventDefault(); window.gradeFlashcard(true); return; }
+      }
+
       if (state.view !== 'play' || !state.session) return;
       const s = state.session;
       const q = s.questions[s.idx];

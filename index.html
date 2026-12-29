@@ -431,6 +431,38 @@
     .link-btn { font-size: 12px; color: var(--muted); text-decoration: underline; cursor: pointer; }
     .link-btn:hover { color: var(--error); }
     .link-btn.danger { color: var(--error); font-weight: 700; }
+
+    /* ===== Engagement & Real-Speaking Upgrade ===== */
+    .daily-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 720px) { .daily-grid { grid-template-columns: 3fr 2fr; } }
+    .daily-card { padding: 14px 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .ring-wrap { position: relative; width: 76px; height: 76px; flex-shrink: 0; }
+    .ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+    .ring-label b { font-size: 19px; font-weight: 900; }
+    .ring-label span { font-size: 11px; color: var(--muted); }
+    .week-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .day-col { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); }
+    .day-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; border: 2px solid transparent; }
+    .day-dot.part { background: rgba(88, 204, 2, 0.22); color: var(--primary); }
+    .day-dot.full { background: rgba(255, 200, 0, 0.24); }
+    .day-dot.today { border-color: var(--accent); }
+    .free-card { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; border-color: var(--primary); }
+    .mic-panel { padding: 14px; border-radius: 14px; border: 2px solid var(--error); background: var(--error-bg); display: flex; flex-direction: column; gap: 10px; }
+    .mic-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--error); flex-shrink: 0; animation: micPulse 1.1s ease-out infinite; }
+    @keyframes micPulse { 0% { box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.6); } 70% { box-shadow: 0 0 0 11px rgba(255, 75, 75, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 75, 75, 0); } }
+    .rec-live { min-height: 46px; padding: 10px 12px; border-radius: 12px; background: var(--content); border: 2px dashed var(--border); font-size: 15px; font-weight: 600; line-height: 1.6; }
+    .rec-result { padding: 12px 14px; border-radius: 14px; background: var(--content); border: 2px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+    .tok-hit { color: var(--primary); font-weight: 700; }
+    .tok-miss { color: var(--error); font-weight: 700; text-decoration: underline wavy; text-underline-offset: 4px; }
+    .score-big { font-size: 26px; font-weight: 900; }
+    .shadow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: var(--secondary); }
+    .blind-box { width: 100%; padding: 14px; border-radius: 12px; border: 2px dashed var(--accent); background: rgba(28, 176, 246, 0.08); color: var(--fg); font-size: 14px; font-weight: 700; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; cursor: pointer; }
+    .frame-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .frame-chip { padding: 6px 11px; border-radius: 10px; background: var(--secondary); font-size: 12.5px; font-weight: 700; }
+    .stat-mini { flex: 1; min-width: 92px; padding: 10px 12px; border-radius: 12px; background: var(--content); border: 2px solid var(--border); text-align: center; }
+    .check-item { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-radius: 12px; background: var(--content); border: 2px solid var(--border); cursor: pointer; font-size: 13px; }
+    .check-item.checked { border-color: var(--primary); background: var(--success-bg); }
+    .check-item input { margin-top: 3px; accent-color: var(--primary); flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -481,6 +513,7 @@
 
     // Set iOS 17+ Safari AudioSession to playback so SFX works even when Silent Mode is ON
     function ensurePlaybackSession() {
+      if (window.__micBusy) return;
       try {
         if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
           navigator.audioSession.type = 'playback';
@@ -803,7 +836,7 @@
         happy: ['汪汪汪！精准拿下，快大声跟读一遍！', '开心转圈圈！这句听起来超像母语者！', '好耶！又攻克一个高频骨架！'],
         combo: ['🔥 汪汪暴走连击！流利度拉满啦！', '👑 超级连击！这波口语面试稳过！'],
         sad: ['呜呜…没关系汪！提前排掉一个雷超划算的～', '不气馁！已送进复活池，下次一口气拿下！'],
-        poke: ['汪汪！（蹭蹭你）记得告别 It\'s take 和 Though...but 哦！', '呜汪！累了就切“不限时”，轻松跟读两句～', '汪！点一下 4 抽屉急救卡，30 秒就能复习一遍！']
+        poke: ['汪汪！（蹭蹭你）记得告别 It\'s take 和 Though...but 哦！', '呜汪！累了就切“不限时”，轻松跟读两句～', '汪！点一下 5 抽屉急救卡，30 秒就能复习一遍！']
       }
     };
 
@@ -824,7 +857,9 @@
       'about': ['prep. 大约；关于', 'about eight minutes（大约八分钟）'],
       'adaptation': ['n. 适应', 'collective adaptation（群体适应）'],
       'affect': ['v. 影响', 'affects collective adaptation（影响群体适应）'],
-      'after': ['prep. 在……之后', 'after 9 pm（晚上九点后）'],
+      'after': ['prep. 在……之后', 'after 9 pm / after my nap'],
+      'afternoon': ['n. 下午', 'an afternoon nap（午睡，注意用 an）'],
+      'afterwards': ['adv. 之后，后来', 'I felt energetic afterwards.（之后很有精神）'],
       'again': ['adv. 再一次', 'Could you say that again?（能再说一遍吗？）'],
       'allocation': ['n. 分配', 'resource / exploration allocation（资源/探索分配）'],
       'almost': ['adv. 几乎，差点', 'I almost missed the meeting（注意别加 am！）'],
@@ -837,9 +872,11 @@
       'another': ['det. 另一个，又一次', 'gave him another chance'],
       'anything': ['pron. 任何事', 'I don\'t know anything about...'],
       'anyway': ['adv. 反正，不管怎样', 'there\'s no bus on campus anyway（口语收尾神词）'],
+      'application': ['n. 申请', 'doctoral application materials（博士申请材料）'],
       'around': ['prep. 绕着，在周围', 'run around the playground（绕操场跑步）'],
       'asleep': ['adj. 睡着的', 'fall/fell asleep（入睡）；didn\'t fall asleep until three'],
       'assume': ['v. 假设', 'no need to assume instant convergence'],
+      'act': ['v. 行动，行事', 'act in their own interests（按自身利益行事）'],
       'back': ['adv. 回去，回来', 'get back to my dorm（回宿舍）'],
       'background': ['n. 背景', 'mathematical modeling background'],
       'bad': ['adj. 难过的；糟糕的', 'feel bad for someone（替某人感到难过/同情）'],
@@ -848,6 +885,7 @@
       'beef': ['n. 牛肉', 'without much beef（没多少牛肉）'],
       'before': ['prep./conj. 在……之前', 'before leaving（离开前）'],
       'begin': ['v. 开始', 'began working out'],
+      'behavior': ['n. 行为', 'study their behavior（研究他们的行为）'],
       'beside': ['prep. 在……旁边', 'beside my chair（在我椅子旁边）'],
       'bike': ['n./v. 自行车；骑车', 'ride a bike / biking in the rain'],
       'broth': ['n. 汤底，高汤', 'the broth is great（面汤很鲜，比 soup 更地道）'],
@@ -866,13 +904,19 @@
       'cold': ['adj. 冷的', 'cold water / cold weather'],
       'collective': ['adj. 群体的，集体的', 'collective adaptation（群体适应）'],
       'college': ['n. 大学', 'in college（上大学时）'],
+      'collude': ['v. 合谋，串通', 'collude WITH workers to deceive requesters（固定搭配 with）'],
       'collusion': ['n. 合谋', 'solve collusion（解决合谋问题）'],
+      'come': ['v. 想到（搭配 up with）', 'How did you come up with the idea?（你是怎么构思出这个想法的？）'],
       'compare': ['v. 比较，对比', 'Compared to A, B focuses on...（相比 A，B 关注……）'],
       'complain': ['v. 抱怨（不及物！）', 'complain ABOUT it（必须加 about，不能直接 complain it）'],
+      'complete': ['adj. 完整的', 'a complete conversation（一段完整的对话）'],
       'completely': ['adv. 完全地', 'solve collusion completely'],
+      'confident': ['adj. 自信的，有把握的', 'feel more confident about the application'],
       'connect': ['v. 联系，连接', 'connect this framework to...'],
+      'consider': ['v. 考虑，纳入', 'decided to consider all three parties（决定把三方都纳入模型）'],
       'convergence': ['n. 收敛', 'instant convergence（瞬间收敛）'],
       'converge': ['v. 收敛', 'converges to it globally（全局收敛到该点）'],
+      'conversation': ['n. 对话', 'have a complete conversation'],
       'cook': ['v. 做饭', 'hard for me to cook in my dorm'],
       'cooperation': ['n. 合作', 'affects cooperation（影响合作）'],
       'core': ['adj. 核心的', 'reveals the core mechanism'],
@@ -880,27 +924,31 @@
       'crowdsourcing': ['n. 众包', 'crowdsourcing systems（众包系统）'],
       'currently': ['adv. 目前，当前', 'I\'m currently working on...'],
       'day': ['n. 天，日子', 'rainy days（下雨天）'],
-      'decide': ['v. 决定', '口语中“由谁决定”常说 It\'s up to...'],
+      'deceive': ['v. 欺骗', 'collude with workers to deceive requesters（合谋欺骗请求方）'],
+      'decide': ['v. 决定', 'decided to consider all three parties；口语“由谁决定”说 It\'s up to...'],
       'decision-making': ['n. 决策', 'multi-agent decision-making'],
       'depend': ['v. 取决于', 'It depends on...（看情况/取决于……）'],
       'deploy': ['v. 部署', 'directly deploy this rule'],
       'describe': ['v. 描述，形容', 'I don\'t know how to describe it in English.'],
+      'design': ['v. 设计', '注意主谓一致：I design / My model uses（勿说 I designs）'],
       'dinner': ['n. 晚饭', 'where we eat for dinner'],
       'dipping': ['n./adj. 蘸的', 'dipping sauce（蘸料）'],
       'directly': ['adv. 直接地', 'directly deploy / eat directly'],
       'dislike': ['v. 不喜欢', 'It\'s not that I dislike running...'],
       'distribute': ['v. 分配，分布', 'how exploration is distributed'],
+      'doctoral': ['adj. 博士的', 'doctoral application materials（博士申请材料）'],
       'dorm': ['n. 宿舍（dormitory 口语简称）', 'ride back to my dorm'],
       'drink': ['v. 喝', 'I\'d rather drink dumpling soup...'],
       'drive': ['v. 驱动，促使', 'payoff feedback drives exploration'],
       'dumpling': ['n. 饺子', 'eat dumplings plain（不蘸料直接吃饺子）'],
       'during': ['prep. 在……期间', 'felt stressed during the meeting'],
-      'dynamics': ['n. 动力学', 'evolutionary game dynamics'],
+      'dynamics': ['n. 动力学', 'evolutionary game dynamics（注意用 evolutionary）'],
       'earlier': ['adj. 早先的，之前的', 'Compared to my earlier work...'],
       'easily': ['adv. 容易地', 'get tired more easily now'],
       'eat': ['v. 吃（过去式 ate / 分词 eaten）', 'where we eat / feel like eating'],
       'edible': ['adj. 可食用的，还能吃的', 'it was still edible（虽然做失败了但还能吃）'],
       'eight': ['num. 八', 'about eight minutes'],
+      'energetic': ['adj. 精力充沛的，有精神的', 'I felt energetic afterwards.（睡醒后很有精神）'],
       'english': ['n. 英语', 'describe it in English'],
       'even': ['adv. 甚至，即使', 'Even though（虽然，事实）vs Even if（即使，假设）'],
       'evolutionary': ['adj. 演化的，进化的', 'evolutionary game dynamics'],
@@ -938,16 +986,22 @@
       'heuristic': ['n. 启发式规则/经验法则', 'real platforms use simpler heuristics'],
       'high': ['adj. 高中的，高的', 'since high school（从高中起）'],
       'honestly': ['adv. 老实说，说实话', 'Honestly, I\'m still not used to...（超自然口语开头）'],
-      'idea': ['n. 主意，了解', 'I have no idea...（我完全不知道……）'],
+      'hour': ['n. 小时（元音开头用 an）', 'for about an hour（大约一小时）'],
+      'idea': ['n. 主意，构思', 'come up with the idea（构思出想法）；I have no idea...'],
       'ideal': ['adj. 理想的', 'the ideal state / corner point'],
-      'incentive': ['n. 激励', 'external incentives（外部激励）'],
+      'incentive': ['n. 激励（常复数 incentives）', 'external incentives for platforms and requesters'],
+      'include': ['v. 纳入，包含', 'include all three parties in my model'],
       'individual': ['adj. 个体的', 'individual exploration'],
       'insight': ['n. 洞察，启发', 'clear analytical insights / lacks insight'],
+      'inspire': ['v. 启发，激发灵感', 'What inspired your research?（是什么启发了你的研究？）'],
       'instant': ['adj. 瞬间的，立即的', 'instant convergence'],
+      'interest': ['n. 利益；兴趣', 'have / act in their own interests（有自身利益）'],
+      'internal': ['adj. 内部的', 'internal vs external（内部 vs 外部）'],
       'isolate': ['v. 剥离出，单独看清', 'isolate the key trade-off（剥离出核心权衡）'],
       'junior': ['adj. 低年级的，师弟/师妹的', 'my junior labmate（我的师弟/师妹）'],
       'key': ['adj. 关键的，核心的', 'the key trade-off'],
       'know': ['v. 知道', 'As far as I know（据我所知）'],
+      'lab': ['n. 实验室，教研室', 'Once I got to the lab（一到实验室，别漏 to！）'],
       'labmate': ['n. 同实验室同学，师兄弟', 'my junior labmate（比 classmate 更贴切研究生）'],
       'lack': ['v. 缺乏', 'lacks insight（缺乏启发）'],
       'lanzhou': ['n. 兰州', 'Lanzhou noodles（兰州拉面）'],
@@ -963,44 +1017,53 @@
       'look': ['v. 寻找（搭配 for）', 'looked for my medicine（找药，强调找的过程）'],
       'lunch': ['n. 午饭', 'over lunch（吃午饭的时候）'],
       'machine': ['n. 器械，机器', 'the Smith machine（健身房史密斯机）'],
-      'mainly': ['adv. 主要地', 'I mainly go to the gym now.'],
+      'main': ['adj. 主要的', 'three main participants（三个主要参与者）'],
+      'mainly': ['adv. 主要地', 'mainly my research plan（主要是我的研究计划）'],
       'make': ['v. 促使，做（过去式 made）', 'What made you switch...?（是什么让你转去……？）'],
       'master': ['n. 硕士', 'my master\'s work（我硕士阶段的工作）'],
+      'material': ['n. 材料（常复数 materials）', 'doctoral application materials（博士申请材料）'],
       'mathematical': ['adj. 数学的', 'mathematical modeling background'],
       'mean': ['v. 意味着', 'But this doesn\'t mean that...（但这并不意味着……）'],
-      'mechanism': ['n. 机制', 'the theoretical mechanism（理论机制）'],
+      'mechanism': ['n. 机制', 'a payoff-sharing mechanism（收益分成机制）'],
       'medicine': ['n. 药', 'looked for my medicine'],
       'meeting': ['n. 会议，组会', 'missed the meeting / during the meeting'],
       'mind': ['v. 介意', 'Do you mind biking...?（你介意……吗？）'],
       'minute': ['n. 分钟', 'about eight minutes'],
       'miss': ['v. 错过，差点迟到', 'I almost missed the meeting.（别加 am！）'],
-      'model': ['n. 模型', 'our theoretical model is simplified'],
+      'model': ['n. 模型', 'our theoretical model / in my model'],
       'modeling': ['n. 建模', 'mathematical modeling'],
       'moment': ['n. 片刻', 'for a second / for a moment'],
       'monitoring': ['n. 监控，监管', 'incentives and monitoring'],
-      'mostly': ['adv. 大多，主要', 'mostly use simpler heuristics'],
+      'mostly': ['adv. 大多，主要', 'mostly nervous about the English'],
       'much': ['det. 很多（修饰不可数）', 'without much beef'],
       'multi-agent': ['adj. 多智能体的', 'multi-agent decision-making'],
+      'nap': ['n. 小睡，午睡（短音 /næp/）', 'take an afternoon nap（午睡，勿说 snap 或 nape！）'],
       'narrator': ['n. 旁白，故事叙述者', '组会汇报人用 presenter，别用 narrator'],
       'need': ['n./v. 必要，需要', 'There\'s no need to...（没必要……，别说 It\'s no need）'],
+      'nervous': ['adj. 紧张的', 'still a little nervous about the English interview'],
       'never': ['adv. 从不', 'I never complain about it.'],
       'new': ['adj. 新的', 'the new labmate / this new project'],
       'noodle': ['n. 面条', 'Lanzhou noodles / Henan noodle restaurant'],
       'nothing': ['pron. 没有什么', 'There was nothing wrong with it.（它一直没出毛病）'],
       'now': ['adv. 现在', 'Now that I think about it, ...（现在回想起来……）'],
       'often': ['adv. 经常', 'run more often'],
+      'once': ['conj. 一旦，一……就', 'Once I got to the lab, I started working.（一到实验室我就开始干活）'],
       'open': ['adj. 营业的，开着的', 'still open after 9 pm'],
       'other': ['adj. 另一边的，其他的', 'on the other hand（另一方面）'],
       'over': ['prep. 胜过；在……期间', 'prefer A over B（更喜欢 A 胜过 B）；over lunch（吃午饭时）'],
+      'own': ['adj. 自己的', 'have their own interests（有他们自己的利益）'],
       'pan': ['n. 平底锅，小锅', 'I only have a small pan.'],
-      'paper': ['n. 论文', 'in our paper'],
+      'paper': ['n. 论文', 'My paper studies a crowdsourcing system...'],
       'part': ['n. 部分', 'I didn\'t catch the last part.'],
+      'participant': ['n. 参与者（重音 par-TIC-ipant）', 'three main participants（名词，不是动词 participates！）'],
+      'party': ['n. 参与方，一方（复数 parties）', 'consider all three parties in my model（在模型中考虑三方）'],
       'payoff': ['n. 收益', 'payoff feedback（收益反馈）'],
       'payoff-driven': ['adj. 收益驱动的', 'payoff-driven exploration'],
+      'payoff-sharing': ['adj. 收益分成的', 'a payoff-sharing mechanism（收益分成机制）'],
       'peer-review': ['n./adj. 同行评审', 'peer-review rule'],
       'plain': ['adj. 朴素的；原味不蘸料的；直白的', 'eat dumplings plain（直接吃不蘸料）；in plain English（用大白话说）'],
-      'plan': ['v. 计划（后接 to do）', 'I plan to study...（别说 plan doing 或 I\'m plan to）'],
-      'platform': ['n. 平台', 'real / production platforms'],
+      'plan': ['v./n. 计划', 'I plan to study...；my research plan（我的研究计划）'],
+      'platform': ['n. 平台', 'the platform, the workers, and the requesters'],
       'playground': ['n. 操场', 'run around the playground'],
       'point': ['n. 点，观点', 'ideal corner point（理想角点）'],
       'population': ['n. 群体，种群', 'for the population to reach a steady state'],
@@ -1009,6 +1072,8 @@
       'presentation': ['n. 汇报，展示', 'give a presentation（作汇报，比 explain PPT 地道）'],
       'presenter': ['n. 汇报人，主讲人', 'I wasn\'t the presenter（我不是主讲人）'],
       'press': ['v. 按，压', 'press the button（按按钮）'],
+      'pretty': ['adv. 相当，挺', 'It was pretty smooth.（进展挺顺利的）'],
+      'previous': ['adj. 先前的，已有的', 'Most previous studies focus on...（大多数已有研究聚焦于……）'],
       'production': ['n./adj. 实际生产环境的', 'production platform（上线运行的真实平台）'],
       'project': ['n. 课题，项目', 'this new project focuses on...'],
       'prove': ['v. 证明', 'proves the corner point is locally stable'],
@@ -1018,10 +1083,11 @@
       'rate': ['n. 比率，速率', 'total exploration rate（总探索率）'],
       'rather': ['adv. 宁愿', 'I\'d rather do A than do B（两边都跟动词原形！）'],
       'reach': ['v. 达到', 'reach a steady state（达到稳态）'],
-      'real': ['adj. 真实的，实际的', 'real platforms'],
+      'real': ['adj. 真实的，实际的', 'in real crowdsourcing systems'],
       'remember': ['v. 记得', 'if I remember it right（如果我没记错的话）'],
       'repeat': ['v. 重复', 'repeat the question'],
-      'research': ['n. 研究', 'my earlier research'],
+      'requester': ['n. 任务请求方，发包方', 'deceive the requesters（欺骗请求方）'],
+      'research': ['n. 研究', 'my research plan（研究计划）'],
       'restaurant': ['n. 餐馆', 'left it at the restaurant'],
       'reveal': ['v. 揭示', 'reveals the core mechanism'],
       'ride': ['v. 骑（车）', 'ride a bike / riding in the rain'],
@@ -1094,8 +1160,53 @@
       'without': ['prep. 没有，不带', 'even without much beef'],
       'word': ['n. 单词', 'finding the right word / remember the exact word'],
       'work': ['v./n. 研究，致力于；工作', 'I\'m working on...（我正在做……）；working out（健身锻炼）'],
+      'worker': ['n. 工作者，众包工人', 'the platform, the workers, and the requesters'],
       'worried': ['adj. 担心的', 'I was worried about the new labmate.'],
-      'wrong': ['adj. 出毛病的，错的', 'There was nothing wrong with it.（一直没出毛病）']
+      'wrong': ['adj. 出毛病的，错的', 'There was nothing wrong with it.（一直没出毛病）'],
+      'bowl': ['n. 碗', 'a big bowl of beef noodles（一大碗牛肉面）'],
+      'bought': ['v. 买了（buy 的过去式）', 'I bought the same one again.'],
+      'build': ['v. 构建，建立', 'building mathematical models（建数学模型）'],
+      'buy': ['v. 买；争取（时间）', 'buy some time（争取一点思考时间）'],
+      'choice': ['n. 选择', 'make the final choice（拍板做最终决定）'],
+      'enjoy': ['v. 喜欢，享受（后接 V-ing）', 'I really enjoy building models.'],
+      'everyone': ['pron. 每个人', 'everyone likes my choice'],
+      'finish': ['v. 完成', 'finish my application materials'],
+      'forgot': ['v. 忘记了（forget 的过去式）', 'I forgot to take it with me.'],
+      'full': ['adj. 饱的', 'I felt really full afterwards.（吃得很饱）'],
+      'group': ['n. 群体，小组', 'group behavior / group meeting'],
+      'happy': ['adj. 开心的；乐意的', 'I\'m happy to do it.（我乐意做）'],
+      'morning': ['n. 早上', 'this morning（今天早上）'],
+      'muscle': ['n. 肌肉', 'work different muscle groups（练不同肌群）'],
+      'practice': ['v. 练习（后接 V-ing）', 'I\'m practicing every day.'],
+      'prevent': ['v. 防止，阻止', 'prevent collusion（防止合谋）'],
+      'productive': ['adj. 高效的，有成效的', 'I felt productive.（感觉很充实）'],
+      'quickly': ['adv. 快速地', 'remember it quickly'],
+      'relax': ['v. 放松', 'It helps me relax after research.'],
+      'rich': ['adj. 浓郁的（形容汤）', 'The broth was rich.（汤底很浓）'],
+      'self-introduction': ['n. 自我介绍', 'practice my self-introduction'],
+      'spicy': ['adj. 辣的', 'a little too spicy for me'],
+      'stop': ['v. 停止', 'The rain stopped. / stopping the conversation'],
+      'understand': ['v. 理解', 'understand group behavior'],
+      'upset': ['adj. 难过的，沮丧的', 'I was really upset.'],
+      'usually': ['adv. 通常', 'I usually ride my bike to the lab.'],
+      'weekend': ['n. 周末', 'this weekend'],
+      'bit': ['n./adv. 一点儿', 'a bit tired（有点累）'],
+      'different': ['adj. 不同的', 'work different muscle groups（练不同肌群）'],
+      'ever': ['adv. 曾经', 'Have you ever lost...?（你曾经丢过……吗？）'],
+      'final': ['adj. 最终的', 'make the final choice（拍板做最终决定）'],
+      'harder': ['adj. 更难的（hard 比较级）', 'On rainy days it\'s harder.（下雨天更难骑）'],
+      'honest': ['adj. 坦诚的，老实的', 'To be honest, ...（说实话……，万能起手式）'],
+      'interview': ['n. 面试', 'PhD interview（博士面试）'],
+      'lose': ['v. 丢失（过去式/分词 lost）', 'lose my umbrella（弄丢伞）'],
+      'lost': ['v. 丢失了（lose 的过去式/分词）', 'I once lost my favorite umbrella.'],
+      'night': ['n. 晚上，夜晚', 'last night（昨晚）'],
+      'nobody': ['pron. 没有人', 'nobody wants to decide（没人想做决定）'],
+      'phd': ['n. 博士学位', 'do a PhD / PhD interview（读博/博士面试）'],
+      'recent': ['adj. 最近的', 'a recent group meeting（最近一次组会）'],
+      'routine': ['n. 惯例，日常习惯', 'gym routine（健身习惯）'],
+      'short': ['adj. 短暂的，简短的', 'take a short nap（小睡一会儿）'],
+      'sometimes': ['adv. 有时候', 'Sometimes I know a word, but...'],
+      'tell': ['v. 告诉，讲述', 'Tell me about...（跟我讲讲……）']
     };
 
     function lookupDict(rawWord) {
@@ -1600,6 +1711,103 @@
             ]
           }
         ]
+      },
+      {
+        id: 'world6',
+        num: 6,
+        title: '第六关 · 午睡日常与 TKDE 面试初战',
+        subtitle: 'DAY 03 真实卡点定制 + 论文构思四步法实战',
+        tag: '痛点：nap / participants / evolutionary / collude with / 论文构思怎么开场',
+        patterns: ['#128 Once I..., ...', 'took an afternoon nap', 'three main participants', 'collude with', 'payoff-sharing', '四步构思框架'],
+        questions: [
+          {
+            id: 'w6_q1',
+            type: 'bug',
+            pattern: 'DAY 03 日常卡点：took an afternoon nap for...',
+            scene: 'DAY 03 你说午睡了一小时之后很有精神，原话卡在 “get a snap / took a afternoon nap about one hours”。',
+            prompt: '选出冠词、介词、发音词形和过去式全对的地道说法：',
+            options: [
+              { text: 'Today, I took an afternoon nap for about an hour, and I felt energetic afterwards.', correct: true },
+              { text: 'Today, I get a snap for about one hours, and I feel energetic after.', correct: false },
+              { text: 'Today, I took a afternoon nape about an hour, and I felt energetic.', correct: false },
+              { text: 'Today, I had afternoon nap about one hour, and I am energetic afterwards.', correct: false }
+            ],
+            explain: '四个小细节一次修齐：① 午睡是 nap（短音 /næp/，不是 snap 或 nape）；② 元音开头用 an afternoon nap、an hour；③ 持续时长前面加 for；④ 讲今天午睡的事统一用过去式 took / felt。'
+          },
+          {
+            id: 'w6_q2',
+            type: 'build',
+            pattern: '#128 Once I..., ... + doctoral application materials',
+            scene: 'DAY 03 聊到“一到实验室，我就开始准备博士申请材料（原话：Once I got my lab, I start... material of doctor application）”：',
+            zh: '一到实验室，我就开始准备我的博士申请材料，主要是研究计划。',
+            answer: ['Once I got to the lab,', 'I started working on', 'my doctoral application materials,', 'mainly', 'my research plan.'],
+            distractors: ['Once I got my lab,', 'my doctor schedule.'],
+            fullText: 'Once I got to the lab, I started working on my doctoral application materials, mainly my research plan.',
+            explain: '高频日常修正：① get TO the lab 千万别漏介词 to；② 博士申请材料是 doctoral application materials（复数），研究计划用 research plan。'
+          },
+          {
+            id: 'w6_q3',
+            type: 'bug',
+            pattern: 'DAY 03 TKDE 必考词：evolutionary & participants',
+            scene: 'DAY 03 首次用英语介绍 TKDE 论文时卡在 “evolution games” 和 “I have three main participates”。',
+            prompt: '选出词性准确、考官一听就懂的规范表达：',
+            options: [
+              { text: 'My paper studies a crowdsourcing system using evolutionary game theory, and there are three main participants: the platform, the workers, and the requesters.', correct: true },
+              { text: 'My paper studies crowdsourcing system with evolution games, and I have three main participates.', correct: false },
+              { text: 'My paper is about evolution game dynamics, and it has three participate: platform, worker, requester.', correct: false },
+              { text: 'My article studies a crowdsourcing using evolutionary, and three participants are my model.', correct: false }
+            ],
+            explain: '两个面试高频红线：① 演化博弈用形容词 evolutionary game theory（不是名词 evolution）；② 参与者是名词 participants（重音在第二音节 par-TIC-ipants，不是动词 participates），且用 There are 别说 I have！'
+          },
+          {
+            id: 'w6_q4',
+            type: 'build',
+            pattern: 'DAY 03 核心机制：collude with & payoff-sharing',
+            scene: 'DAY 03 向考官解释 TKDE 论文要解决什么问题以及怎么设计机制（修正原话 I designs / external incentive with）：',
+            zh: '平台可能与工作者合谋欺骗请求方，因此我的模型对平台和请求方采用外部激励，对工作者采用收益分成机制。',
+            answer: ['The platform can collude with workers', 'to deceive requesters,', 'so my model uses external incentives', 'for platforms and requesters,', 'and a payoff-sharing mechanism for workers.'],
+            distractors: ['so I designs external incentive', 'with platforms and requesters,'],
+            fullText: 'The platform can collude with workers to deceive requesters, so my model uses external incentives for platforms and requesters, and a payoff-sharing mechanism for workers.',
+            explain: '三个精准升级：① 合谋用 collude WITH sb. to do sth.；② 激励用复数 external incentives + 介词 for（不是 with）；③ 对工作者用更精准的 payoff-sharing mechanism（收益分成机制）。'
+          },
+          {
+            id: 'w6_q5',
+            type: 'quick',
+            pattern: '🔥 DAY 03 特别保留：论文构思四步回答法',
+            scene: '面试官没有直接问公式，而是抛来一个开放大问题，怎么用 4 句大白话稳稳破题？',
+            incoming: 'How did you come up with the idea for your TKDE paper?',
+            prompt: '按“现实问题 → 文献不足 → 建模想法 → 研究方法”选出最佳开场回答：',
+            options: [
+              { text: 'Most previous studies focus on workers and requesters, but platforms also have their own interests. So I included all three parties and used evolutionary game theory to study their behavior.', correct: true },
+              { text: 'Let me write down the three replicator equations and Jacobian eigenvalues first so you can see the stability.', correct: false },
+              { text: 'Because I read many papers and my supervisor asked me to study three main participates in evolution games.', correct: false },
+              { text: 'It is very complicated to explain in English, maybe I just show you the figures directly.', correct: false }
+            ],
+            explain: '记住你要求保留的四步铁律：先讲故事线（现实问题→文献漏了平台→三方建模→演化博弈方法），4 句短句就够，等考官顺着追问再展开公式和结论！'
+          },
+          {
+            id: 'w6_q6',
+            type: 'build',
+            pattern: '四步构思框架 · 完整短句组装',
+            scene: '把“论文构思四步法”按逻辑顺序亲手拼顺，彻底长在嘴上：',
+            zh: '大多数已有研究聚焦于工作者和请求方，但平台也有自身利益，因此我决定在模型中纳入三方，并用演化博弈论研究他们的行为。',
+            answer: ['Most previous studies focus on workers and requesters.', 'But platforms also have their own interests.', 'So I decided to consider all three parties in my model.', 'I used evolutionary game theory to study their behavior.'],
+            distractors: ['So I designs three participates.', 'But platforms have no interest in evolution games.'],
+            fullText: 'Most previous studies focus on workers and requesters. But platforms also have their own interests. So I decided to consider all three parties in my model. I used evolutionary game theory to study their behavior.',
+            explain: '四句话、每句不到 12 个词，零复杂从句、信息密度满分！考场上遇到 “What inspired your research?” 直接脱口而出这套。'
+          },
+          {
+            id: 'w6_q7',
+            type: 'speak',
+            pattern: '👑 Boss 开口三连 · DAY 03 主动提取总检',
+            scene: '不看提示，一口气脱口说出昨天最关键的 3 段实战表达（日常 + TKDE 机制 + 四步构思）：',
+            drills: [
+              { tag: 'DAY03 日常', zh: '今天我午睡了大概一小时，之后很有精神。一到实验室我就开始弄博士申请材料了。', en: 'Today, I took an afternoon nap for about an hour, and I felt energetic afterwards. Once I got to the lab, I started working on my doctoral application materials.', hint: 'took an afternoon nap... / Once I got to the lab...' },
+              { tag: 'TKDE 机制', zh: '系统里有三个主要参与者：平台、工作者和请求方。平台可能和工作者合谋欺骗请求方，所以我用了外部激励和收益分成机制。', en: 'There are three main participants: the platform, the workers, and the requesters. The platform can collude with workers to deceive requesters, so my model uses external incentives and a payoff-sharing mechanism.', hint: 'three main participants / collude with / payoff-sharing' },
+              { tag: '四步构思法', zh: '在真实众包系统里，平台也有自身利益。大多数已有研究只关注工作者和请求方，所以我决定把三方都纳入模型，用演化博弈论研究他们的行为。', en: 'In real crowdsourcing systems, platforms can also act in their own interests. Most previous studies focus on workers and requesters. So I decided to consider all three parties in my model. I used evolutionary game theory to study their behavior.', hint: '现实问题 → 文献不足 → 三方建模 → 演化博弈' }
+            ]
+          }
+        ]
       }
     ];
 
@@ -1657,6 +1865,20 @@
           { num: '#94', skel: 'As far as I know, ...', ex: 'As far as I know, real platforms mostly use simpler heuristics.', zh: '据我所知，实际平台大多用更简单的启发式规则。' },
           { num: '#129', skel: 'On the one hand..., on the other hand...', ex: 'On the one hand it\'s simplified, on the other hand it reveals the core mechanism.', zh: '一方面它简化了，另一方面它揭示了核心机制。' }
         ]
+      },
+      {
+        id: 'd5',
+        title: '抽屉 5 · TKDE 面试与构思四步法（DAY 03）',
+        desc: 'DAY 03 真实卡点 + 论文构思开放题四步模板（现实问题→文献不足→建模想法→研究方法）',
+        items: [
+          { num: 'DAY03-1', skel: 'took an afternoon nap for...', ex: 'I took an afternoon nap for about an hour, and I felt energetic afterwards.', zh: '我午睡了大概一小时，之后很有精神。（nap /næp/，an afternoon）' },
+          { num: 'DAY03-2', skel: 'Once I got to..., I started...', ex: 'Once I got to the lab, I started working on my doctoral application materials.', zh: '一到实验室，我就开始准备博士申请材料。（别漏 get to 的 to）' },
+          { num: 'DAY03-3', skel: 'evolutionary game theory', ex: 'My paper studies a crowdsourcing system using evolutionary game theory.', zh: '我的论文用演化博弈论研究众包系统。（用 evolutionary 而非 evolution）' },
+          { num: 'DAY03-4', skel: 'There are three main participants:', ex: 'There are three main participants: the platform, the workers, and the requesters.', zh: '有三个主要参与者：平台、工作者和请求方。（par-TIC-ipants，名词）' },
+          { num: 'DAY03-5', skel: 'collude with... to deceive...', ex: 'The platform can collude with workers to deceive requesters.', zh: '平台可能与工作者合谋欺骗请求方。（固定搭配 collude with）' },
+          { num: 'DAY03-6', skel: 'external incentives & payoff-sharing', ex: 'My model uses external incentives for platforms and requesters, and a payoff-sharing mechanism for workers.', zh: '我的模型对平台和请求方用外部激励，对工作者用收益分成机制。' },
+          { num: '四步法', skel: '现实 → 缺口 → 建模 → 方法', ex: 'Most previous studies focus on workers and requesters. But platforms also have their own interests. So I decided to consider all three parties in my model. I used evolutionary game theory to study their behavior.', zh: '论文构思类开放题（How did you come up with this idea?）标准四句短答示范。' }
+        ]
       }
     ];
 
@@ -1666,14 +1888,15 @@
     function loadProgress() {
       const defaults = {
         xp: 0, completedLevels: {}, mistakes: [], masteredPatterns: [], sessionsDone: 0,
-        log: { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {} }
+        daily: {}, srs: {},
+        log: { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {}, freeDetails: [] }
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaults;
         const parsed = JSON.parse(raw);
         const merged = { ...defaults, ...parsed };
-        merged.log = { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {}, ...(parsed.log || {}) };
+        merged.log = { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {}, freeDetails: [], ...(parsed.log || {}) };
         return merged;
       } catch (e) { return defaults; }
     }
@@ -1696,7 +1919,7 @@
       const lines = [];
       lines.push(`# 口语突围战 · 练习复盘日志（${nowStamp()}）`);
       lines.push('');
-      lines.push(`- **当前段位**：${rank.title}（${p.xp} XP｜已通关 ${cleared}/5 关｜累计练习 ${p.sessionsDone} 局｜已嘴熟 ${p.masteredPatterns.length} 骨架）`);
+      lines.push(`- **当前段位**：${rank.title}（${p.xp} XP｜已通关 ${cleared}/6 关｜累计练习 ${p.sessionsDone} 局｜已嘴熟 ${p.masteredPatterns.length} 骨架｜🔥连胜 ${getStreak()} 天｜今日 ${todayXp()}/${dailyGoal} XP｜今日到期复习 ${getDueMistakes().length} 题）`);
       lines.push(`- **当前错题池（${p.mistakes.length} 题）**：${p.mistakes.length ? p.mistakes.join(', ') : '无'}`);
 
       const dictEntries = Object.entries(log.dictCounts || {}).sort((a, b) => b[1] - a[1]).slice(0, 15);
@@ -1722,6 +1945,7 @@
         log.speakDetails.slice(-15).forEach((sp, i) => {
           const tagMap = { retry: '😵 卡壳', ok: '🙂 勉强说通', smooth: '🔥 脱口而出' };
           lines.push(`${i + 1}. ${tagMap[sp.rating] || sp.rating}｜${sp.tag}（${sp.time}）：${sp.en}`);
+          if (sp.said) lines.push(`   - 🎤 我实际说出：${sp.said}（识别匹配 ${sp.score}%）`);
         });
       }
 
@@ -1730,6 +1954,16 @@
         lines.push('## 四、最近练习记录');
         log.sessions.slice(-10).forEach(s => {
           lines.push(`- ${s.time}｜${s.title}｜准确率 ${s.acc}%｜最高连击 ${s.maxCombo}｜+${s.xp} XP`);
+        });
+      }
+
+      const freeLog = log.freeDetails || [];
+      if (freeLog.length) {
+        lines.push('');
+        lines.push('## 五、45 秒开口挑战真实转写（语速 / 框架自查）');
+        freeLog.slice(-8).forEach((fr, i) => {
+          lines.push(`${i + 1}. **${fr.q}**（${fr.time}｜${fr.secs}s｜${fr.wpm || '—'} 词/分｜自查 ${fr.hit}/${fr.total}）`);
+          lines.push(`   - 我实际说出：${fr.said || '（未识别到转写，计时自述）'}`);
         });
       }
 
@@ -1783,6 +2017,9 @@
         m: state.progress.mistakes || [],
         p: state.progress.masteredPatterns || [],
         s: state.progress.sessionsDone || 0,
+        r: state.progress.srs || {},
+        d: recentDaily(30),
+        dg: dailyGoal,
         pa: currentPace
       };
       try {
@@ -1809,6 +2046,9 @@
     function clearTimer() {
       if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
       if (bufferHandle) { clearTimeout(bufferHandle); bufferHandle = null; }
+      if (freeTimer) { clearInterval(freeTimer); freeTimer = null; }
+      abortRecognition();
+      resetSelfRecord();
     }
 
     function shuffle(arr) {
@@ -1857,13 +2097,15 @@
       sfx.click();
       const qMap = getAllQuestions();
       const allNonSpeak = Object.values(qMap).filter(q => q.type !== 'speak');
-      const mistakeQs = state.progress.mistakes.map(id => qMap[id]).filter(Boolean);
+      const dueQs = getDueMistakes().map(id => qMap[id]).filter(Boolean);
+      const dueNonSpeak = dueQs.filter(q => q.type !== 'speak');
+      const dueSpeak = dueQs.filter(q => q.type === 'speak');
       const picked = [];
       const used = new Set();
-      shuffle(mistakeQs).slice(0, 3).forEach(q => { picked.push(q); used.add(q.id); });
+      shuffle(dueNonSpeak).slice(0, 3).forEach(q => { picked.push(q); used.add(q.id); });
       shuffle(allNonSpeak).forEach(q => { if (picked.length < 5 && !used.has(q.id)) { picked.push(q); used.add(q.id); } });
-      const speakQs = Object.values(qMap).filter(q => q.type === 'speak');
-      if (speakQs.length) picked.push(shuffle(speakQs)[0]);
+      const speakPool = dueSpeak.length ? dueSpeak : Object.values(qMap).filter(q => q.type === 'speak' && !used.has(q.id));
+      if (speakPool.length) picked.push(shuffle(speakPool)[0]);
       startSession({ mode: 'blitz', levelId: null, title: '⚡ 每日 3 分钟盲盒热身', questions: picked.map(prepareQuestion) });
     }
 
@@ -1878,6 +2120,7 @@
     function startSession({ mode, levelId, title, questions }) {
       clearTimer();
       state.dictPopup = null;
+      state.free = null;
       state.session = {
         mode, levelId, title, questions,
         idx: 0, hearts: 3, maxHearts: 3,
@@ -1939,8 +2182,25 @@
       }
     }
 
-    function recordMistake(qId) { if (qId && !state.progress.mistakes.includes(qId)) state.progress.mistakes.push(qId); }
-    function clearMistake(qId) { if (qId) state.progress.mistakes = state.progress.mistakes.filter(id => id !== qId); }
+    // Spaced review (Leitner-lite): wrong -> box 0 due today; correct once -> box 1 due in 2 days; correct twice -> graduated
+    function recordMistake(qId) {
+      if (!qId) return;
+      if (!state.progress.mistakes.includes(qId)) state.progress.mistakes.push(qId);
+      if (!state.progress.srs) state.progress.srs = {};
+      state.progress.srs[qId] = { box: 0, due: todayKey() };
+    }
+    function clearMistake(qId) {
+      if (!qId || !state.progress.mistakes.includes(qId)) return;
+      if (!state.progress.srs) state.progress.srs = {};
+      const rec = state.progress.srs[qId];
+      const box = (rec ? rec.box : 0) + 1;
+      if (box >= 2) {
+        delete state.progress.srs[qId];
+        state.progress.mistakes = state.progress.mistakes.filter(id => id !== qId);
+      } else {
+        state.progress.srs[qId] = { box, due: todayKey(2) };
+      }
+    }
 
     function selectMcq(optIdx) {
       const s = state.session;
@@ -1959,7 +2219,8 @@
         s.maxCombo = Math.max(s.maxCombo, s.combo);
         s.correctCount += 1;
         const speedBonus = (q.type === 'quick' && s.timeLimit > 0 && s.timeLeft > 0) ? 10 : 0;
-        const gain = 20 + speedBonus + Math.min(15, (s.combo - 1) * 5);
+        const blindBonus = (q.type === 'quick' && blindMode && !q.peeked) ? 5 : 0;
+        const gain = 20 + speedBonus + blindBonus + Math.min(15, (s.combo - 1) * 5);
         s.earnedXp += gain;
         clearMistake(q.id);
         if (s.combo >= 3) { sfx.comboFever(); setPetReaction('combo'); spawnConfetti(22); }
@@ -2058,6 +2319,7 @@
     function revealSpeak() {
       const s = state.session;
       if (!s) return;
+      if (state.rec && state.rec.active && state.rec.mode === 'speak') abortRecognition();
       sfx.reveal();
       const q = s.questions[s.idx];
       q.revealed = true;
@@ -2074,7 +2336,7 @@
       const q = s.questions[s.idx];
       const curDrill = q.drills[q.drillIdx];
       if (curDrill) {
-        state.progress.log.speakDetails.push({ time: nowStamp(), tag: curDrill.tag, en: curDrill.en, rating: level });
+        state.progress.log.speakDetails.push({ time: nowStamp(), tag: curDrill.tag, en: curDrill.en, rating: level, said: q.recResult ? q.recResult.said : '', score: q.recResult ? q.recResult.score : null });
         if (state.progress.log.speakDetails.length > 30) state.progress.log.speakDetails.shift();
       }
       q.ratings.push(level);
@@ -2092,10 +2354,15 @@
       if (q.drillIdx < q.drills.length - 1) {
         q.drillIdx += 1;
         q.revealed = false;
+        q.recResult = null;
+        q.recError = null;
+        resetSelfRecord();
         render();
       } else {
         const smoothOrOk = q.ratings.filter(r => r !== 'retry').length;
-        if (smoothOrOk >= 2) { s.correctCount += 1; clearMistake(q.id); }
+        const noRetry = q.ratings.every(r => r !== 'retry');
+        if (smoothOrOk >= 2) s.correctCount += 1;
+        if (noRetry) clearMistake(q.id);
         s.answered = true;
         s.lastCorrect = smoothOrOk >= 2;
         saveProgress();
@@ -2132,6 +2399,9 @@
       s.finalStars = stars;
 
       state.progress.xp += s.earnedXp;
+      const xpBeforeToday = todayXp();
+      addDailyXp(s.earnedXp);
+      s.goalJustDone = xpBeforeToday < dailyGoal && todayXp() >= dailyGoal;
       state.progress.sessionsDone += 1;
       state.progress.log.sessions.push({ time: nowStamp(), title: s.title, acc, maxCombo: s.maxCombo, xp: s.earnedXp });
       if (state.progress.log.sessions.length > 25) state.progress.log.sessions.shift();
@@ -2144,7 +2414,7 @@
       }
       saveProgress();
       sfx.win();
-      setPetReaction('win', stars === 3 ? '三星满星通关！现在开口聊英语绝对顺滑！' : '顺利通关！快把刚练的 2–3 个骨架用进实战聊天里～');
+      setPetReaction('win', s.goalJustDone ? `🎯 今日目标 ${dailyGoal} XP 达成！已连续 ${getStreak()} 天，明天别断哦～` : (stars === 3 ? '三星满星通关！现在开口聊英语绝对顺滑！' : '顺利通关！快把刚练的 2–3 个骨架用进实战聊天里～'));
       spawnConfetti(38);
       state.view = 'result';
       render();
@@ -2157,6 +2427,7 @@
       sfx.click();
       state.view = 'home';
       state.session = null;
+      state.free = null;
       setPetReaction('idle');
       render();
     }
@@ -2223,18 +2494,19 @@
             <div style="min-width:0">
               <div class="title-row">
                 <h1>口语突围战 · SpeakFlow Quest</h1>
-                <span class="pill">${esc(rank.title)}</span>
+                <span class="pill">${esc(rank.title)}</span>${getStreak() > 0 ? `<span class="pill" style="background:rgba(255,200,0,0.18);color:var(--warning)">🔥 ${getStreak()} 天</span>` : ''}
               </div>
               <div class="xp-row">
                 <div class="bar-track" style="width:130px"><div class="bar-fill" style="width:${rank.pct}%"></div></div>
-                <span class="text-xs muted mono">${state.progress.xp} XP · ${cleared}/5 关</span>
+                <span class="text-xs muted mono">${state.progress.xp} XP · ${cleared}/6 关</span>
               </div>
             </div>
           </div>
 
           <div class="nav-actions">
             <button onclick="switchTab('home')" class="btn ${state.view === 'home' ? 'btn-primary' : ''}">🗺️ 闯关</button>
-            <button onclick="switchTab('drawers')" class="btn ${state.view === 'drawers' ? 'btn-primary' : ''}">🧰 4 抽屉卡</button>
+            <button onclick="startFree()" class="btn ${state.view === 'free' ? 'btn-primary' : ''}">🗣️ 开口挑战</button>
+            <button onclick="switchTab('drawers')" class="btn ${state.view === 'drawers' ? 'btn-primary' : ''}">🧰 5 抽屉卡</button>
             <button onclick="cyclePace()" class="btn" title="切换快速救场题计时节奏">${esc(getPaceObj().label)}</button>
             <button onclick="toggleSyncPanel()" class="btn ${state.showSyncPanel ? 'btn-accent' : ''}" title="跨设备存档码与复盘日志">💾 存档/日志</button>
             <button onclick="toggleTheme()" class="btn" title="切换浅色/深色">${currentTheme === 'dark' ? '☀️' : '🌙'}</button>
@@ -2246,6 +2518,7 @@
 
     function renderHome() {
       const mCount = state.progress.mistakes.length;
+      const dueCount = getDueMistakes().length;
       const totalStars = Object.values(state.progress.completedLevels).reduce((acc, v) => acc + v.stars, 0);
       const logSummary = state.progress.log || { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {} };
       const dictTotal = Object.keys(logSummary.dictCounts || {}).length;
@@ -2261,7 +2534,7 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
               <button onclick="copyLearningLog()" class="btn btn-primary">📊 一键复制复盘日志</button>
               <button onclick="clearLearningLog()" class="btn btn-secondary">🧹 清空历史日志</button>
-              <span class="text-xs muted mono">已记：${logSummary.sessions.length} 局 · ${logSummary.wrongDetails.length} 错选 · ${logSummary.speakDetails.length} 开口 · ${dictTotal} 查词</span>
+              <span class="text-xs muted mono">已记：${logSummary.sessions.length} 局 · ${logSummary.wrongDetails.length} 错选 · ${logSummary.speakDetails.length} 开口 · ${(logSummary.freeDetails || []).length} 自由说 · ${dictTotal} 查词</span>
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border-soft)">
@@ -2314,6 +2587,7 @@
         ${renderTopBar()}
         ${syncPanelHtml}
         ${renderPetBar()}
+        ${renderDailyPanel()}
 
         <section class="hero-grid anim-pop">
           <div class="card card-primary blitz-card">
@@ -2321,7 +2595,7 @@
               <span class="text-xs bold txt-accent">⚡ 零决策成本 · 每天开口前必玩</span>
               <div class="text-lg bold">每日 3 分钟盲盒热身</div>
               <div class="text-xs muted" style="line-height:1.6">
-                不用自己定计划！自动混抽 5 道快节奏排雷/拼装/快速救场 + 1 组开口三连，打完立刻进入你的 15 分钟英文语音聊天。
+                不用自己定计划！优先抽今天到期的错题，再混抽排雷/拼装/快速救场 + 1 组开口三连，打完立刻进入你的 15 分钟英文语音聊天。
               </div>
             </div>
             <button onclick="startDailyBlitz()" class="btn btn-primary btn-lg" style="flex-shrink:0">立即开局 ⚡</button>
@@ -2334,11 +2608,11 @@
                 <span class="pill mono ${mCount > 0 ? 'pill-error' : ''}">${mCount} 题</span>
               </div>
               <div class="text-xs muted">
-                ${mCount > 0 ? '答错或开口卡壳的骨架会自动掉进这里，清零即彻底掌握。' : '目前零积压！去闯关触发你的真实卡点吧。'}
+                ${mCount > 0 ? `今天到期复习 <b>${dueCount}</b> 题。间隔复习：答对一次后隔 2 天再考，连续答对 2 次才真正移出。` : '目前零积压！去闯关触发你的真实卡点吧。'}
               </div>
             </div>
             <div class="divider-top">
-              <span class="text-xs muted">已获星级：${totalStars}/15 ★</span>
+              <span class="text-xs muted">已获星级：${totalStars}/18 ★</span>
               <button onclick="startMistakeArena()" ${mCount === 0 ? 'disabled' : ''} class="btn">去清错题</button>
             </div>
           </div>
@@ -2346,7 +2620,7 @@
 
         <section style="display:flex;flex-direction:column;gap:12px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-            <span class="text-xs bold muted" style="letter-spacing:0.05em">5 大主线关卡（按你的真实痛点递增）</span>
+            <span class="text-xs bold muted" style="letter-spacing:0.05em">6 大主线关卡（已按 DAY 01–03 实录持续更新）</span>
             <span class="text-xs muted">对话句、参考句和抽屉卡里带虚线词均可点查 📖</span>
           </div>
           <div class="levels-grid">${levelCards}</div>
@@ -2406,10 +2680,15 @@
         const quickHeader = q.type === 'quick' ? `
           <div class="incoming-box">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-              <span class="text-xs bold muted">🗣️ 对方刚刚对你说（点带虚线词可查 📖）：</span>
-              ${ttsSupported ? `<button onclick="speakIncoming()" class="btn btn-secondary">🔊 再听一遍 (R)</button>` : ''}
+              <span class="text-xs bold muted">🗣️ 对方刚刚对你说${blindMode && !q.peeked && !s.answered ? '（🎧 盲听：先只靠耳朵）' : '（点带虚线词可查 📖）'}：</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                ${ttsSupported ? `<button onclick="speakIncoming()" class="btn btn-secondary">🔊 再听 (R)</button>` : ''}
+                <button onclick="toggleBlind()" class="btn ${blindMode ? 'btn-accent' : 'btn-secondary'}" title="开启后先隐藏对方原文，只靠听力理解">${blindMode ? '🎧 盲听:开' : '👀 盲听:关'}</button>
+              </div>
             </div>
-            <div class="text-base bold" style="line-height:1.7">“${renderClickableEn(q.incoming)}”</div>
+            ${blindMode && !q.peeked && !s.answered
+              ? `<button onclick="peekIncoming()" class="blind-box">🎧 原文已隐藏 · 先听懂再选（盲听答对 +5 XP）<span class="text-xs muted">实在没听清？点这里看原文（本题不再加盲听分）</span></button>`
+              : `<div class="text-base bold" style="line-height:1.7">“${renderClickableEn(q.incoming)}”</div>`}
             ${quickTimerRow}
           </div>
         ` : '';
@@ -2464,9 +2743,11 @@
             </div>
 
             ${!q.revealed ? `
-              <button onclick="revealSpeak()" class="btn btn-accent btn-lg" style="width:100%">我说完了，揭晓地道参考并听读音 🔊 (Enter)</button>
+              ${renderMicBlock(q)}
+              <button onclick="revealSpeak()" class="btn ${srSupported && !srBroken ? 'btn-secondary' : 'btn-accent'} btn-lg" style="width:100%">${srSupported && !srBroken ? '不开麦，直接揭晓参考并自评 (Enter)' : '我说完了，揭晓地道参考并听读音 🔊 (Enter)'}</button>
             ` : `
               <div class="speak-reveal anim-pop">
+                ${q.recResult ? renderRecResult(q.recResult) : ''}
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
                   <div style="flex:1;min-width:200px">
                     <span class="text-xs bold txt-accent">地道参考表达（点击任意带虚线词可查 📖）：</span>
@@ -2479,7 +2760,8 @@
                     </div>
                   ` : ''}
                 </div>
-                <div class="text-xs muted">跟读一遍后，诚实给刚才的表现打个分：</div>
+                ${renderShadowRow()}
+                <div class="text-xs muted">${q.recResult ? '参考识别结果和自己的感觉，给这一句打分：' : '跟读一遍后，诚实给刚才的表现打个分：'}</div>
                 <div class="rate-grid">
                   <button onclick="rateSpeak('retry')" class="btn" style="border-color:var(--error);color:var(--error);padding:10px">😵 卡壳，放错题池</button>
                   <button onclick="rateSpeak('ok')" class="btn" style="border-color:var(--warning);color:var(--warning);padding:10px">🙂 勉强说通 (+10 XP)</button>
@@ -2644,7 +2926,7 @@
         <section class="card anim-pop" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border-soft)">
             <div>
-              <div class="text-base bold">🧰 4 抽屉临场急救卡（175 句精华浓缩版）</div>
+              <div class="text-base bold">🧰 5 抽屉临场急救卡（175 句精华 + DAY 03 TKDE 构思四步法）</div>
               <div class="text-xs muted" style="margin-top:2px">点击例句中带虚线单词可直接查口语用法；也可一键遮住英文做中译英速测。</div>
             </div>
             <label class="btn btn-secondary" style="cursor:pointer">
@@ -2667,6 +2949,7 @@
       else if (state.view === 'play') root.innerHTML = renderPlay();
       else if (state.view === 'result') root.innerHTML = renderResult();
       else if (state.view === 'drawers') root.innerHTML = renderDrawers();
+      else if (state.view === 'free') root.innerHTML = renderFree();
       renderDictPopover();
     }
 
@@ -2715,7 +2998,7 @@
     };
 
     window.switchTab = function(tab) {
-      clearTimer(); state.dictPopup = null; sfx.click(); state.view = tab; state.session = null;
+      clearTimer(); state.dictPopup = null; state.free = null; sfx.click(); state.view = tab; state.session = null;
       if (tab === 'home') setPetReaction('idle');
       render();
     };
@@ -2738,7 +3021,7 @@
       sfx.click();
       state.dictPopup = null;
       if (state.view !== 'home') {
-        clearTimer(); state.view = 'home'; state.session = null; state.showSyncPanel = true;
+        clearTimer(); state.view = 'home'; state.session = null; state.free = null; state.showSyncPanel = true;
       } else {
         state.showSyncPanel = !state.showSyncPanel;
       }
@@ -2766,7 +3049,7 @@
       } else fallbackCopy();
     };
     window.clearLearningLog = function() {
-      state.progress.log = { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {} };
+      state.progress.log = { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {}, freeDetails: [] };
       saveProgress(); sfx.click();
       state.syncMsg = { ok: true, text: '🧹 历史日志已清空（你的 XP、星级与错题池均已完整保留）。' };
       render();
@@ -2802,11 +3085,17 @@
           mistakes: Array.isArray(data.m) ? data.m : [],
           masteredPatterns: Array.isArray(data.p) ? data.p : [],
           sessionsDone: data.s || 0,
-          log: state.progress.log || { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {} }
+          srs: (data.r && typeof data.r === 'object') ? data.r : {},
+          daily: mergeDaily(state.progress.daily, data.d),
+          log: state.progress.log || { sessions: [], wrongDetails: [], speakDetails: [], dictCounts: {}, freeDetails: [] }
         };
         if (data.pa && PACES.some(p => p.id === data.pa)) {
           currentPace = data.pa;
           try { localStorage.setItem(PACE_KEY, currentPace); } catch (e) {}
+        }
+        if ([30, 50, 80].includes(data.dg)) {
+          dailyGoal = data.dg;
+          try { localStorage.setItem(GOAL_KEY, String(dailyGoal)); } catch (e) {}
         }
         saveProgress();
         state.syncInput = '';
@@ -2830,7 +3119,7 @@
         state.progress.masteredPatterns = arr.filter(x => x !== num);
         sfx.chipUndo();
       } else {
-        arr.push(num); state.progress.xp += 10; sfx.correct(1); spawnFloatXp('+10 XP');
+        arr.push(num); state.progress.xp += 10; addDailyXp(10); sfx.correct(1); spawnFloatXp('+10 XP');
       }
       saveProgress(); render();
     };
@@ -2906,6 +3195,744 @@
         }
       }
     });
+
+    // =========================================================================
+    // 9. ENGAGEMENT + REAL-SPEAKING UPGRADE
+    //    Streak / Daily goal / Spaced review / Blind listening / Speech recognition / Shadowing / 45s free talk
+    // =========================================================================
+    const GOAL_KEY = 'speakflow_quest_goal_v1';
+    const BLIND_KEY = 'speakflow_quest_blind_v1';
+    let dailyGoal = (() => {
+      try { const g = parseInt(localStorage.getItem(GOAL_KEY), 10); if ([30, 50, 80].includes(g)) return g; } catch (e) {}
+      return 50;
+    })();
+    let blindMode = (() => {
+      try { return localStorage.getItem(BLIND_KEY) === '1'; } catch (e) { return false; }
+    })();
+
+    function todayKey(offset = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+    function todayXp() { return (state.progress.daily || {})[todayKey()] || 0; }
+    function addDailyXp(n) {
+      if (!state.progress.daily) state.progress.daily = {};
+      const k = todayKey();
+      state.progress.daily[k] = (state.progress.daily[k] || 0) + n;
+      const keys = Object.keys(state.progress.daily).sort();
+      while (keys.length > 60) delete state.progress.daily[keys.shift()];
+    }
+    function getStreak() {
+      const daily = state.progress.daily || {};
+      let offset = daily[todayKey()] > 0 ? 0 : -1;
+      let streak = 0;
+      while (daily[todayKey(offset)] > 0) { streak++; offset--; }
+      return streak;
+    }
+    function recentDaily(n) {
+      const out = {};
+      const daily = state.progress.daily || {};
+      for (let i = 0; i < n; i++) { const k = todayKey(-i); if (daily[k]) out[k] = daily[k]; }
+      return out;
+    }
+    function mergeDaily(a, b) {
+      const out = { ...(a || {}) };
+      Object.entries(b || {}).forEach(([k, v]) => { out[k] = Math.max(out[k] || 0, v || 0); });
+      return out;
+    }
+    function getDueMistakes() {
+      const t = todayKey();
+      const srs = state.progress.srs || {};
+      return state.progress.mistakes.filter(id => { const r = srs[id]; return !r || !r.due || r.due <= t; });
+    }
+
+    // ---------- Speech recognition (Web Speech API) ----------
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const srSupported = !!SR;
+    let srBroken = false;
+    let recog = null;
+    let recSafetyTimer = null;
+    let freeTimer = null;
+    let freeCount = 0;
+    let lastFreeIdx = -1;
+    const FREE_SECONDS = 45;
+    const FATAL_SR = ['not-allowed', 'service-not-allowed', 'network', 'audio-capture', 'start-failed'];
+
+    function restorePlayback() {
+      if (window.__micBusy) return;
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    }
+
+    function recErrorText(code) {
+      const map = {
+        'not-allowed': '🎤 麦克风权限被拒绝：iPad 请在 设置 → Safari → 麦克风 中允许，或点地址栏左侧「大小」图标 → 网站设置 → 麦克风 → 允许。',
+        'service-not-allowed': '🎤 语音识别服务被禁用：iPad 请到 设置 → 通用 → 键盘 打开「启用听写」；电脑请用 GitHub Pages 网址打开（本地双击打开常被浏览器拦截）。',
+        'network': '🌐 语音识别服务连不上：电脑 Chrome 依赖谷歌服务器，国内常不可用。推荐用 iPad Safari 或电脑 Edge 打开网址。',
+        'audio-capture': '🎤 没有检测到麦克风设备。',
+        'no-speech': '🤫 没听到声音：靠近麦克风、说大声一点再试一次。',
+        'start-failed': '语音识别启动失败，请稍后再试。',
+        'fallback': '🎤 语音识别暂不可用，已自动切换为「对着空气说 + 计时 / 自评」模式（推荐 iPad Safari 或电脑 Edge 打开 GitHub Pages 网址）。'
+      };
+      return map[code] || ('语音识别出错：' + code);
+    }
+
+    const NUM_WORDS = { '0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve', '15': 'fifteen', '20': 'twenty', '30': 'thirty', '100': 'hundred' };
+    function normalizeWords(text) {
+      let t = String(text || '').toLowerCase().replace(/[\u2019\u2018]/g, "'");
+      t = t.replace(/\bcan't\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/\bcannot\b/g, 'can not')
+        .replace(/n't\b/g, ' not').replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have')
+        .replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would')
+        .replace(/\b(it|that|there|what|he|she|who|here|where|let)'s\b/g, (m, w) => (w === 'let' ? 'let us' : w + ' is'))
+        .replace(/'s\b/g, '');
+      t = t.replace(/\bokay\b/g, 'ok').replace(/[^a-z0-9\s]/g, ' ');
+      return t.split(/\s+/).filter(Boolean).map(w => NUM_WORDS[w] || w);
+    }
+
+    // LCS word alignment: which words of the target sentence were actually said
+    function scoreSpeech(target, said) {
+      const tokens = String(target).split(/\s+/).filter(Boolean);
+      const tNorm = [];
+      const owner = [];
+      tokens.forEach((tok, k) => normalizeWords(tok).forEach(w => { tNorm.push(w); owner.push(k); }));
+      const sNorm = normalizeWords(said);
+      const n = tNorm.length;
+      const m = sNorm.length;
+      const dp = [];
+      for (let i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
+      for (let i = n - 1; i >= 0; i--) {
+        for (let j = m - 1; j >= 0; j--) {
+          dp[i][j] = tNorm[i] === sNorm[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const matched = new Array(n).fill(false);
+      let i = 0;
+      let j = 0;
+      while (i < n && j < m) {
+        if (tNorm[i] === sNorm[j]) { matched[i] = true; i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+        else j++;
+      }
+      const hitCount = matched.filter(Boolean).length;
+      const score = n ? Math.round((hitCount / n) * 100) : 0;
+      const tokHit = tokens.map((t, k) => {
+        const idxs = [];
+        owner.forEach((o, x) => { if (o === k) idxs.push(x); });
+        return !idxs.length || idxs.every(x => matched[x]);
+      });
+      return {
+        said: String(said).trim(),
+        score,
+        tokens: tokens.map((t, k) => ({ t, hit: tokHit[k] })),
+        missed: tokens.filter((t, k) => !tokHit[k])
+      };
+    }
+
+    function liveText() {
+      if (!state.rec) return '…';
+      const pre = (state.rec.mode === 'free' && state.free && state.free.acc) ? state.free.acc + ' ' : '';
+      return (pre + (state.rec.text || '') + ' ' + (state.rec.interim || '')).replace(/\s+/g, ' ').trim() || '…';
+    }
+    function updateRecLive() {
+      const el = document.getElementById('rec-live');
+      if (el) el.textContent = liveText();
+    }
+
+    function startRecognition(mode, qRef = null) {
+      if (!srSupported) return false;
+      if (recSafetyTimer) { clearTimeout(recSafetyTimer); recSafetyTimer = null; }
+      if (state.rec && state.rec.active) {
+        state.rec.aborted = true;
+        try { state.rec.obj.abort(); } catch (e) {}
+        state.rec.active = false;
+      }
+      window.__micBusy = true;
+      try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+      try { if (ttsSupported) window.speechSynthesis.cancel(); } catch (e) {}
+      let r;
+      try { r = new SR(); }
+      catch (e) {
+        window.__micBusy = false; restorePlayback();
+        state.rec = { active: false, error: 'start-failed', mode };
+        return false;
+      }
+      r.lang = 'en-US';
+      r.interimResults = true;
+      r.continuous = true;
+      r.maxAlternatives = 1;
+      const rec = { active: true, text: '', interim: '', error: null, mode, qRef, drillIdx: qRef ? qRef.drillIdx : null, aborted: false, obj: r };
+      state.rec = rec;
+      recog = r;
+      r.onresult = (e) => {
+        if (state.rec !== rec) return;
+        let fin = '';
+        let inter = '';
+        for (let k = 0; k < e.results.length; k++) {
+          const res = e.results[k];
+          if (res.isFinal) fin += res[0].transcript + ' ';
+          else inter += res[0].transcript + ' ';
+        }
+        rec.text = fin.replace(/\s+/g, ' ').trim();
+        rec.interim = inter.replace(/\s+/g, ' ').trim();
+        updateRecLive();
+      };
+      r.onerror = (e) => { rec.error = (e && e.error) || 'error'; };
+      r.onend = () => {
+        rec.active = false;
+        if (state.rec !== rec || rec.aborted) return;
+        if (recSafetyTimer) { clearTimeout(recSafetyTimer); recSafetyTimer = null; }
+        window.__micBusy = false;
+        restorePlayback();
+        finalizeRecognition(rec);
+      };
+      try { r.start(); }
+      catch (e) {
+        rec.active = false; rec.error = 'start-failed';
+        window.__micBusy = false; restorePlayback();
+        return false;
+      }
+      if (mode === 'speak') {
+        recSafetyTimer = setTimeout(() => { if (rec.active) { try { r.stop(); } catch (e) {} } }, 15000);
+      }
+      return true;
+    }
+
+    function stopRecognition() {
+      if (state.rec && state.rec.active) { try { state.rec.obj.stop(); } catch (e) {} }
+    }
+
+    function abortRecognition() {
+      if (recSafetyTimer) { clearTimeout(recSafetyTimer); recSafetyTimer = null; }
+      if (state.rec && state.rec.active) {
+        state.rec.aborted = true;
+        try { state.rec.obj.abort(); } catch (e) {}
+        state.rec.active = false;
+      }
+      if (window.__micBusy && !(mediaRec && mediaRec.state === 'recording')) {
+        window.__micBusy = false;
+        restorePlayback();
+      }
+    }
+
+    function finalizeRecognition(rec) {
+      if (!rec || rec.aborted) return;
+      const text = ((rec.text || '') + ' ' + (rec.interim || '')).replace(/\s+/g, ' ').trim();
+      const fatal = !!(rec.error && FATAL_SR.includes(rec.error));
+
+      if (rec.mode === 'free') {
+        const f = state.free;
+        if (!f || state.view !== 'free') return;
+        if (text) f.acc = ((f.acc || '') + ' ' + text).trim();
+        if (f.phase === 'speaking') {
+          if (fatal) { srBroken = true; f.error = rec.error; render(); return; }
+          if (f.timeLeft > 2 && (f.restarts || 0) < 4) {
+            f.restarts = (f.restarts || 0) + 1;
+            if (startRecognition('free')) return;
+          }
+          if (freeTimer) { clearInterval(freeTimer); freeTimer = null; }
+          f.secs = Math.max(1, Math.round((Date.now() - f.startTs) / 1000));
+          applyFreeResult(f.acc || '');
+          return;
+        }
+        if (f.phase === 'processing') {
+          if (fatal && !f.acc) f.error = rec.error;
+          applyFreeResult(f.acc || '');
+        }
+        return;
+      }
+
+      const s = state.session;
+      if (!s || state.view !== 'play') return;
+      const q = s.questions[s.idx];
+      if (!q || q.type !== 'speak' || q !== rec.qRef || q.drillIdx !== rec.drillIdx || q.revealed) return;
+      const cur = q.drills[q.drillIdx];
+      if (!text) {
+        q.recError = rec.error || 'no-speech';
+        if (fatal) srBroken = true;
+        render();
+        return;
+      }
+      const res = scoreSpeech(cur.en, text);
+      q.recResult = res;
+      q.recError = null;
+      q.revealed = true;
+      if (res.score >= 85) {
+        sfx.correct(2);
+        spawnConfetti(12);
+        setPetReaction('happy', `识别匹配 ${res.score}%！句型和词都说到位了，再跟读一遍就稳了～`);
+      } else if (res.score >= 60) {
+        sfx.reveal();
+        setPetReaction('idle', `匹配 ${res.score}%，大意说对了！红色的词点原声再跟读一遍～`);
+      } else {
+        sfx.wrong();
+        setPetReaction('sad', `匹配 ${res.score}%，别急！先点 🐢 慢速听两遍，再用「录我跟读」练一练～`);
+      }
+      render();
+      setTimeout(() => speakText(cur.en, 0.94), 450);
+    }
+
+    // ---------- Shadowing: record yourself & play back ----------
+    let mediaRec = null;
+    let selfRecToken = 0;
+    let selfRecTimer = null;
+    function canSelfRecord() {
+      return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    }
+    function resetSelfRecord() {
+      selfRecToken++;
+      if (selfRecTimer) { clearTimeout(selfRecTimer); selfRecTimer = null; }
+      if (mediaRec && mediaRec.state === 'recording') { try { mediaRec.stop(); } catch (e) {} }
+      if (state.selfRec && state.selfRec.url) { try { URL.revokeObjectURL(state.selfRec.url); } catch (e) {} }
+      state.selfRec = null;
+    }
+    async function toggleSelfRecord() {
+      if (mediaRec && mediaRec.state === 'recording') { try { mediaRec.stop(); } catch (e) {} return; }
+      if (!canSelfRecord() || (state.rec && state.rec.active)) return;
+      const token = ++selfRecToken;
+      window.__micBusy = true;
+      try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+      try { if (ttsSupported) window.speechSynthesis.cancel(); } catch (e) {}
+      let stream;
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+      catch (e) {
+        window.__micBusy = false; restorePlayback();
+        state.selfRec = { error: '麦克风不可用或权限被拒绝' };
+        render();
+        return;
+      }
+      if (token !== selfRecToken) { stream.getTracks().forEach(t => t.stop()); window.__micBusy = false; restorePlayback(); return; }
+      let mime = '';
+      try {
+        if (MediaRecorder.isTypeSupported('audio/mp4')) mime = 'audio/mp4';
+        else if (MediaRecorder.isTypeSupported('audio/webm')) mime = 'audio/webm';
+      } catch (e) {}
+      const chunks = [];
+      const mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      mediaRec = mr;
+      mr.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+      mr.onstop = () => {
+        if (selfRecTimer) { clearTimeout(selfRecTimer); selfRecTimer = null; }
+        stream.getTracks().forEach(t => t.stop());
+        window.__micBusy = false;
+        restorePlayback();
+        if (token !== selfRecToken) return;
+        const blob = new Blob(chunks, { type: mr.mimeType || mime || 'audio/webm' });
+        if (state.selfRec && state.selfRec.url) { try { URL.revokeObjectURL(state.selfRec.url); } catch (e) {} }
+        state.selfRec = { url: URL.createObjectURL(blob), recording: false };
+        render();
+        playSelfRecord();
+      };
+      mr.start();
+      state.selfRec = { recording: true, url: (state.selfRec && state.selfRec.url) || null };
+      selfRecTimer = setTimeout(() => { if (mr.state === 'recording') { try { mr.stop(); } catch (e) {} } }, 15000);
+      render();
+    }
+    function playSelfRecord() {
+      if (!state.selfRec || !state.selfRec.url) return;
+      ensurePlaybackSession();
+      try { if (ttsSupported) window.speechSynthesis.cancel(); } catch (e) {}
+      try {
+        const a = new Audio(state.selfRec.url);
+        a.playsInline = true;
+        const p = a.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch (e) {}
+    }
+
+    // ---------- Render helpers ----------
+    function renderDailyPanel() {
+      const goal = dailyGoal;
+      const xp = todayXp();
+      const pct = Math.min(100, Math.round((xp / goal) * 100));
+      const streak = getStreak();
+      const done = xp >= goal;
+      const C = 2 * Math.PI * 30;
+      const dash = ((C * pct) / 100).toFixed(1);
+      const wk = ['日', '一', '二', '三', '四', '五', '六'];
+      let dots = '';
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const v = (state.progress.daily || {})[todayKey(-i)] || 0;
+        const cls = v >= goal ? 'full' : v > 0 ? 'part' : '';
+        dots += `<div class="day-col"><div class="day-dot ${cls} ${i === 0 ? 'today' : ''}">${v >= goal ? '🔥' : v > 0 ? '✓' : ''}</div><span>${i === 0 ? '今' : wk[d.getDay()]}</span></div>`;
+      }
+      return `
+        <section class="daily-grid anim-pop">
+          <div class="card daily-card">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 72 72" width="76" height="76">
+                <circle cx="36" cy="36" r="30" fill="none" stroke="var(--secondary)" stroke-width="8"/>
+                <circle cx="36" cy="36" r="30" fill="none" stroke="${done ? 'var(--warning)' : 'var(--primary)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${dash} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/>
+              </svg>
+              <div class="ring-label"><b>${xp}</b><span>/ ${goal} XP</span></div>
+            </div>
+            <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:7px">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="text-base bold">${streak > 0 ? `🔥 已连续 ${streak} 天` : '🌱 今天开启你的连胜'}</span>
+                <span class="pill ${done ? 'pill-primary' : ''}">${done ? '✅ 今日目标达成' : `今日还差 ${goal - xp} XP`}</span>
+              </div>
+              <div class="week-row">${dots}</div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                <span class="text-xs muted">每日目标：</span>
+                ${[30, 50, 80].map(g => `<button onclick="setDailyGoal(${g})" class="btn ${g === goal ? 'btn-accent' : ''}" style="padding:4px 9px">${g === 30 ? '轻松' : g === 50 ? '常规' : '冲刺'} ${g}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="card free-card">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <span class="pill pill-primary" style="align-self:flex-start">🆕 真开口 · 语音转写</span>
+              <div class="text-lg bold">🗣️ 45 秒开口挑战</div>
+              <div class="text-xs muted" style="line-height:1.6">随机抽一道真实生活 / 面试问题，按「直接回答 → 一个细节 → 说感受」开口说，自动转写并测语速，最接近真实聊天的练法。</div>
+            </div>
+            <button onclick="startFree()" class="btn btn-primary btn-lg">开始开口 🎤</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMicBlock(q) {
+      if (!srSupported || srBroken) {
+        const why = q.recError ? recErrorText(q.recError) : (srSupported ? recErrorText('fallback') : '🎤 当前浏览器不支持语音识别（iPad Safari、电脑 Edge 支持），先对着空气大声说完，再点下方揭晓自评。');
+        return `<div class="tag-box">${esc(why)}</div>`;
+      }
+      const active = state.rec && state.rec.active && state.rec.mode === 'speak' && state.rec.qRef === q;
+      if (active) {
+        return `
+          <div class="mic-panel">
+            <div style="display:flex;align-items:center;gap:8px"><span class="mic-dot"></span><span class="text-sm bold">正在听…对着麦克风大声说出你的英文</span></div>
+            <div id="rec-live" class="rec-live">${esc(liveText())}</div>
+            <button onclick="stopRecognition()" class="btn btn-primary btn-lg" style="width:100%">⏹ 说完了，看逐词比对</button>
+          </div>`;
+      }
+      return `
+        ${q.recError ? `<div class="tag-box" style="color:var(--error)">${esc(recErrorText(q.recError))}</div>` : ''}
+        <button onclick="startSpeakRecognition()" class="btn btn-primary btn-lg" style="width:100%">🎤 按下开口说（自动识别 + 逐词比对）</button>`;
+    }
+
+    function renderRecResult(res) {
+      const cls = res.score >= 85 ? 'txt-success' : res.score >= 60 ? 'txt-warning' : 'txt-error';
+      const tip = res.score >= 85 ? '🔥 建议：脱口而出' : res.score >= 60 ? '🙂 建议：勉强说通，红词再跟读' : '😵 建议：放进错题池，先慢速跟读';
+      return `
+        <div class="rec-result">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span class="text-xs bold muted">🎤 识别匹配度</span>
+            <span class="score-big mono ${cls}">${res.score}%</span>
+            <span class="pill">${tip}</span>
+          </div>
+          <div class="text-xs muted">你实际说出：</div>
+          <div class="text-sm" style="font-weight:600;line-height:1.7">“${esc(res.said)}”</div>
+          <div class="text-xs muted">逐词比对（绿色 = 说到了；红色波浪线 = 漏说 / 说错 / 没被识别）：</div>
+          <div class="text-base" style="line-height:1.9">${res.tokens.map(x => `<span class="${x.hit ? 'tok-hit' : 'tok-miss'}">${esc(x.t)}</span>`).join(' ')}</div>
+          <span class="text-xs muted">💡 识别只作参考：口音导致个别词没被识别很正常，重点看红词是不是你真的漏了或说错了。</span>
+        </div>`;
+    }
+
+    function renderShadowRow() {
+      if (!canSelfRecord()) return '';
+      const sr = state.selfRec || {};
+      const busy = state.rec && state.rec.active;
+      return `
+        <div class="shadow-row">
+          <span class="text-xs bold muted">🪞 影子跟读：</span>
+          <button onclick="toggleSelfRecord()" class="btn ${sr.recording ? 'btn-primary' : 'btn-secondary'}" ${busy ? 'disabled' : ''}>${sr.recording ? '⏹ 停止录音' : '🎙️ 录我跟读一遍'}</button>
+          <button onclick="playSelfRecord()" class="btn btn-secondary" ${sr.url && !sr.recording ? '' : 'disabled'}>▶️ 听我的</button>
+          ${ttsSupported ? `<button onclick="speakDrill(0.96)" class="btn btn-secondary">🔊 再听原声</button>` : ''}
+          ${sr.error ? `<span class="text-xs txt-error">${esc(sr.error)}</span>` : ''}
+        </div>`;
+    }
+
+    // ---------- 45-second free talk challenge ----------
+    const FREE_CHECKS = {
+      daily: ['第一句直接回答了问题（没有先绕一大圈）', '补充了一个具体细节（人 / 地点 / 时间 / 原因）', '说了自己的感受或评价', '时态统一：过去的事用过去式，习惯用一般现在时'],
+      academic: ['先讲清研究对象或现实问题', '点出已有研究的不足 / 自己的切入点', '说明了模型设计或研究方法', '句子短、主谓完整，没有背长稿或卡在公式里']
+    };
+
+    const FREE_PROMPTS = [
+      { frame: 'daily', q: `What did you have for lunch today?`, zh: '今天午饭吃了什么？和谁一起？味道怎么样？', tip: `I had... with... / It was... / I felt...`, model: `I had a big bowl of beef noodles with my groupmates. The broth was rich, but it was a little too spicy for me. I felt really full afterwards.` },
+      { frame: 'daily', q: `How did you sleep last night?`, zh: '昨晚睡得怎么样？几点睡着的？', tip: `I didn't fall asleep until... / because... / I felt...`, model: `I didn't sleep very well last night. I didn't fall asleep until almost two, because I was working on my application. I felt a bit tired this morning, so I took a short nap after lunch.` },
+      { frame: 'daily', q: `What did you do this afternoon?`, zh: '今天下午做了什么？', tip: `I took an afternoon nap... / Once I got to the lab... / It was...`, model: `I took an afternoon nap for about an hour. Once I got to the lab, I started working on my research plan. It was pretty smooth, and I felt productive.` },
+      { frame: 'daily', q: `Tell me about your gym routine.`, zh: '讲讲你的健身习惯。', tip: `I go to the gym... / I work different muscle groups... / It helps me...`, model: `I go to the gym almost every afternoon with my groupmates. I work different muscle groups on different days, and chest day is my favorite. It really helps me relax after research.` },
+      { frame: 'daily', q: `Have you ever lost something you really liked?`, zh: '你有没有丢过很喜欢的东西？', tip: `Yes, I once lost... / The rain stopped, so I forgot... / I was upset, so...`, model: `Yes, I once lost my favorite umbrella at a noodle restaurant. The rain stopped after dinner, so I forgot to take it with me. I was really upset, so I bought the same one again.` },
+      { frame: 'daily', q: `How do you and your groupmates decide where to eat?`, zh: '你和研友们怎么决定去哪吃饭？', tip: `Usually nobody wants to decide, so I... / There are... / Most of the time...`, model: `Usually nobody wants to decide, so I make the final choice. There are so many restaurants around our school. Most of the time everyone likes my choice, so I'm happy to do it.` },
+      { frame: 'daily', q: `Tell me about a recent group meeting.`, zh: '讲讲最近的一次组会。', tip: `My junior labmate gave a presentation... / He wasn't... so... / I felt bad for him...`, model: `My junior labmate gave a presentation at our last group meeting. He wasn't well-prepared, so our supervisor got a little angry. I felt bad for him, so we tried to cheer him up over lunch.` },
+      { frame: 'daily', q: `How do you usually get to your lab?`, zh: '你平时怎么去实验室？要多久？', tip: `I usually ride my bike... / It takes me... / On rainy days...`, model: `I usually ride my bike to the lab. It takes me about eight minutes when I'm alone. On rainy days it's harder, but I'm getting used to it.` },
+      { frame: 'daily', q: `What do you do when you can't remember an English word?`, zh: '想不起英文单词时你会怎么办？', tip: `First, I say "Let me think for a second"... / If I still can't... / That's better than...`, model: `First, I say "Let me think for a second" to buy some time. If I still can't remember it, I describe it with simple words. That's much better than stopping the conversation.` },
+      { frame: 'daily', q: `What are you most nervous about in your PhD interview?`, zh: '博士面试你最紧张的是什么？', tip: `To be honest, I'm mostly nervous about... / Sometimes I... / But I'm practicing...`, model: `To be honest, I'm mostly nervous about the English part. Sometimes I know a word, but I can't remember it quickly. But I'm practicing every day, so I feel more confident now.` },
+      { frame: 'daily', q: `What are you going to do this weekend?`, zh: '这个周末打算做什么？', tip: `I'm going to... / I also plan to... / If I have time, I'd like to...`, model: `I'm going to finish my doctoral application materials this weekend. I also plan to practice my self-introduction. If I have time, I'd like to go to the gym and relax.`, checks: ['第一句直接说出了主要安排', '补充了第二件事或具体细节', '用了将来时（be going to / plan to / would like to）', '句子短、主谓完整，没有中途停下找词'] },
+      { frame: 'academic', q: `What is your TKDE paper about?`, zh: '你的 TKDE 论文是关于什么的？', tip: `My paper studies... using... / There are three main participants... / The platform can collude with...`, model: `My paper studies a crowdsourcing system using evolutionary game theory. There are three main participants: the platform, the workers, and the requesters. The platform can collude with workers to deceive requesters, so I designed incentive mechanisms to prevent that.` },
+      { frame: 'academic', q: `How did you come up with the idea for your paper?`, zh: '你是怎么想到这篇论文的选题的？', tip: '现实问题 → 已有研究不足 → 三方建模 → 演化博弈方法', model: `In real crowdsourcing systems, platforms also have their own interests. Most previous studies focus on workers and requesters. So I decided to consider all three parties in my model. I used evolutionary game theory to study their behavior.` },
+      { frame: 'academic', q: `Why do you want to do a PhD?`, zh: '你为什么想读博？', tip: `I really enjoy... / During my master's, I studied... / For my PhD, I want to...`, model: `I really enjoy building mathematical models to understand group behavior. During my master's, I studied how incentives affect cooperation in crowdsourcing. For my PhD, I want to study how individual exploration affects collective adaptation.` }
+    ];
+
+    function startFree(idx = null) {
+      clearTimer();
+      state.dictPopup = null;
+      let i = idx;
+      if (i === null || i === undefined || !FREE_PROMPTS[i]) {
+        do { i = Math.floor(Math.random() * FREE_PROMPTS.length); } while (FREE_PROMPTS.length > 1 && i === lastFreeIdx);
+      }
+      lastFreeIdx = i;
+      freeCount += 1;
+      state.free = {
+        idx: i, n: freeCount, phase: 'ready', said: '', acc: '', checks: [],
+        timeLeft: FREE_SECONDS, startTs: 0, secs: 0, wpm: 0, wordCount: 0,
+        error: (srSupported && srBroken) ? 'fallback' : null, showZh: false, submitted: false, restarts: 0
+      };
+      state.view = 'free';
+      state.session = null;
+      setPetReaction('idle', FREE_PROMPTS[i].frame === 'academic'
+        ? '面试题！用「现实问题 → 已有不足 → 我的想法 → 方法」四句短句回答～'
+        : '先听问题，再用「直接回答 → 一个细节 → 说感受」三句话开口！');
+      sfx.click();
+      render();
+      speakText(FREE_PROMPTS[i].q, 0.94);
+    }
+
+    function beginFreeSpeaking() {
+      const f = state.free;
+      if (!f) return;
+      clearTimer();
+      f.phase = 'speaking';
+      f.said = ''; f.acc = ''; f.restarts = 0; f.submitted = false;
+      f.checks = []; f.wordCount = 0; f.wpm = 0; f.secs = 0;
+      f.timeLeft = FREE_SECONDS;
+      f.startTs = Date.now();
+      if (srSupported && !srBroken) {
+        f.error = null;
+        if (!startRecognition('free')) {
+          srBroken = true;
+          f.error = (state.rec && state.rec.error) || 'start-failed';
+        }
+      }
+      freeTimer = setInterval(() => {
+        const ff = state.free;
+        if (!ff || ff.phase !== 'speaking' || state.view !== 'free') { clearInterval(freeTimer); freeTimer = null; return; }
+        ff.timeLeft = Math.max(0, ff.timeLeft - 1);
+        const el = document.getElementById('free-timer');
+        if (el) el.textContent = ff.timeLeft + 's';
+        const bar = document.getElementById('free-bar');
+        if (bar) bar.style.width = ((ff.timeLeft / FREE_SECONDS) * 100) + '%';
+        if (ff.timeLeft <= 0) finishFreeSpeaking();
+      }, 1000);
+      render();
+    }
+
+    function finishFreeSpeaking() {
+      const f = state.free;
+      if (!f || f.phase !== 'speaking') return;
+      if (freeTimer) { clearInterval(freeTimer); freeTimer = null; }
+      f.secs = Math.max(1, Math.round((Date.now() - f.startTs) / 1000));
+      if (state.rec && state.rec.active && state.rec.mode === 'free') {
+        const rec = state.rec;
+        f.phase = 'processing';
+        render();
+        stopRecognition();
+        setTimeout(() => {
+          if (state.free === f && f.phase === 'processing') {
+            const t = ((rec.text || '') + ' ' + (rec.interim || '')).replace(/\s+/g, ' ').trim();
+            if (t) f.acc = ((f.acc || '') + ' ' + t).trim();
+            abortRecognition();
+            applyFreeResult(f.acc || '');
+          }
+        }, 2500);
+      } else {
+        applyFreeResult(f.acc || '');
+      }
+    }
+
+    function applyFreeResult(text) {
+      const f = state.free;
+      if (!f) return;
+      f.said = String(text || '').trim();
+      f.wordCount = f.said ? f.said.split(/\s+/).filter(Boolean).length : 0;
+      if (!f.secs) f.secs = Math.max(1, Math.round((Date.now() - f.startTs) / 1000));
+      f.wpm = f.wordCount ? Math.round((f.wordCount / f.secs) * 60) : 0;
+      const p = FREE_PROMPTS[f.idx];
+      f.checks = (p.checks || FREE_CHECKS[p.frame]).map(() => false);
+      f.phase = 'review';
+      sfx.reveal();
+      if (!f.said) {
+        setPetReaction('idle', srSupported && !srBroken ? '这次没识别到内容，靠近麦克风再说一次，或者直接对照参考回答自查～' : '对照参考回答，勾一勾你刚才做到了哪几步吧！');
+      } else if (f.wpm >= 80) {
+        setPetReaction('happy', `语速 ${f.wpm} 词/分钟，已经很流畅啦！再看看三步结构齐不齐～`);
+      } else {
+        setPetReaction('idle', `语速 ${f.wpm} 词/分钟。先求三句说完整，别停下来找词，速度会自然上来！`);
+      }
+      render();
+    }
+
+    function submitFree() {
+      const f = state.free;
+      if (!f || f.phase !== 'review') return;
+      if (f.submitted) { startFree(); return; }
+      const p = FREE_PROMPTS[f.idx];
+      const hit = f.checks.filter(Boolean).length;
+      const fluencyBonus = f.wpm >= 80 ? 10 : f.wpm >= 55 ? 5 : 0;
+      const gain = 10 + hit * 5 + fluencyBonus;
+      f.submitted = true;
+      state.progress.xp += gain;
+      const before = todayXp();
+      addDailyXp(gain);
+      const log = state.progress.log;
+      if (!log.freeDetails) log.freeDetails = [];
+      log.freeDetails.push({ time: nowStamp(), q: p.q, said: f.said, secs: f.secs, wpm: f.wpm, hit, total: f.checks.length });
+      if (log.freeDetails.length > 30) log.freeDetails.shift();
+      saveProgress();
+      spawnFloatXp('+' + gain + ' XP');
+      if (before < dailyGoal && todayXp() >= dailyGoal) {
+        sfx.win();
+        spawnConfetti(36);
+        setPetReaction('win', `🎯 今日目标 ${dailyGoal} XP 达成！已连续 ${getStreak()} 天，明天别断哦～`);
+      } else if (hit >= Math.ceil(f.checks.length * 0.67)) {
+        sfx.comboFever();
+        spawnConfetti(22);
+        setPetReaction('combo', '结构完整！这就是面试官最想听到的回答方式～');
+      } else {
+        sfx.correct(1);
+        setPetReaction('happy', '开口就是进步！下一题试着把三步都说齐～');
+      }
+      render();
+    }
+
+    function renderFree() {
+      const f = state.free;
+      if (!f) return renderHome();
+      const p = FREE_PROMPTS[f.idx];
+      const isAca = p.frame === 'academic';
+      const frames = isAca ? ['① 现实问题 / 研究对象', '② 已有研究不足', '③ 我的建模想法', '④ 研究方法'] : ['① 直接回答', '② 补一个细节', '③ 说感受 / 评价'];
+      const checks = p.checks || FREE_CHECKS[p.frame];
+      const useSR = srSupported && !srBroken;
+      let stage = '';
+
+      if (f.phase === 'ready') {
+        stage = `
+          ${f.error ? `<div class="tag-box">${esc(recErrorText(f.error))}</div>` : ''}
+          <button onclick="beginFreeSpeaking()" class="btn btn-primary btn-lg" style="width:100%">${useSR ? `🎤 开始说（${FREE_SECONDS} 秒 · 自动转写测语速）` : `🗣️ 开始计时，对着空气大声说（${FREE_SECONDS} 秒）`}</button>
+          <div class="text-xs muted">${useSR ? '第一次使用会请求麦克风权限；说完点「说完了」就能看到转写、语速和参考回答。' : '说完后对照参考回答，勾选自己做到的步骤。'}</div>`;
+      } else if (f.phase === 'speaking') {
+        stage = `
+          <div class="mic-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div style="display:flex;align-items:center;gap:8px"><span class="mic-dot"></span><span class="text-sm bold">${useSR ? '正在听你说…不要停下来找词！' : '计时中，大声说出来！'}</span></div>
+              <span id="free-timer" class="mono bold txt-warning">${f.timeLeft}s</span>
+            </div>
+            <div class="bar-track" style="background:var(--card)"><div id="free-bar" class="bar-fill warn" style="width:${(f.timeLeft / FREE_SECONDS) * 100}%"></div></div>
+            ${useSR ? `<div id="rec-live" class="rec-live">${esc(liveText())}</div>` : (f.error ? `<div class="text-xs muted">${esc(recErrorText(f.error))}</div>` : '')}
+            <button onclick="finishFreeSpeaking()" class="btn btn-primary btn-lg" style="width:100%">⏹ 说完了</button>
+          </div>`;
+      } else if (f.phase === 'processing') {
+        stage = `<div class="mic-panel"><span class="text-sm bold">⏳ 正在整理识别结果…</span></div>`;
+      } else {
+        const wpmLabel = !f.wpm ? (f.said ? '—' : '未识别') : f.wpm < 50 ? '起步：先求说完整' : f.wpm < 80 ? '进步中 💪' : f.wpm < 110 ? '流畅 👍' : '非常流畅 🔥';
+        const wpmCls = !f.wpm ? 'muted' : f.wpm < 50 ? 'txt-error' : f.wpm < 80 ? 'txt-warning' : 'txt-success';
+        stage = `
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <div class="stat-mini"><div class="text-xs muted">开口时长</div><div class="mono bold text-lg">${f.secs}s</div></div>
+            <div class="stat-mini"><div class="text-xs muted">说出词数</div><div class="mono bold text-lg">${f.said ? f.wordCount : '—'}</div></div>
+            <div class="stat-mini"><div class="text-xs muted">语速（词/分钟）</div><div class="mono bold text-lg ${wpmCls}">${f.wpm || '—'}</div><div class="text-xs muted">${wpmLabel}</div></div>
+          </div>
+          ${f.said
+            ? `<div class="rec-result"><span class="text-xs bold muted">🎤 你实际说出（识别转写，点词可查）：</span><div class="text-sm" style="font-weight:600;line-height:1.75">${renderClickableEn(f.said)}</div><span class="text-xs muted">💡 识别只作参考：口音导致个别词没识别出很正常，重点看三步结构齐不齐。</span></div>`
+            : (f.error ? `<div class="tag-box">${esc(recErrorText(f.error))}</div>` : '')}
+          <div class="speak-reveal">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="text-xs bold txt-accent">✅ 参考回答（${isAca ? '四步构思法' : '三句话框架'}，点词可查）：</span>
+              ${ttsSupported ? `<div style="display:flex;gap:6px"><button onclick="speakFreeModel(0.96)" class="btn btn-secondary">🔊 常速</button><button onclick="speakFreeModel(0.74)" class="btn btn-secondary">🐢 慢速</button></div>` : ''}
+            </div>
+            <div class="text-base" style="font-weight:600;line-height:1.85">${renderClickableEn(p.model)}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <span class="text-xs bold muted">📋 对照参考，勾选你刚才真的做到的（勾得越多 XP 越多）：</span>
+            ${checks.map((c, i) => `<label class="check-item ${f.checks[i] ? 'checked' : ''}"><input type="checkbox" ${f.checks[i] ? 'checked' : ''} ${f.submitted ? 'disabled' : ''} onchange="toggleFreeCheck(${i})" /><span>${esc(c)}</span></label>`).join('')}
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+            <button onclick="beginFreeSpeaking()" class="btn btn-secondary btn-lg">🔁 再说一次</button>
+            <button onclick="submitFree()" class="btn btn-primary btn-lg">${f.submitted ? '下一题 →' : '领取 XP →'}</button>
+          </div>`;
+      }
+
+      return `
+        <div class="card play-card anim-pop">
+          <div class="hud">
+            <button onclick="quitToHome()" class="btn btn-secondary">← 返回</button>
+            <span class="text-sm bold">🗣️ 45 秒开口挑战 · 第 ${f.n} 题</span>
+            <button onclick="startFree()" class="btn btn-secondary">🎲 换一题</button>
+          </div>
+          ${renderPetBar()}
+          <div class="incoming-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="pill ${isAca ? 'pill-accent' : 'pill-primary'}">${isAca ? '🎓 面试学术题' : '☕ 日常生活题'}</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                ${ttsSupported ? `<button onclick="speakFreeQ()" class="btn btn-secondary">🔊 再听问题</button>` : ''}
+                <button onclick="toggleFreeZh()" class="btn btn-secondary">${f.showZh ? '🙈 收起提示' : '💡 提示'}</button>
+              </div>
+            </div>
+            <div class="text-lg bold" style="line-height:1.6">${renderClickableEn(p.q)}</div>
+            ${f.showZh ? `<div class="text-sm muted">${esc(p.zh)}</div><div class="tag-box">🦴 骨架提示：${esc(p.tip)}</div>` : ''}
+          </div>
+          <div class="frame-row">${frames.map(x => `<span class="frame-chip">${esc(x)}</span>`).join('')}</div>
+          ${stage}
+        </div>`;
+    }
+
+    // ---------- Global bindings ----------
+    window.startFree = startFree;
+    window.beginFreeSpeaking = beginFreeSpeaking;
+    window.finishFreeSpeaking = finishFreeSpeaking;
+    window.submitFree = submitFree;
+    window.stopRecognition = stopRecognition;
+    window.toggleSelfRecord = toggleSelfRecord;
+    window.playSelfRecord = playSelfRecord;
+    window.toggleFreeCheck = function(i) {
+      const f = state.free;
+      if (!f || f.submitted || f.phase !== 'review') return;
+      f.checks[i] = !f.checks[i];
+      sfx.chipPick(f.checks.filter(Boolean).length + 2);
+      render();
+    };
+    window.toggleFreeZh = function() {
+      if (!state.free) return;
+      state.free.showZh = !state.free.showZh;
+      sfx.click();
+      render();
+    };
+    window.speakFreeQ = function() { if (state.free) speakText(FREE_PROMPTS[state.free.idx].q, 0.94); };
+    window.speakFreeModel = function(rate) { if (state.free) speakText(FREE_PROMPTS[state.free.idx].model, rate); };
+    window.setDailyGoal = function(g) {
+      if (![30, 50, 80].includes(g)) return;
+      dailyGoal = g;
+      try { localStorage.setItem(GOAL_KEY, String(g)); } catch (e) {}
+      sfx.click();
+      render();
+    };
+    window.toggleBlind = function() {
+      blindMode = !blindMode;
+      try { localStorage.setItem(BLIND_KEY, blindMode ? '1' : '0'); } catch (e) {}
+      sfx.click();
+      render();
+    };
+    window.peekIncoming = function() {
+      const s = state.session;
+      const q = s && s.questions[s.idx];
+      if (!q) return;
+      q.peeked = true;
+      sfx.click();
+      render();
+    };
+    window.startSpeakRecognition = function() {
+      const s = state.session;
+      const q = s && s.questions[s.idx];
+      if (!q || q.type !== 'speak' || q.revealed) return;
+      resetSelfRecord();
+      q.recError = null;
+      if (!startRecognition('speak', q)) {
+        q.recError = (state.rec && state.rec.error) || 'start-failed';
+        if (FATAL_SR.includes(q.recError)) srBroken = true;
+      }
+      render();
+    };
 
     render();
   </script>
